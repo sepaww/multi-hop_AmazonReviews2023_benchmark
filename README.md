@@ -5,7 +5,7 @@ Multi-Hop Tool Routing*. It contains the 20-tool catalogue, corrected final-v3 t
 pools, fixed 334/130/200 evaluation interface, frozen train/test agent trajectories,
 benchmark runtime, log generation, and benchmark-only figure code.
 
-The populated SQLite database and Chroma store are not distributed. The frozen tasks,
+The populated SQLite database and Chroma store are downloadable from releases. The frozen tasks,
 questions, expected tool sets, answers, and logs remain directly usable without them.
 
 ## Install and verify
