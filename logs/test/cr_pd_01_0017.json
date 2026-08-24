@@ -1,0 +1,286 @@
+{
+  "run_id": "ed833d88-554f-485c-a9f6-15c5fb355fdd",
+  "started_at": "2026-03-18T15:39:01+00:00",
+  "finished_at": "2026-03-18T15:39:31+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product document(s) match the description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category?",
+  "final_answer": "The product document that matches the description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category is:\n\n**Document ID:** `pd_electronics_B009UNGWG4`\n\n**Title:** Plantronics 89037-03 Ear Tips Kit\n\n**Description:** \"Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same size (small, medium, or large). The small and medium sizes come with optional foam covers.\"\n\n**Metadata:**\n- Product ID: `B009UNGWG4`\n- Category Code: `electronics`\n- Category Path: Electronics > Headphones, Earbuds & Accessories > Earpads\n- Brand ID: `br_bbe8a9cd6c5fcd76`\n- Is Authoritative: `true`\n- Source: `amazon_2023/meta`",
+  "reasoning_chunks": [
+    "The user is asking about product documents that match a description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category.\n\nI need to search for product documents that mention replacement eartip kits for the Plantronics Voyager Legend headset. This would be in the electronics category.\n\nI should use the chroma_amz_bench_product_descriptions_search function to search for this. I need to provide a query_text that would match the description about replacement eartip kits for the Plantronics Voyager Legend headset.\n\nLet me construct a query that would find this information. I'll search for terms like \"replacement eartip kits\" and \"Plantronics Voyager Legend\".\n\nI should also consider filtering by category_code for electronics, but I don't know the exact category code. Let me first try a semantic search without the category filter to see what comes up, and then I can refine if needed.\n\nActually, looking at the function description, it says \"Semantic/metadata retrieval over long-form product description documents across categories.\" So I can use query_text for semantic search.\n\nLet me search for \"replacement eartip kits Plantronics Voyager Legend\" to find relevant documents.",
+    "The user is asking for product document(s) that match a description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category.\n\nFrom the search results, the first hit (id: \"pd_electronics_B009UNGWG4\") directly matches the query:\n- Title: Plantronics 89037-03 Ear Tips Kit\n- Description: \"Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same size (small, medium, or large). The small and medium sizes come with optional foam covers.\"\n- Category Path: Electronics > Headphones, Earbuds & Accessories > Earpads\n- metadata: category_code: \"electronics\", product_id: \"B009UNGWG4\", doc_id: \"pd_electronics_B009UNGWG4\"\n\nThis is the exact match for the description quote about replacement eartip kits for the Plantronics Voyager Legend headset.\n\nThe other hits are about different products (AvimaBasics, various ear hooks, etc.) and don't specifically mention the Plantronics Voyager Legend headset in the same way.\n\nSo the answer is the document with id \"pd_electronics_B009UNGWG4\"."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about product documents that match a description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category.\n\nI need to search for product documents that mention replacement eartip kits for the Plantronics Voyager Legend headset. This would be in the electronics category.\n\nI should use the chroma_amz_bench_product_descriptions_search function to search for this. I need to provide a query_text that would match the description about replacement eartip kits for the Plantronics Voyager Legend headset.\n\nLet me construct a query that would find this information. I'll search for terms like \"replacement eartip kits\" and \"Plantronics Voyager Legend\".\n\nI should also consider filtering by category_code for electronics, but I don't know the exact category code. Let me first try a semantic search without the category filter to see what comes up, and then I can refine if needed.\n\nActually, looking at the function description, it says \"Semantic/metadata retrieval over long-form product description documents across categories.\" So I can use query_text for semantic search.\n\nLet me search for \"replacement eartip kits Plantronics Voyager Legend\" to find relevant documents."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"replacement eartip kits Plantronics Voyager Legend\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for product document(s) that match a description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category.\n\nFrom the search results, the first hit (id: \"pd_electronics_B009UNGWG4\") directly matches the query:\n- Title: Plantronics 89037-03 Ear Tips Kit\n- Description: \"Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same size (small, medium, or large). The small and medium sizes come with optional foam covers.\"\n- Category Path: Electronics > Headphones, Earbuds & Accessories > Earpads\n- metadata: category_code: \"electronics\", product_id: \"B009UNGWG4\", doc_id: \"pd_electronics_B009UNGWG4\"\n\nThis is the exact match for the description quote about replacement eartip kits for the Plantronics Voyager Legend headset.\n\nThe other hits are about different products (AvimaBasics, various ear hooks, etc.) and don't specifically mention the Plantronics Voyager Legend headset in the same way.\n\nSo the answer is the document with id \"pd_electronics_B009UNGWG4\"."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product document that matches the description quote about replacement eartip kits for the Plantronics Voyager Legend headset in the electronics category is:\n\n**Document ID:** `pd_electronics_B009UNGWG4`\n\n**Title:** Plantronics 89037-03 Ear Tips Kit\n\n**Description:** \"Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same size (small, medium, or large). The small and medium sizes come with optional foam covers.\"\n\n**Metadata:**\n- Product ID: `B009UNGWG4`\n- Category Code: `electronics`\n- Category Path: Electronics > Headphones, Earbuds & Accessories > Earpads\n- Brand ID: `br_bbe8a9cd6c5fcd76`\n- Is Authoritative: `true`\n- Source: `amazon_2023/meta`"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "replacement eartip kits Plantronics Voyager Legend",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:39:11+00:00",
+      "finished_at": "2026-03-18T15:39:11+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B009UNGWG4",
+            "document": "Title: Plantronics 89037-03 Ear Tips Kit\nDescription: Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same size (small, medium, or large). The small and medium sizes come with optional foam covers.\nFeatures: Package Content: 3 ear tips (large) | Designed For: Voyager Legend | Product type: Ear tips kit | Large version does not include foam\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "brand_id": "br_bbe8a9cd6c5fcd76",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "product_id": "B009UNGWG4",
+              "doc_type": "product_description",
+              "seller_id": "sl_bbe8a9cd6c5fcd76",
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "doc_id": "pd_electronics_B009UNGWG4"
+            },
+            "distance": 0.23155370354652405
+          },
+          {
+            "id": "pd_electronics_B07C4YHF4L",
+            "document": "Title: AvimaBasics Ear Buds, Spare Kit Earloops Buds Compatible with Plantronics WH500 CS540 W440 Savi W740 - Includes: 3 Earloop, 3 Eartips Guarantee! (1 Pack)\nDescription: Replacement Compatible with Plantronics WH500 CS540 W440 Savi W740 Earloops Kit Plantronics CS540 Earloops Kit The Plantronics 86540-01 Eartip with earloop is for use with WH500 CS540 W440 Savi W740 headsets. 86540-01 Features: Eartip w/ Earloop Kit For WH500 CS540 W440 Savi W740 headsets Smokey Color Ear Loop Made Of Nylon Material Includes: 1 small, 1 Medium, 1 Large Earloop & 1 small, 1 medium and 1 large Ear Tips NOTE: Foam Tube is NOT included!\nFeatures: Compatible with Plantronics WH500 CS540 W440 Savi W740 Earloops Kit | Ear Loop Made Of Nylon Material - AvimaBasics make high quality product or your money back! | For WH500 CS540 W440 Savi W740 Headsets | Replacement Ear Loop Kit for Plantronics WH500 CS540 W440 Savi W740 | Includes: 1 small, 1 Medium, 1 Large Earloop & 1 small, 1 medium and 1 large Eartips. NOTE: Foam Tube is NOT included!\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "seller_id": "sl_9e479d9ad55e3be3",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "product_id": "B07C4YHF4L",
+              "doc_id": "pd_electronics_B07C4YHF4L",
+              "created_at": "2026-02-16T14:41:49+00:00"
+            },
+            "distance": 0.6618919372558594
+          },
+          {
+            "id": "pd_electronics_B07MVKYVVL",
+            "document": "Title: 10-Pack Replacement Clamp Bluetooth Ear Hook Loop Clip Replacement - Set Of 5 Black SMALL Clamps + 5 Pack Black Large Clamps Shape Clear Hook for Samsung, Motorola, LG & Other Bluetooth Headsets\nDescription: Description Replace your old ear hooks and ear tips, get your old Headset to look and feel like new!  The 10 Piece Set is super quality and ever lasting design ideal for most Plantronics Bluetooth models, also fits on lots of other Bluetooth. Very easy to adjust and clamp on your Bluetooth device. Universal replacement type - Small Clamp Clear Compatible with Motorola H 12 15 270 371 375 385 390 560 620 680 681 685 690 695 780 790 N136 HK 100 200 201 202 Samsung Wep 490 650 750 850 870 HM 1000 1100 3500 Modus HM3500 LG HBM 210 230 235 310 330 520 530 550 560 570 585 730 750 760 770 800 Plantronics 925 975 M100 MX100 Jawbone Icon and many others. Package Content: 5 x Black Earhook Small Clamp (Radius Clip Around 4mm)5 x Black Earhook Large Clamp (Radius Clip Around 6mm) Please Feel Free to Contact Us!\nFeatures: Universal Replacement Type Ear Hooks - Brand New Black Replacement Hook (5 Pack Small Sized + 5 Pack Large Sized) | Made Material for Best Comfort for your Headset | 100% Brand New and High Quality | Package Includes: 10 Ear Hook (Black) Choose your Size From Large & Small - 5 Pack Small Sized + 5 Pack Large Sized)\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B07MVKYVVL",
+              "is_authoritative": true,
+              "seller_id": "sl_165de7cd3a97a2f9",
+              "product_id": "B07MVKYVVL",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.7959051728248596
+          },
+          {
+            "id": "pd_electronics_B07WHCF5X7",
+            "document": "Title: KS K-STORM Replacement Silicone Mushroom Earbud EarTips for Acoustic Tube Earpieces (Pack of 10)\nFeatures: Replacment soft silicone earbud for coil tube earpiece | Durable and professional grade | Provides comfortable wearing for long periods of time | Standard size that fits all users,Fits either left or right ear | No modification to attach to earphone\nCategory Path: Electronics > Portable Audio & Video > CB & Two-Way Radios > Accessories > Headsets & Microphones",
+            "metadata": {
+              "brand_id": "br_ad59291b2ea6c388",
+              "is_authoritative": true,
+              "product_id": "B07WHCF5X7",
+              "doc_id": "pd_electronics_B07WHCF5X7",
+              "seller_id": "sl_ad59291b2ea6c388",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "doc_type": "product_description",
+              "category_code": "electronics"
+            },
+            "distance": 0.7984334230422974
+          },
+          {
+            "id": "pd_electronics_B09L7Z7NLT",
+            "document": "Title: TaiZiChangQin WH-CH510 Ear Pads Ear Cushions Earpads Replacement Compatible with Sony WH-CH500 WH-CH510 WHCH510 Wireless Headphone Protein Leather Black\nFeatures: ⭐ Nice Compatible: Perfectly compatible with Sony WH-CH500 WH-CH510 WHCH510 Wireless Headphones. ( Please note: Not compatible with Sony other series Headset ). | ⭐ Easy Installation: Smooth installation with this complete replacement ear pads. No special tools are needed. Our ear pads look a bit smaller than the old ear pads, but it will be suitable for your headphones. | ⭐ Unmatched Comfort : Professional-grade protein leather is designed for long-term, crack-free durability. These high quality replacement pads are specifically designed for long-term comfort so you can enjoy long gaming sessions with your headphones pain free. | ⭐ Noise Reduction: It can reduce the noise coming from outside, and to enhance the fidelity of your audio by cushioning the vibrations between your ear and the headset, providing more vibrant sounds. | ⭐ You will received: 1 Pair ( 2 Pcs ) of Black Protein Leather Earpads.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "is_authoritative": true,
+              "brand_id": "br_fa986dd3fc9d8fca",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "product_id": "B09L7Z7NLT",
+              "doc_id": "pd_electronics_B09L7Z7NLT",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "seller_id": "sl_fa986dd3fc9d8fca",
+              "category_code": "electronics"
+            },
+            "distance": 0.8601701259613037
+          },
+          {
+            "id": "pd_electronics_B0C4T41XL9",
+            "document": "Title: defean HD4.50BTNC Upgrade Quality Sheepskin Leather Ear Pads - Ear Cushion Replacement Compatible with Sennheiser HD 4.50BT HD 4.40BT 4.30BT Headset, High-Density Noise Cancelling Foam, Memory Foam\nDescription: Condition: Brand New Warranty and service ordinance  All defean are produced under strict quality inspection, and come with a 12-Month worry-free warranty and free lifetime technical support. Please feel free to contact us for replacement or refunds if there are any issues with your purchase. Material :Sheepskin Leather and Memory foam Color: black Product Dimensions: Standard size Compatible with: Sennheiser HD 4.50BT HD 4.40BT HD 4.30BT HD458 Headphone You will receive: 1 pair of ear pads    All defean are produced under strict quality inspection, and come with a 12-Month worry-free warranty and free lifetime technical support.   Please feel free to contact us for replacement or refunds if there are any issues with your purchase.   EarPads Compatible With:   Sennheiser HD 4.50BT HD 4.40BT HD 4.30BT HD458 Headphone   Package Includes:   -1Pair Ear Pads\nFeatures: Warranty and service ordinance All defean are produced under strict quality inspection, and come with a 12-Month worry-free warranty and free lifetime technical support. Please feel free to contact us for replacement or refunds if there are any issues with your purchase. | Material : Sheepskin leather and Memory foam | Please feel free to contact us for replacement or refunds if there are any issues with your purchase. | Compatible with:Sennheiser HD 4.50BT HD 4.40BT HD 4.30BT HD458 Headphone | You will receive:1 pair of ear pads\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "product_id": "B0C4T41XL9",
+              "doc_id": "pd_electronics_B0C4T41XL9",
+              "seller_id": "sl_d8f5bc8a207d87f8",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "brand_id": "br_d8f5bc8a207d87f8",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.956476092338562
+          },
+          {
+            "id": "pd_electronics_B074H1KSG7",
+            "document": "Title: Studio 2/3 Replacement Earpads, JARMOR Memory Foam Ear Cushion Pads Cover for Beats Studio 2.0 Wired/Wireless B0500 / B0501 & Studio 3.0 Over Ear Headphones by Dr. Dre ONLY (Blue)\nFeatures: COMPATIBLE: These ear pads are compatible for Beats Studio 2 / 3 Wired / Wireless B0500 / B0501 Over Ear Headphones by Dr. Dre ONLY. ( DOES NOT FIT STUDIO 1 & SOLO 2.0 ) | STRONG ADHESIVE: 3M VHB adhesive on the back of the earpads will make sure that your ear pads will never fall off. | EASY INSTALLATION: Easy to install and use, one of the ear pads has a notch for Beat Studio headphone's charger. | ENHANCED SOUND: Memory foam to enhance noise blocking provides perfect listening experience. | COMFORTABLE&DURABLE: Made of durable protein leather, ear pads have a smooth surface and comfortable touch. 30-Day Money Back Guarantee!\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_type": "product_description",
+              "seller_id": "sl_1217d63c46a7e00c",
+              "is_authoritative": true,
+              "doc_id": "pd_electronics_B074H1KSG7",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_1217d63c46a7e00c",
+              "category_code": "electronics",
+              "product_id": "B074H1KSG7"
+            },
+            "distance": 0.9967647790908813
+          },
+          {
+            "id": "pd_electronics_B000XUVOMA",
+            "document": "Title: Plantronics .Audio 645 USB Behind The Head Headset\nDescription: The Plantronics .Audio 645 USB headset combines rich stereo sound with digitally enhanced voice quality for Skype, Windows Live, or Yahoo Messenger Internet calling. A choice of connectivity, between analog and USB, makes it easy to plug and play. Enjoy consistent, high-quality audio for Internet calling, playing games, or relaxing with music. USB-enhanced digital sound quality\nFeatures: Lightweight, behind-the-head style | Full-range stereo | Adjustable boom for precise positioning of the microphone | Noise-canceling microphone | Convenient, in-line controls\nCategory Path: Electronics > Computers & Accessories > Computer Accessories & Peripherals > Audio & Video Accessories > Computer Headsets",
+            "metadata": {
+              "product_id": "B000XUVOMA",
+              "doc_type": "product_description",
+              "brand_id": "br_bbe8a9cd6c5fcd76",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_bbe8a9cd6c5fcd76",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B000XUVOMA",
+              "is_authoritative": true
+            },
+            "distance": 1.0070395469665527
+          },
+          {
+            "id": "pd_electronics_B07PCMZVTF",
+            "document": "Title: 1 Pair of Round Protein Leather Ear Pads Cushion Cover Earpads Compatible with SMS Audio Street by 50 Over-Ear Wired Headphones (White)\nFeatures: Made of high quality foam and Protein Leather | Great replacement for your worn-out or lost ear pads. | More comfortable for your ears,for hours of comfortable listening. | Package included: 1 pair of Earpads(Headphone no included)\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "product_id": "B07PCMZVTF",
+              "category_code": "electronics",
+              "is_authoritative": true,
+              "brand_id": "br_9ef4b4c834f2f374",
+              "doc_id": "pd_electronics_B07PCMZVTF",
+              "seller_id": "sl_9ef4b4c834f2f374",
+              "doc_type": "product_description"
+            },
+            "distance": 1.0103836059570312
+          },
+          {
+            "id": "pd_electronics_B07XHT7GM4",
+            "document": "Title: BLLQ Ear Hooks Compatible with Air Pods [Anti-Drop][Comfortable] [Fit] [Durable], Compatible with AirPod1 & 2 Earbud Ear Hook ，White\nDescription: Features These BLLQ Anti-Slip Ear Hooks hold your Air Pods securely and prevents it from falling out. Great for running, jogging, cycling, gym and other fitness activities! Fit &Comfortable Ear Hooks are made from High Quality Hybrid Thermoplastic polyurethane(TPU) to ensure that they keep their shape perfectly fit for your ear and Air Pods, they are very useful to prevent earbuds falling out and very comfortable for use. Easy Installation Easy installation & hassle-free removal. Put the Air Pods on the Earhooks and it loops over the ear. Durable These Ear Hooks don’t fit in charge case, Please take if off before put into the charge case. But Don’t Worry: These High Quality Ear Hooks is very durable that they can be frequently put on and removed and would not be break or out of shape.\nFeatures: These BLLQ Anti-Slip Ear Hooks hold your Air Pods securely and prevents it from falling out. Great for running, jogging, cycling, gym and other fitness activities! | [Fit &Comfortable] : Ear Hooks are made from High Quality Hybrid Thermoplastic polyurethane(TPU) to ensure that they keep their shape perfectly fit for your ear and Air Pods, they are very useful to prevent earbuds falling out and very comfortable for use. | [Easy Installation ]: Just Put Air Pods in the Hooks Hole and put it cover your ear and then you can enjoy it. So Easy installation & hassle-free removal. Put the Air Pods on the Earhooks and it loops over the ear. | [Durable ]: These Ear Hooks don’t fit in charge case, Please take if off before put into the charge case. But Don’t Worry: These High Quality Ear Hooks is very durable that they can be frequently put on and removed and would not be break or out of shape. | Package includes: BLLQ Anti-Slip Ear Hooks for Air Pods 1 Pair (Left & Right 2 PCS),Blue cleaning cloth with BLLQ LOGO 1PCS,(Hooks Only ,Earphones not included).\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B07XHT7GM4",
+              "seller_id": "sl_180b743cdfc37eb6",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "doc_type": "product_description",
+              "brand_id": "br_180b743cdfc37eb6",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B07XHT7GM4",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.011837124824524
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12060,
+    "output_tokens": 809,
+    "total_tokens": 12869,
+    "prompt_eval_count": 12060,
+    "eval_count": 809
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0017",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B009UNGWG4",
+      "product_id": "B009UNGWG4"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Replacement eartip kits for the Plantronics Voyager Legend headset are available in three different sizes: small, medium, and large. Each eartip kit contains 3 silicone eartips of the same...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B009UNGWG4",
+          "product_id": "B009UNGWG4"
+        }
+      }
+    ]
+  }
+}

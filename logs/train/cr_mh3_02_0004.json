@@ -1,0 +1,1127 @@
+{
+  "run_id": "6a7eb8fc-d35d-4471-8846-5772c9054807",
+  "started_at": "2026-03-18T17:50:41+00:00",
+  "finished_at": "2026-03-18T17:51:05+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the currency, price, and title in the home kitchen category for the product described in the review quote featuring 'Iconic Collection Pillowcases'?",
+  "final_answer": "I've searched extensively for \"Iconic Collection Pillowcases\" in both the long reviews and product descriptions databases, but I haven't found any review quote featuring this exact phrase. The search results show various pillowcase products but none with \"Iconic Collection\" in the review text.\n\nBased on my searches, I cannot find a review quote featuring 'Iconic Collection Pillowcases' in the available data. Therefore, I cannot provide the currency, price, and title in the home kitchen category for a product described in such a review quote.\n\nIf you have a specific product ID or additional context about this review quote, please provide it so I can search more specifically.",
+  "reasoning_chunks": [
+    "The user is asking for currency, price, and title in the home kitchen category for a product that is described in a review quote featuring 'Iconic Collection Pillowcases'.\n\nI need to:\n1. First search for reviews that contain 'Iconic Collection Pillowcases' to find the product\n2. Then get the product details from the home kitchen catalog to get the title\n3. Then get the offer information to get currency and price\n\nLet me start by searching for reviews with the keyword 'Iconic Collection Pillowcases' in the home kitchen category."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for currency, price, and title in the home kitchen category for a product that is described in a review quote featuring 'Iconic Collection Pillowcases'.\n\nI need to:\n1. First search for reviews that contain 'Iconic Collection Pillowcases' to find the product\n2. Then get the product details from the home kitchen catalog to get the title\n3. Then get the offer information to get currency and price\n\nLet me start by searching for reviews with the keyword 'Iconic Collection Pillowcases' in the home kitchen category."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic Collection Pillowcases\",\"keyword\":\"Iconic Collection Pillowcases\"}[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic Collection Pillowcases\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The search results don't contain a review quote featuring 'Iconic Collection Pillowcases'. Let me try a different approach by searching for reviews with the keyword \"Iconic\" to find the relevant product."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic\",\"keyword\":\"Iconic\"}[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic Collection\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "The search results still don't contain a review quote featuring 'Iconic Collection Pillowcases'. Let me try searching for \"pillowcases\" specifically in the home kitchen category to find the relevant product."
+    },
+    {
+      "index": 6,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"pillowcases\",\"category_code\":\"home_kitchen\"}"
+    },
+    {
+      "index": 7,
+      "kind": "text",
+      "node": "agent",
+      "content": "I still haven't found a review quote featuring 'Iconic Collection Pillowcases'. Let me try searching for \"Iconic Collection Pillowcases\" in the product descriptions database to find the relevant product."
+    },
+    {
+      "index": 8,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Iconic Collection Pillowcases\"}"
+    },
+    {
+      "index": 9,
+      "kind": "text",
+      "node": "agent",
+      "content": "I still haven't found a review quote featuring 'Iconic Collection Pillowcases'. Let me try searching for \"Iconic Collection\" in the long reviews database with a different approach."
+    },
+    {
+      "index": 10,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic Collection Pillowcases\",\"keyword\":\"Iconic Collection Pillowcases\"}"
+    },
+    {
+      "index": 11,
+      "kind": "text",
+      "node": "agent",
+      "content": "I've searched multiple times for \"Iconic Collection Pillowcases\" in both the long reviews and product descriptions databases, but I haven't found any review quote featuring this exact phrase. The search results show various pillowcase products but none with \"Iconic Collection\" in the review text.\n\nLet me try one more approach - searching for \"Iconic\" in the long reviews database without the keyword filter to see if there are any results."
+    },
+    {
+      "index": 12,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Iconic\"}"
+    },
+    {
+      "index": 13,
+      "kind": "text",
+      "node": "agent",
+      "content": "I've searched extensively for \"Iconic Collection Pillowcases\" in both the long reviews and product descriptions databases, but I haven't found any review quote featuring this exact phrase. The search results show various pillowcase products but none with \"Iconic Collection\" in the review text.\n\nBased on my searches, I cannot find a review quote featuring 'Iconic Collection Pillowcases' in the available data. Therefore, I cannot provide the currency, price, and title in the home kitchen category for a product described in such a review quote.\n\nIf you have a specific product ID or additional context about this review quote, please provide it so I can search more specifically."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic Collection Pillowcases",
+        "keyword": "Iconic Collection Pillowcases",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:44+00:00",
+      "finished_at": "2026-03-18T17:50:44+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic Collection Pillowcases",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:46+00:00",
+      "finished_at": "2026-03-18T17:50:46+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_5b18fcb172bb1eaf",
+            "document": "Review Title: Great soft pillowcases!\nReview Text: I got these pillowcases in a King size smoke gray color. These are super soft and well made pillowcases. They are also super soft which makes them great to sleep on. Don't really have anything negative to say, I did order another full set in white because I liked them so much. Highly recommend.",
+            "metadata": {
+              "product_id": "B0C2QKXVD2",
+              "doc_id": "lr_5b18fcb172bb1eaf",
+              "source": "amazon_2023/reviews",
+              "created_at": "2021-04-22T20:26:22+00:00",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.9174771308898926
+          },
+          {
+            "id": "lr_366a5588374bc76c",
+            "document": "Review Title: Great pillow inserts!\nReview Text: This is a great, convenient, 4 pack of pillow inserts. I had bought some decorative sea life pillow covers that had been sitting in my linen closet for months now waiting for me to make my way to Michaels to buy inserts. I was thrilled to see that Amazon sells these, and a 4 pack is just what I needed. These are the right size (18\"), well made, sturdy and fit inside my cases perfectly.  These are great for my living room set. Perfect!",
+            "metadata": {
+              "is_authoritative": false,
+              "product_id": "B07D4B8VCH",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "doc_id": "lr_366a5588374bc76c",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "created_at": "2018-09-01T11:17:09+00:00"
+            },
+            "distance": 1.0250102281570435
+          },
+          {
+            "id": "lr_8c7b69c7b34d9ae9",
+            "document": "Review Title: Great pillowcase, and soft on your hair!\nReview Text: Where has this pillowcase been all my life?! I got my hair cut, and my stylist said &#34;Your hair is really dry and coarse in the back&#34; I told her it always has been- just in that spot- & she told me to get a silk pillowcase- because otherwise, we rub our head all around when we sleep and it is hard on our hair & it breaks it and damages it. With silk- (and satin- but she said silk is better) your hair will slide. This damage can also happen with car headrests. The pillowcase is very soft and nice. Now I just need one for my car! Like a silk bucket seat headrest cover! (Hint hint Alaska Bear!)",
+            "metadata": {
+              "doc_id": "lr_8c7b69c7b34d9ae9",
+              "created_at": "2017-05-12T08:32:11+00:00",
+              "product_id": "B09NY55Y4Y",
+              "doc_type": "long_review",
+              "user_id": "AGCPAPUHXYA3EEIL2KGSQTGO5HRA",
+              "is_authoritative": false,
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.0513166189193726
+          },
+          {
+            "id": "lr_40cc84c0e755c795",
+            "document": "Review Title: For the money, these are nice\nReview Text: Have I had better pillowcases and sheets? Yes. But these are very nice, soft, not the highest quality but for under $15 they are great for me to switch to mid week (without having to wash the entire sheet set). These are soft, 400 thread count and a nice quality made sheet (has held up nicely to at least 4 washes already). Like I said, these are nice to have as a spare set. Highly recommend!",
+            "metadata": {
+              "created_at": "2021-08-02T22:00:29+00:00",
+              "doc_id": "lr_40cc84c0e755c795",
+              "category_code": "home_kitchen",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "doc_type": "long_review",
+              "product_id": "B0C2QMC67S",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false
+            },
+            "distance": 1.0570296049118042
+          },
+          {
+            "id": "lr_afa4e0a12e458a39",
+            "document": "Review Title: It’s a win!\nReview Text: Quick shipping on the travel pillow.<br /><br />It comes in a storage bag, along with a mask and ear plugs.<br /><br />The pillow is sturdy and supportive.  The material is supper soft!  It feels nice against the skin.",
+            "metadata": {
+              "product_id": "B098K6ZWJ5",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "created_at": "2021-05-16T18:23:17+00:00",
+              "doc_id": "lr_afa4e0a12e458a39",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "user_id": "AHREXOGQPZDA6354MHH4ETSF3MCQ"
+            },
+            "distance": 1.0574009418487549
+          },
+          {
+            "id": "lr_d1f76c8571f1311f",
+            "document": "Review Title: You won’t be sorry!\nReview Text: So soft, fabulous addition to my obsession with pillows! Ordered it in another color as well. Extremely happy with my purchase",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "created_at": "2020-09-18T20:15:14+00:00",
+              "doc_type": "long_review",
+              "doc_id": "lr_d1f76c8571f1311f",
+              "source": "amazon_2023/reviews",
+              "product_id": "B082SPZ3B7",
+              "user_id": "AGMJ3EMDVL6OWBJF7CA5RGJLXN5A",
+              "is_authoritative": false
+            },
+            "distance": 1.0846903324127197
+          },
+          {
+            "id": "lr_fe6b844ee5472720",
+            "document": "Review Title: Slippery pillow\nReview Text: I wanted to love the silk pillow cases, but I don’t.  The color (dusty lavender) was perfect and they seem well made.  But all night I had to keep pulling it down away from the headboard.  It might be great for someone who stays in one place when they sleep, but I toss and turn and the pillow moves up towards the headboard and I have to keep pulling it down because it’s “slippery”.<br /><br />Also, I sleep warm and and can’t stand a hot pillow under my head.  I thought the pillowcase would stay cooler as some had said it did for them.  I also didn’t notice it did anything for my hair or complexion.<br /><br />So I haven’t used the second pillowcase I bought and won’t be getting any others.",
+            "metadata": {
+              "created_at": "2021-05-25T03:29:28+00:00",
+              "doc_type": "long_review",
+              "product_id": "B08YNDB1XR",
+              "category_code": "home_kitchen",
+              "doc_id": "lr_fe6b844ee5472720",
+              "source": "amazon_2023/reviews",
+              "user_id": "AHHBXLYVZCDODBPA2NTPSACJD6CA",
+              "is_authoritative": false
+            },
+            "distance": 1.0960794687271118
+          },
+          {
+            "id": "lr_2661a58e5599b6de",
+            "document": "Review Title: Sooo soft\nReview Text: Left mine in a hotel last year they didn’t return it or the pillow. Happy to have a new set!",
+            "metadata": {
+              "product_id": "B082WPMKK3",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "user_id": "AGMJ3EMDVL6OWBJF7CA5RGJLXN5A",
+              "doc_id": "lr_2661a58e5599b6de",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "created_at": "2019-02-06T17:57:51+00:00"
+            },
+            "distance": 1.101785659790039
+          },
+          {
+            "id": "lr_6c5619e132fa66d6",
+            "document": "Review Title: Going to return\nReview Text: Edit, customer service sent out another & it is great.<br />Bought this as a gift. She sent me a pic showing a black skid mark on pillow case where it was damaged st the warehouse and zipper broke off as she unzipped it",
+            "metadata": {
+              "product_id": "B09BDWPD1N",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "created_at": "2022-03-13T22:53:49+00:00",
+              "source": "amazon_2023/reviews",
+              "user_id": "AFGEM6BXCYHUILEOA3P2ZYBEF2TA",
+              "doc_id": "lr_6c5619e132fa66d6",
+              "is_authoritative": false
+            },
+            "distance": 1.1037153005599976
+          },
+          {
+            "id": "lr_a7938e66097d63f7",
+            "document": "Review Title: Perfect for everything - minus stud earrings. :-)\nReview Text: I was really excited about this jewelry rack, and I couldn't have been more thrilled to see it hung on the wall. (Yep, hubs took care of that part. :-)) I researched quite a few storage solutions for jewelry and found several valet/racks that might fir the bill, but this one seemed to have the most versatility in terms of storage of different kinds of jewelry (bracelets, dangle earrings, long and short necklaces, hair ties, etc.) I love that the lower round racks actually spin in a circle  - great for storing long necklaces & for easy access! I use one of the upper horizontal bars to store my hair bands to keep the cats from getting them. The mesh screen is perfect for dangle earrings. I ALMOST gave this 4 stars instead of 5 because there is no solution for stud earrings. The designers thought of everything else but a tray that could hold miscellaneous baubles & earrings with posts. My solution to this was that I hung a small jewelry pouch from the valet and stored those earrings inside the pouch. It means I have to go rooting through the bag a lot, but really this jewelry valet is just perfect for storing everything else and it looks so cute on the wall. Since I really love it I decided to give it 5 stars, since it does exactly what it's advertised to do. My friends always compliment it and it's helped to keep me MUCH more organized. I posted a picture for you with all my stuff on it so you can see how I've organized everything. Good luck and I hope you like it as much as I do!",
+            "metadata": {
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "product_id": "B00SI2PUXE",
+              "user_id": "AGGZ357AO26RQZVRLGU4D4N52DZQ",
+              "source": "amazon_2023/reviews",
+              "created_at": "2012-12-05T02:41:17+00:00",
+              "doc_id": "lr_a7938e66097d63f7",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.1230772733688354
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 3,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic",
+        "keyword": "Iconic",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:49+00:00",
+      "finished_at": "2026-03-18T17:50:49+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 4,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic Collection",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:50+00:00",
+      "finished_at": "2026-03-18T17:50:50+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_1a9c58176b0dfae4",
+            "document": "Review Title: Great set for a gift\nReview Text: Got this as a birthday gift for my S-O and he loved it! Great value for what you get in the kit.",
+            "metadata": {
+              "user_id": "AHDZ3PFHIGTE7EOQBUMVRBFRMWJQ",
+              "product_id": "B07VV31PHP",
+              "doc_id": "lr_1a9c58176b0dfae4",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "category_code": "home_kitchen",
+              "created_at": "2022-03-13T21:30:08+00:00"
+            },
+            "distance": 1.1448944807052612
+          },
+          {
+            "id": "lr_e0e1ccdd3d46919a",
+            "document": "Review Title: Very nice journaling set!\nReview Text: This is a very nice journaling set.  It's so easy to personalize your journal.  It has elegant features, not child-like.  This would be a great gift for any age.  Get to journaling and enjoy the personalization!",
+            "metadata": {
+              "user_id": "AHATA6X6MYTC3VNBFJ3WIYVK257A",
+              "product_id": "B09N15BSWJ",
+              "category_code": "office_products",
+              "doc_id": "lr_e0e1ccdd3d46919a",
+              "created_at": "2018-07-31T17:30:18+00:00",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.1987497806549072
+          },
+          {
+            "id": "lr_ed7d34b3f06b1cad",
+            "document": "Review Title: Great Assortment!\nReview Text: I've been using The Happy Planner for the past few years. I love them! I buy a lot of their stickers. I was so excited to get these. It's a great assortment. They are perfect for my planner. The quality is good and as expected. The pictures and illustrations are lovely! I have had a lot of fun using them !",
+            "metadata": {
+              "doc_id": "lr_ed7d34b3f06b1cad",
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "source": "amazon_2023/reviews",
+              "created_at": "2022-08-19T00:48:42+00:00",
+              "is_authoritative": false,
+              "product_id": "B0B3S75WTR"
+            },
+            "distance": 1.2464416027069092
+          },
+          {
+            "id": "lr_592b3c40777a5698",
+            "document": "Review Title: Great Assortment of Stickers!\nReview Text: This is a great assortment of planner stickers! The artwork is great. The quality of the stickers is very nice. The stickers are divided into seasons and there are plenty of great options to choose from. It's always fun having new stickers!!",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_592b3c40777a5698",
+              "is_authoritative": false,
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "created_at": "2020-12-12T03:50:10+00:00",
+              "doc_type": "long_review",
+              "product_id": "B07R8QMNV7"
+            },
+            "distance": 1.2572481632232666
+          },
+          {
+            "id": "lr_b6736ce0cffbe504",
+            "document": "Review Title: Beautiful\nReview Text: One of the the beautiful things I ever purchased fo my self. Unbelievable quality and handmade. I love this notes book which I use for a diary.",
+            "metadata": {
+              "doc_type": "long_review",
+              "product_id": "B0BLVPTD2P",
+              "user_id": "AH3OG6QD6EDJGZRVCFKV4B66VWNQ",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "category_code": "office_products",
+              "created_at": "2022-01-21T17:42:03+00:00",
+              "doc_id": "lr_b6736ce0cffbe504"
+            },
+            "distance": 1.258398413658142
+          },
+          {
+            "id": "lr_d0fc07eabf443d6d",
+            "document": "Review Title: photo project\nReview Text: I bought these because I have/had 3 giant tubs of loose photos, negatives, film, etc from the ancient days when people actually used cameras and film.  I feel like I have protected these artifacts for my daughter who may find them amusing 50 years from now.  At least it's better than loose in a tub.  I also bought 3 ring binders to store them all in.  Hope I don't have to do that ever again. :)",
+            "metadata": {
+              "created_at": "2014-06-13T22:24:05+00:00",
+              "product_id": "B07VZYRKJQ",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "category_code": "electronics",
+              "doc_id": "lr_d0fc07eabf443d6d",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.2963519096374512
+          },
+          {
+            "id": "lr_aa14660eebac16bd",
+            "document": "Review Title: Tons of Stickers!\nReview Text: I have been quite impressed with this set of stickers. First of all, there are so many stickers! There's holidays, occasions, work, errands, productivity, seasons, and more. Secondly, I was pleased to see several of them were printed on matte paper instead of glossy. Those ones were the ones with spaces to write on. I appreciate that so I don't have to worry about using the right markers so they don't smear. The stickers are all vibrant and colorful. They have good adhesion. This is really a great set of stickers to have!",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "doc_id": "lr_aa14660eebac16bd",
+              "product_id": "B08XWYX896",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "created_at": "2021-05-06T23:20:39+00:00",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false
+            },
+            "distance": 1.3057115077972412
+          },
+          {
+            "id": "lr_72cae62999ef7658",
+            "document": "Review Title: Nice Quality Postcards\nReview Text: This is an interesting set of vintage styled postcards. They are a nice quality. I selected this for the botanical, mushroom, and butterfly cards. My daughter plans to use some of them in decorating her room next year. The description mentions the types of cards in this set, but I didn't pay attention to it. So when I was looking through them, I thought it was an odd set. In addition to the botanical & butterfly themed ones, there is one with Christmas sheet music. There are about 10 or so that just don't have the same vibe as the rest of them.",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "created_at": "2021-06-24T22:40:47+00:00",
+              "doc_id": "lr_72cae62999ef7658",
+              "is_authoritative": false,
+              "product_id": "B0928ZY7S4"
+            },
+            "distance": 1.3080899715423584
+          },
+          {
+            "id": "lr_85c252b68c9ee62a",
+            "document": "Review Title: Great cards.\nReview Text: I loved these Christmas cards. They are great quality. The images of Charley brown and his friends is gorgeous. I was excited to send out to friends and family.  I even displayed one with the  Christmas cards I received because I liked it so much.",
+            "metadata": {
+              "category_code": "office_products",
+              "created_at": "2020-01-07T18:31:17+00:00",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_85c252b68c9ee62a",
+              "user_id": "AF5MJENGAL5G6BUFIVMH5LRSZ6EA",
+              "product_id": "B08Q55QRVX",
+              "doc_type": "long_review"
+            },
+            "distance": 1.3081010580062866
+          },
+          {
+            "id": "lr_0644d6de588361db",
+            "document": "Review Title: Great item\nReview Text: Very useful organizer for scarves. Nice to have different size holes for different sized scarves. Keeps my closet nice and tidy!",
+            "metadata": {
+              "created_at": "2018-11-13T20:29:38+00:00",
+              "product_id": "B00AJE5SH2",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "doc_id": "lr_0644d6de588361db",
+              "user_id": "AFGNIWCBLQT2QIXXKIW7Q6VREZRQ",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.3124665021896362
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 5,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "pillowcases",
+        "category_code": "home_kitchen",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:52+00:00",
+      "finished_at": "2026-03-18T17:50:52+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_5b18fcb172bb1eaf",
+            "document": "Review Title: Great soft pillowcases!\nReview Text: I got these pillowcases in a King size smoke gray color. These are super soft and well made pillowcases. They are also super soft which makes them great to sleep on. Don't really have anything negative to say, I did order another full set in white because I liked them so much. Highly recommend.",
+            "metadata": {
+              "created_at": "2021-04-22T20:26:22+00:00",
+              "is_authoritative": false,
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "source": "amazon_2023/reviews",
+              "category_code": "home_kitchen",
+              "doc_id": "lr_5b18fcb172bb1eaf",
+              "doc_type": "long_review",
+              "product_id": "B0C2QKXVD2"
+            },
+            "distance": 0.7560573816299438
+          },
+          {
+            "id": "lr_8c7b69c7b34d9ae9",
+            "document": "Review Title: Great pillowcase, and soft on your hair!\nReview Text: Where has this pillowcase been all my life?! I got my hair cut, and my stylist said &#34;Your hair is really dry and coarse in the back&#34; I told her it always has been- just in that spot- & she told me to get a silk pillowcase- because otherwise, we rub our head all around when we sleep and it is hard on our hair & it breaks it and damages it. With silk- (and satin- but she said silk is better) your hair will slide. This damage can also happen with car headrests. The pillowcase is very soft and nice. Now I just need one for my car! Like a silk bucket seat headrest cover! (Hint hint Alaska Bear!)",
+            "metadata": {
+              "user_id": "AGCPAPUHXYA3EEIL2KGSQTGO5HRA",
+              "doc_id": "lr_8c7b69c7b34d9ae9",
+              "source": "amazon_2023/reviews",
+              "category_code": "home_kitchen",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "product_id": "B09NY55Y4Y",
+              "created_at": "2017-05-12T08:32:11+00:00"
+            },
+            "distance": 0.8507511615753174
+          },
+          {
+            "id": "lr_fe6b844ee5472720",
+            "document": "Review Title: Slippery pillow\nReview Text: I wanted to love the silk pillow cases, but I don’t.  The color (dusty lavender) was perfect and they seem well made.  But all night I had to keep pulling it down away from the headboard.  It might be great for someone who stays in one place when they sleep, but I toss and turn and the pillow moves up towards the headboard and I have to keep pulling it down because it’s “slippery”.<br /><br />Also, I sleep warm and and can’t stand a hot pillow under my head.  I thought the pillowcase would stay cooler as some had said it did for them.  I also didn’t notice it did anything for my hair or complexion.<br /><br />So I haven’t used the second pillowcase I bought and won’t be getting any others.",
+            "metadata": {
+              "created_at": "2021-05-25T03:29:28+00:00",
+              "user_id": "AHHBXLYVZCDODBPA2NTPSACJD6CA",
+              "product_id": "B08YNDB1XR",
+              "doc_id": "lr_fe6b844ee5472720",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "category_code": "home_kitchen",
+              "is_authoritative": false
+            },
+            "distance": 0.8994297981262207
+          },
+          {
+            "id": "lr_366a5588374bc76c",
+            "document": "Review Title: Great pillow inserts!\nReview Text: This is a great, convenient, 4 pack of pillow inserts. I had bought some decorative sea life pillow covers that had been sitting in my linen closet for months now waiting for me to make my way to Michaels to buy inserts. I was thrilled to see that Amazon sells these, and a 4 pack is just what I needed. These are the right size (18\"), well made, sturdy and fit inside my cases perfectly.  These are great for my living room set. Perfect!",
+            "metadata": {
+              "created_at": "2018-09-01T11:17:09+00:00",
+              "product_id": "B07D4B8VCH",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_366a5588374bc76c",
+              "category_code": "home_kitchen",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "doc_type": "long_review"
+            },
+            "distance": 0.946015477180481
+          },
+          {
+            "id": "lr_fe281fd69075a683",
+            "document": "Review Title: Comfortable\nReview Text: Soft, smooth, pleasing to sleep on.  Because these pillowcases are fitted and zippered, they stay put.",
+            "metadata": {
+              "product_id": "B082WPMKK3",
+              "source": "amazon_2023/reviews",
+              "doc_type": "long_review",
+              "category_code": "home_kitchen",
+              "created_at": "2021-05-30T04:54:22+00:00",
+              "is_authoritative": false,
+              "doc_id": "lr_fe281fd69075a683",
+              "user_id": "AHZ6XMOLEWA67S3TX7IWEXXGWSOA"
+            },
+            "distance": 0.9639207720756531
+          },
+          {
+            "id": "lr_afa4e0a12e458a39",
+            "document": "Review Title: It’s a win!\nReview Text: Quick shipping on the travel pillow.<br /><br />It comes in a storage bag, along with a mask and ear plugs.<br /><br />The pillow is sturdy and supportive.  The material is supper soft!  It feels nice against the skin.",
+            "metadata": {
+              "product_id": "B098K6ZWJ5",
+              "category_code": "home_kitchen",
+              "user_id": "AHREXOGQPZDA6354MHH4ETSF3MCQ",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_afa4e0a12e458a39",
+              "created_at": "2021-05-16T18:23:17+00:00",
+              "is_authoritative": false
+            },
+            "distance": 0.9809443354606628
+          },
+          {
+            "id": "lr_17cab2c63e05b19c",
+            "document": "Review Title: Happy with my purchase.\nReview Text: I bought 3 of these pillow cases for 3 girls in my family, ranging in age from 4 to 12 years old.  I also purchased pillows for the cases, that were one size larger than the cases, as suggested by another purchaser in a review.  As mentioned in the comments, I did have to do a bit of cramming to get the pillow into the case, but it did give me a fuller, firmer pillow and I was glad I listened to that comment.  I think they would have been kind of flat, had I used the same size.  I didn't buy these for their decorative value.  I gave the pillows to the girls as we were waiting for dinner to be served at a family gathering.  We hardly saw the girls the rest of the night because they were having so much fun &#34;writing&#34; on the pillows and figuring different things they could draw/write.  Everyone who saw the pillows thought they were a great gift and I saw, first hand, how much they were enjoyed. I don't know how long it will be before the sequins fall off because the threads holding them on finally break after being pushed around and around, but so far so good.  They seem to be well made with an &#34;invisible&#34; zipper and &#34;velvet&#34; backing.  I'd buy them again.",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "user_id": "AHHBXLYVZCDODBPA2NTPSACJD6CA",
+              "product_id": "B08284R8YB",
+              "created_at": "2017-05-05T05:42:58+00:00",
+              "doc_id": "lr_17cab2c63e05b19c",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.0063495635986328
+          },
+          {
+            "id": "lr_40cc84c0e755c795",
+            "document": "Review Title: For the money, these are nice\nReview Text: Have I had better pillowcases and sheets? Yes. But these are very nice, soft, not the highest quality but for under $15 they are great for me to switch to mid week (without having to wash the entire sheet set). These are soft, 400 thread count and a nice quality made sheet (has held up nicely to at least 4 washes already). Like I said, these are nice to have as a spare set. Highly recommend!",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "created_at": "2021-08-02T22:00:29+00:00",
+              "doc_id": "lr_40cc84c0e755c795",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "product_id": "B0C2QMC67S"
+            },
+            "distance": 1.0091170072555542
+          },
+          {
+            "id": "lr_67813d78d865d03f",
+            "document": "Review Title: Pillow mess\nReview Text: It said they were machine washable. In washing before I used, 1 pillow came open and stuffing is everywhere. I should have washed them in the pillow cases.",
+            "metadata": {
+              "created_at": "2020-08-04T15:08:37+00:00",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_67813d78d865d03f",
+              "user_id": "AHLC5H2CEWSAOXOA53VIIROLPZKA",
+              "product_id": "B0BP9QCWQX",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.0303287506103516
+          },
+          {
+            "id": "lr_03055e9d30a1d7aa",
+            "document": "Review Title: Flat pillows after a week\nReview Text: The cotton pillows were great for about a week. The week went by then they went flat. They were at a great price and I see why. They are great for neck pain",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "user_id": "AHGTHCERTEZUXNBLJ5SWHK2CDLXA",
+              "created_at": "2018-11-20T22:05:51+00:00",
+              "doc_id": "lr_03055e9d30a1d7aa",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "product_id": "B087NBDBSK"
+            },
+            "distance": 1.055349349975586
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 6,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic Collection Pillowcases",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:56+00:00",
+      "finished_at": "2026-03-18T17:50:56+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B092RFLGSR",
+            "document": "Title: AWLAND Pillowcases Standard Size Pillow Cases Protectors Egyptian Microfiber 19 x 29 inch Bedding Pillow Covers Set of 2 - Orange\nDescription: High Quality: High Quality Bedding - Better to wick away sweat and moisture; keep your skin stay healthy and feeling fresh. Key features: Queen size(Standard): 19x29inch(48x74cm)  Better to wick away sweat and moisture. Comfortable for Every Sleeping Position. No zippered, easily on and off. Worry-free Warranty: Lifetime 100% satisfaction guaranteed from Awland ensures long-lasting user experience of your valuable purchase. An honest and reliable customer-service is here ready to assist you with any potential issues. Package Includes: 2 x Pillowcases  ( Pillowcases only, pillow inserts are not included!)\nFeatures: Pillowcase Measures - 19 x 29 inch (48 x 74 cm) Set of 2! (Only Pillowcases, Pillow inserts are NOT included!) | SUPERIOR QUAILITY - High Quality Bedding - Better to wick away sweat and moisture,keep your skin stay healthy and feeling fresh. | SOFT & COMFORTABLE - Comfortable for Every Sleeping Position, Premium fabric has soft and smooth feel, comfortable to skin, breathable durable and stylish. Exquisite craft, repels sweat, gives you a healthy and peaceful sleep. | EASY TO CARE - Set of 2 Queen Size(Standard) Pillow Cases, No zippered, easily on and off, hand washed with cool water! Do NOT use the warm water and machine washed. | NO RISK - We believe in the quality of our fabric so much that we offer 100% satisfaction guarantees for the lifetime of our products.* If you don’t fall in love with your purchase, simply message us and we will go above & beyond to make things right with you- whether that’s a full refund or a replacement, there’ll be no questions asked.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Pillowcases",
+            "metadata": {
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B092RFLGSR",
+              "product_id": "B092RFLGSR",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "seller_id": "sl_8bdacb76b937b32e",
+              "brand_id": "br_8bdacb76b937b32e"
+            },
+            "distance": 0.8164873719215393
+          },
+          {
+            "id": "pd_home_kitchen_B01BXV8HH2",
+            "document": "Title: Luxurious Collections 100% Egyptian Cotton 600 Thread Count (1) Pair Pillow Shams Solid/Plain by Standard 20\" x 26\" (50 x 66 cm), Aqua Blue\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Pillow Shams",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "product_id": "B01BXV8HH2",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B01BXV8HH2",
+              "seller_id": "sl_fe5dbbcea5ce7e29",
+              "doc_type": "product_description"
+            },
+            "distance": 0.82791668176651
+          },
+          {
+            "id": "pd_home_kitchen_B08SL2Y8X3",
+            "document": "Title: Yteseery Boho Throw Pillow Covers Set of 2, Natural Cotton Decorative Pillow Cases with Tassels for Sofa Couch Chair Car Bed, Modern Geometric Pattern Cushion Covers 18x18 Inch\nFeatures: Cotton\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "seller_id": "sl_b50e1f9c6a6a7a55",
+              "doc_id": "pd_home_kitchen_B08SL2Y8X3",
+              "brand_id": "br_b50e1f9c6a6a7a55",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "category_code": "home_kitchen",
+              "product_id": "B08SL2Y8X3"
+            },
+            "distance": 0.860499382019043
+          },
+          {
+            "id": "pd_home_kitchen_B0C4Y7Z4SQ",
+            "document": "Title: Taysta Pillowcases Decorative Autumn Fall Blue Gray Cinderella Pumpkin Watercolor Throw Pillow Covers Case Cases Cover Cushion Sofa Size 16x16 Inches Two Side\nFeatures: Polyester | Material:100% polyester.Fabric selection and strictly controls the shrinkage and fastness of the fabric,smoothness,and durability. | Size:16x16 inches(40x40cm),Inexpensive way to change decor.Double sided printing. | Benefits:Extremely breathable and hypoallergenic. It is cool to sleep on and can help prevent bed sweats.Hair to slide over the pillowcase very gently and freely,reducing facial wrinkles and preventing dry knotted hair. | Hidden zipper design makes the pillowcase hold the pillow perfectly.Big opening and longer zipper allow you to easily fit the pillow into the pillowcase. | It will provide her/him with quality,comfortable sleep.Gives you bedroom a nice flare.\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "brand_id": "br_bf9a16bdaf6de703",
+              "doc_id": "pd_home_kitchen_B0C4Y7Z4SQ",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "product_id": "B0C4Y7Z4SQ",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_bf9a16bdaf6de703"
+            },
+            "distance": 0.8869566917419434
+          },
+          {
+            "id": "pd_home_kitchen_B0125XFB2G",
+            "document": "Title: Lljpcovers Custom Funny Bacon Background Rectangle Pillow Case 20 X 30 Inch Cloth Simulation Zippered Pillow Cover One Side Print\nDescription: Do you want a unique, personalized pillow case? Here you can find what you prefer, or u are free to send us the picture you want to be customized on the pillow case!With a middle size of (20'' x 30'') ,this personalized pillowcase make your room out of the ordinary. Enjoy simple luxury Pillowcase Pair featuring. These durable pillowcases drape beautifully and provide a quick yet elegant update to any bedroom d¨|cor. Available in a wide variety of colors and with matching sheet sets and duvet cover sets available separately, creating the perfect bedroom look has never been so simple.\nFeatures: Size: 20 X 30, one-sided, cloth simulation | Pillow insert are not included | Pre-shrunk fabric, washable at 60 degree centigrade | High quality hidden zipper on one side | Personalized picture or words on the pillowcase with your own design\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "doc_type": "product_description",
+              "brand_id": "br_97494a2aa36bbb3f",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B0125XFB2G",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_97494a2aa36bbb3f",
+              "product_id": "B0125XFB2G"
+            },
+            "distance": 0.8909388780593872
+          },
+          {
+            "id": "pd_home_kitchen_B08GGC27LF",
+            "document": "Title: JYXIUBS 2-Pack Velvet Soft Decorative Square Throw Pillow Cover Cushion Covers Pillow case, Home Decor Decorations for Sofa Couch Bed Chair (Off-White, 18\"X18\")",
+            "metadata": {
+              "product_id": "B08GGC27LF",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B08GGC27LF",
+              "brand_id": "br_685796ee1448cb2b",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_685796ee1448cb2b",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:19+00:00"
+            },
+            "distance": 0.8983778357505798
+          },
+          {
+            "id": "pd_home_kitchen_B07GGGFW9D",
+            "document": "Title: 4-Pack Christmas Throw Pillowcase Decor Sofa Cushion Cover Car Tree 18\"x18\"\nDescription: ➤Note ➤ Shippment :Shipped via USPS,Takes 10-20 days for Shipping ◄ Please ignore Amazon Standard delivery ◄ ★｡◕‿◕｡ Wakeu Serve ★ Any question, please contact us, we will reply within 24 hours (^ _ ^)   ★｡◕‿◕｡ Package Content★: 4pc Christmas Thriller pillow, Christmas Square Pillow Cover Cushion Case Pillowcase Zipper Closure -----Size Details----- Size: 18\"x18\" (approx 45cm*45cm) ------------Features---------- - Ideal for Christmas / December 25 / Thanksgiving  - Pattern: Santa / snowman / happy Christmas tree / snowflake  -Fashionable and cute,comfortable to touch wear  - Dress your home with more uniqueness and cuteness  - Suitable for daily, festval, photgraphy,gift etc -----▲▲▲Notice-----\nFeatures: Zipper closure | Hand Wash Only | ➤Note ➤ Shippment :Shipped via USPS,Takes 10-20 days for Shipping ◄ Please ignore Amazon Standard delivery ◄ Cushion Covers :Suitable for all seasons: Spring Summer Autumn/Fall Winter | Pillowcase Material: Cotton Blend | Hidden Zippered Closure| Size: 18\"x18\" (approx 45cm*45cm) Square | A good choice for spring summer Decoration or Friend gift | Cushion Covers Perfect for your Home, Living Room, Office, Family, Bedroom, Bed, Sofe, Car, Seat, Bedroom Decoration. Apply kids children baby Adult Student Boy Girl Teenagers Home Decor. | Cushion case : Vintage Fashion Original Design,Colored Artsy. Bright colors. As popular as other color or pattern such as Purple Blue Red Beige Black White Pink Grey Green Brown Gold Silver Yellow,the model floral rectangular cat tropical\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "doc_id": "pd_home_kitchen_B07GGGFW9D",
+              "seller_id": "sl_914141a9631c424d",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "product_id": "B07GGGFW9D"
+            },
+            "distance": 0.9090161323547363
+          },
+          {
+            "id": "pd_home_kitchen_B08RHP4841",
+            "document": "Title: JZS 100% Natural Mulberry Silk Pillowcase for Hair and Skin, 19 Momme Silk and Cotton Bed Pillow Case with Hidden Zipper 1 Pack (Ivory, King 20\"X36\")\nFeatures: 100% PURE SILK& COTTON: made of 100% pure silk and cotton. 6A Highest Grade Silk is very silky. At the same time, it has a pure cotton surface underside, breathable and comfortable. | COTTON UNDERSIDE: We designed as a double-sided pillowcase. Silk sides are very suitable for summer use and will be cool when you sleep. The other side is made of cotton, suitable for all seasons, and everyone in the family can use it. | PILLOWCASE FOR HAIR AND SKIN: Pure silk pillowcase to prevent your hair knotted and tangled upon waking, reduce static electricity and maintain skin firmness and reduce wrinkles. | ELEGANT GIFT: Silk pillowcase is very noble and elegant, very suitable for family, lovers and friends. At the same time, this silk pillowcase has a double-sides design, which can be used as a feature. This is a very suitable product as a gift. | 1 PCS PILLOW: We use attractive packaging to deliver the 1 piece pillowcase set to you. Here are two sizes you can choose: Queen Size(20\" x 30\") and King Size(20\" x 36\") fits most size pillows.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Pillowcases",
+            "metadata": {
+              "brand_id": "br_995af46c3958608c",
+              "doc_id": "pd_home_kitchen_B08RHP4841",
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_995af46c3958608c",
+              "product_id": "B08RHP4841"
+            },
+            "distance": 0.9175509810447693
+          },
+          {
+            "id": "pd_home_kitchen_B01KFVCSA8",
+            "document": "Title: Gillberry Home Decor Pillow, Halloween Pumpkin Square Pillow Cover Cushion Case Pillowcase Zipper Closure (H)\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B01KFVCSA8",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "product_id": "B01KFVCSA8"
+            },
+            "distance": 0.9199719429016113
+          },
+          {
+            "id": "pd_home_kitchen_B0893C3QRM",
+            "document": "Title: Kiuree Farmhouse Decorative Throw Pillow Covers 18x18 inch Cute Faux Stripe Leather Accent Pillow for Couch Boho Modern Decor Pillow (Coffee)\nDescription: Kiuree is a creative brand in home decor industry to make your life more colorful. Classic bold stripe in black and white become a dramatic neutral, making it easy to mix and match with solids and prints. Clean, structured lines add a touch of simplicity to your outdoor style with these farmhouse pillow covers. The trendy design makes it a cute and classic accent to any type of decor – from contemporary to rustic to farmhouse. Feature: ★Material：90% cotton+10% faux leather ★Double-Side Stripe Design ★Double Stitched and Serged in all hems ★Cotton yarn-dyed fabric, not printed stripe. ★Invisible zipper Please Note ★Only Pillow Cover, Not including pillow insert ★Washing tip: Wash it with cold water and let it air dry ★The color may vary slightly because of different screens display ★May have 1-2 cm deviation because of handmade Reasonable price Add finishing touch to any room with these high end quality pillow covers and easily establish the minimal and fashion feel while you don't need breaking the bank account\nFeatures: Material & Package: Medium Weight Cotton with Faux Leather Accent, 18x18 inch couch pillows for living room. (Please note: Only Pillow Cover, no filler) | Minimalist & Class: Brighten the your home with this Leather Striped Pillow Cover. Brown leather in bold hues form the central band – make a cute style for this stripe throw pillow cover. | Mix & Match: Classic bold stripe in black and white become a dramatic neutral, making it easy to mix and match with solids and prints. Clean, structured lines add a touch of simplicity to your outdoor style with these farmhouse pillow covers. The trendy design makes it a cute and classic accent to any type of decor – from contemporary to rustic to farmhouse. | High Crafted : Our cushion pillow case made with double stitching to avoid fraying and ripping. And the zipper is strengthened. It will be more durable. Each pillow cover made with premium quality, handcrafted with premium polyester fabrics that resist weather and fading in sunlight. 100% safe materials, Please feel free to purchase | Modern Home Decor: This boho throw pillow is top quality scandinavian home decor for your sweet home. Can be used in your living room or in the bedroom. brings a designer touch to your home decoration. The perfect collaboration of decorative throw covers for living rooms, bedrooms, nurseries, or even commercial use in hotels, lobbies, spas, or doctor’s offices, indoor & outdoor, etc. Leather throw pillow will last you many fun occasions and seasons to come.\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "seller_id": "sl_735d55df2638ab16",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "brand_id": "br_735d55df2638ab16",
+              "doc_id": "pd_home_kitchen_B0893C3QRM",
+              "product_id": "B0893C3QRM"
+            },
+            "distance": 0.9262368679046631
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 7,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic Collection Pillowcases",
+        "keyword": "Iconic Collection Pillowcases",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:50:59+00:00",
+      "finished_at": "2026-03-18T17:50:59+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 8,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Iconic",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:01+00:00",
+      "finished_at": "2026-03-18T17:51:01+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_90800c25f9a0e791",
+            "document": "Review Title: Very happy customer\nReview Text: I had very high hopes for this sign as I had already ordered and received the coordinating ribbon for a wreath. Well, this sign exceeded my expectations. Very happy with my purchase!",
+            "metadata": {
+              "doc_id": "lr_90800c25f9a0e791",
+              "product_id": "B07914HLSX",
+              "category_code": "home_kitchen",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "doc_type": "long_review",
+              "created_at": "2021-01-08T22:38:15+00:00",
+              "user_id": "AGMJ3EMDVL6OWBJF7CA5RGJLXN5A"
+            },
+            "distance": 1.3624025583267212
+          },
+          {
+            "id": "lr_b2f3380cf0275105",
+            "document": "Review Title: Adorable\nReview Text: My daughter loved these to represent us… she’s an elephant lover so thank you! Just precious!!!",
+            "metadata": {
+              "doc_id": "lr_b2f3380cf0275105",
+              "user_id": "AHX4XWVVQUKT3FCNWCVASDF4Q56Q",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "product_id": "B09646LSRF",
+              "source": "amazon_2023/reviews",
+              "created_at": "2022-03-17T00:43:43+00:00"
+            },
+            "distance": 1.382645845413208
+          },
+          {
+            "id": "lr_60a2e2fa369723ef",
+            "document": "Review Title: Elsa was all the rage last night!\nReview Text: What a great idea! I have a granddaughter (6 years old) who is a big Frozen fan. I put this on last evening, knowing my son and his wife and child were coming over for dinner. You should have seen the look on the little ones face when she saw me wearing this in the kitchen! I was the biggest hit of the evening, I know she would love this apron as well, but it is made for an adult. I am looking to try to get one for he in a children's size so she can be a character with me next time we bake cookies together. I think this is a cool little apron if you are a mom or grandmom hosting a kid's party in your home or even just some one on one baking party in your home. Colorful, fits well, an is a really cool way to entertain the kids!",
+            "metadata": {
+              "doc_id": "lr_60a2e2fa369723ef",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "category_code": "home_kitchen",
+              "doc_type": "long_review",
+              "product_id": "B00V2TT62G",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "created_at": "2015-05-13T20:40:53+00:00"
+            },
+            "distance": 1.397322416305542
+          },
+          {
+            "id": "lr_10c1957e08b1a518",
+            "document": "Review Title: Maple leaf attache\nReview Text: This is a beautiful item.  I get lots of compliments.  It's functional and everything I wanted.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "category_code": "electronics",
+              "created_at": "2018-10-28T16:50:03+00:00",
+              "doc_id": "lr_10c1957e08b1a518",
+              "doc_type": "long_review",
+              "product_id": "B06XD94B2F",
+              "user_id": "AHPUT3ITXCHQJO7OMF74LEMYHIVA",
+              "is_authoritative": false
+            },
+            "distance": 1.4086360931396484
+          },
+          {
+            "id": "lr_152e55f04a723512",
+            "document": "Review Title: I like it!! Sweet and substantial in size...\nReview Text: Very cute ornament- it is also pretty large/substantial in size. I got this to commemorate a trip taken with a couple of my daughters and I am very happy with it for that purpose. Mine did come with a hairline crack/crazing toward the bottom but since I wasn't sure if I would return to get another with the same issue I just kept it. It isn't perfect painting/glitter wise but it's actually pretty good and hand painted blown glass ornaments almost never are &#34;perfect&#34;. Fingers crossed it doesn't break on me due to the small crack!!!",
+            "metadata": {
+              "product_id": "B00CBE65IE",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_152e55f04a723512",
+              "user_id": "AGKASBHYZPGTEPO6LWZPVJWB2BVA",
+              "source": "amazon_2023/reviews",
+              "created_at": "2017-01-30T15:25:15+00:00",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.4125280380249023
+          },
+          {
+            "id": "lr_18b61d093063af75",
+            "document": "Review Title: I love him\nReview Text: I love this little salt and pepper shaker holder. It looks exactly like the picture and adds a nice touch to my table.",
+            "metadata": {
+              "doc_type": "long_review",
+              "doc_id": "lr_18b61d093063af75",
+              "created_at": "2020-05-09T20:56:25+00:00",
+              "product_id": "B00PELIAPC",
+              "user_id": "AHXBL3QDWZGJYH7A5CMPFNUPMF7Q",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.420257806777954
+          },
+          {
+            "id": "lr_0ad7507e030563e8",
+            "document": "Review Title: Beautiful piece for the bathroom\nReview Text: Love this tissue holder. First it is substantial and heavy (not made cheaply). The color blends wonderfully in my cream colored and pastel guest bathroom. I have ordered more to match this piece from the collection (i.e. the wastebasket and cup). I will be doing reviews on them when they arrive this week. I have nothing bad to say, InterDesign makes a quality product.",
+            "metadata": {
+              "product_id": "B078Y2Q5XV",
+              "created_at": "2014-05-31T12:45:07+00:00",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_0ad7507e030563e8",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "category_code": "home_kitchen",
+              "is_authoritative": false,
+              "doc_type": "long_review"
+            },
+            "distance": 1.4405919313430786
+          },
+          {
+            "id": "lr_6f7e00c87c148961",
+            "document": "Review Title: AWESOME\nReview Text: a friend told me he had this and it was great  .. ive been looking at it and looking at it .. and he convinced me i needed it  ... alexa is pretty funny at times ...  i saw that angel stand for it  .. i wish they had more choices  ... nothing caught my eye  maybe someday one will",
+            "metadata": {
+              "created_at": "2017-12-18T00:37:55+00:00",
+              "user_id": "AHGAOIZVODNHYMNCBV4DECZH42UQ",
+              "product_id": "B01K8B8YA8",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_6f7e00c87c148961",
+              "source": "amazon_2023/reviews",
+              "category_code": "electronics"
+            },
+            "distance": 1.4481241703033447
+          },
+          {
+            "id": "lr_628a8adcf44741f7",
+            "document": "Review Title: Beautiful\nReview Text: I have received so many compliments. I had to get a bigger vehicle because I commute to work and I had sedan but I was hit, my car was totaled and I was injured. Therefore I got Silver Chevy Equinox  and this beautiful crystal vehicle ornament.",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "user_id": "AEOKAIB6OJVB5FRZGLEB3YAK5UBQ",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_628a8adcf44741f7",
+              "is_authoritative": false,
+              "created_at": "2019-06-18T18:28:06+00:00",
+              "doc_type": "long_review",
+              "product_id": "B01NBFARQB"
+            },
+            "distance": 1.44991934299469
+          },
+          {
+            "id": "lr_3d0618fcd87f01d5",
+            "document": "Review Title: Nice and big Graduation banner\nReview Text: This is just like it is pictured. It is big and the colors are nice. I am going to put it on the Garage door. It will fit nicely. I would buy this again.",
+            "metadata": {
+              "product_id": "B09V19FR6M",
+              "is_authoritative": false,
+              "category_code": "electronics",
+              "doc_type": "long_review",
+              "user_id": "AE7Y5RLYIKHOZB5NKKOEKYG2SPSQ",
+              "source": "amazon_2023/reviews",
+              "created_at": "2021-05-22T21:33:25+00:00",
+              "doc_id": "lr_3d0618fcd87f01d5"
+            },
+            "distance": 1.4544020891189575
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 99053,
+    "output_tokens": 854,
+    "total_tokens": 99907,
+    "prompt_eval_count": 99053,
+    "eval_count": 854
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/review_sql_hybrid_v3.jsonl",
+    "instance_id": "cr_mh3_02_0004",
+    "template_id": "cr_mh3_02",
+    "group": "multi_hop",
+    "hop_count": 3,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "title_in_category": "Mellanni King Pillow Cases 4 Pack - Iconic Collection Pillowcases - Hotel Luxury, Extra Soft, Cooling Pillow Covers - Envelope Closure - Wrinkle, Fade, Stain Resistant (4 PC King Size 20\"x40\", Black)",
+      "price": 27.0,
+      "currency": "USD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions",
+      "catalog_home_kitchen",
+      "offers_home_kitchen"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product_id",
+        "inputs": {
+          "description_quote": "Title: Mellanni King Pillow Cases 4 Pack - Iconic Collection Pillowcases - Hotel Luxury, Extra Soft, Cooling Pillow Covers - Envelope Closure - Wrinkle, Fade, Stain Resistant (4 PC King Siz...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B0C5KC2M3R",
+          "product_id": "B0C5KC2M3R"
+        }
+      },
+      {
+        "step_id": "s2",
+        "table": "catalog_home_kitchen",
+        "action": "lookup category title/path by product_id",
+        "inputs": {
+          "product_id": "B0C5KC2M3R"
+        },
+        "outputs": {
+          "title_in_category": "Mellanni King Pillow Cases 4 Pack - Iconic Collection Pillowcases - Hotel Luxury, Extra Soft, Cooling Pillow Covers - Envelope Closure - Wrinkle, Fade, Stain Resistant (4 PC King Size 20\"x40\", Black)",
+          "category_path": "Home & Kitchen > Bedding > Sheets & Pillowcases > Pillowcases"
+        }
+      },
+      {
+        "step_id": "s3",
+        "table": "offers_home_kitchen",
+        "action": "latest offer by product_id",
+        "inputs": {
+          "product_id": "B0C5KC2M3R"
+        },
+        "outputs": {
+          "offer_id": "of_5d19f42acaafd869",
+          "price": 27.0,
+          "currency": "USD"
+        }
+      }
+    ]
+  }
+}

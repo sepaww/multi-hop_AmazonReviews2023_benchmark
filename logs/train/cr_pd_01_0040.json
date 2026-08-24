@@ -1,0 +1,286 @@
+{
+  "run_id": "4e8cfbf7-be75-4126-9b34-6f8396b49d15",
+  "started_at": "2026-03-18T15:47:28+00:00",
+  "finished_at": "2026-03-18T15:47:55+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Can you find the product description document and product ID for the Ikfashoni Halloween Shower Curtain Set in the home kitchen category?",
+  "final_answer": "The product description document for the **Ikfashoni Halloween Shower Curtain Set** in the home kitchen category is:\n\n- **Product ID**: `B08BR39SQD`\n- **Document ID**: `pd_home_kitchen_B08BR39SQD`\n\nThe document title is: *\"Ikfashoni 4Pcs Halloween Shower Curtain Set with Non-Slip Rugs, Toilet Lid Cover and Bath Mat, Horror Skull Shower Curtain with 12 Hooks, Skeleton Fabric Shower Curtain for Bathroom, Waterproof\"*",
+  "reasoning_chunks": [
+    "The user is asking for a product description document and product ID for a specific product: \"Ikfashoni Halloween Shower Curtain Set\" in the home kitchen category.\n\nI need to:\n1. First search for product descriptions related to this product in the home kitchen category\n2. The product description search function is `chroma_amz_bench_product_descriptions_search`\n3. I should use the query_text parameter to search for \"Ikfashoni Halloween Shower Curtain Set\"\n4. I should also filter by category_code for home kitchen, but I don't know the exact category_code yet\n\nLet me start with a semantic search using the product name. I'll use the product descriptions search function with the query text.\n\nActually, looking at the available functions, I have:\n- `chroma_amz_bench_product_descriptions_search` - for product descriptions\n- `sql_catalog_home_kitchen_lookup` - for home kitchen catalog attributes\n\nI should first try to search for the product description using the semantic search function. Let me use the query_text parameter with the product name.\n\nHowever, I notice that the product descriptions search function doesn't have a category_code parameter in its properties... wait, let me check again.\n\nLooking at `chroma_amz_bench_product_descriptions_search`:\n- query_text (required)\n- keyword (optional)\n- doc_id (optional)\n- category_code (optional)\n- product_id (optional)\n- brand_id (optional)\n- seller_id (optional)\n- user_id (optional)\n- doc_type (optional)\n- is_authoritative (optional)\n- source (optional)\n- created_at (optional)\n\nSo category_code is available. But I don't know what the category_code is for home kitchen. Let me first try a semantic search without the category filter to see if I can find the product.\n\nActually, let me think about this differently. The user is asking for a product in the \"home kitchen category\". I should search for the product description using the semantic search with the product name, and I can optionally filter by category_code if I knew it.\n \nI'll proceed with a semantic search using the full product name to locate the relevant product description. This approach will help me find the specific product details without needing the exact category code initially.",
+    "The first hit in the semantic search results is for \"Ikfashoni 4Pcs Halloween Shower Curtain Set\" with product_id \"B08BR39SQD\" and doc_id \"pd_home_kitchen_B08BR39SQD\". This matches the user's request.\n\nLet me provide the answer with the requested fields."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for a product description document and product ID for a specific product: \"Ikfashoni Halloween Shower Curtain Set\" in the home kitchen category.\n\nI need to:\n1. First search for product descriptions related to this product in the home kitchen category\n2. The product description search function is `chroma_amz_bench_product_descriptions_search`\n3. I should use the query_text parameter to search for \"Ikfashoni Halloween Shower Curtain Set\"\n4. I should also filter by category_code for home kitchen, but I don't know the exact category_code yet\n\nLet me start with a semantic search using the product name. I'll use the product descriptions search function with the query text.\n\nActually, looking at the available functions, I have:\n- `chroma_amz_bench_product_descriptions_search` - for product descriptions\n- `sql_catalog_home_kitchen_lookup` - for home kitchen catalog attributes\n\nI should first try to search for the product description using the semantic search function. Let me use the query_text parameter with the product name.\n\nHowever, I notice that the product descriptions search function doesn't have a category_code parameter in its properties... wait, let me check again.\n\nLooking at `chroma_amz_bench_product_descriptions_search`:\n- query_text (required)\n- keyword (optional)\n- doc_id (optional)\n- category_code (optional)\n- product_id (optional)\n- brand_id (optional)\n- seller_id (optional)\n- user_id (optional)\n- doc_type (optional)\n- is_authoritative (optional)\n- source (optional)\n- created_at (optional)\n\nSo category_code is available. But I don't know what the category_code is for home kitchen. Let me first try a semantic search without the category filter to see if I can find the product.\n\nActually, let me think about this differently. The user is asking for a product in the \"home kitchen category\". I should search for the product description using the semantic search with the product name, and I can optionally filter by category_code if I knew it.\n \nI'll proceed with a semantic search using the full product name to locate the relevant product description. This approach will help me find the specific product details without needing the exact category code initially."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Ikfashoni Halloween Shower Curtain Set\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first hit in the semantic search results is for \"Ikfashoni 4Pcs Halloween Shower Curtain Set\" with product_id \"B08BR39SQD\" and doc_id \"pd_home_kitchen_B08BR39SQD\". This matches the user's request.\n\nLet me provide the answer with the requested fields."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description document for the **Ikfashoni Halloween Shower Curtain Set** in the home kitchen category is:\n\n- **Product ID**: `B08BR39SQD`\n- **Document ID**: `pd_home_kitchen_B08BR39SQD`\n\nThe document title is: *\"Ikfashoni 4Pcs Halloween Shower Curtain Set with Non-Slip Rugs, Toilet Lid Cover and Bath Mat, Horror Skull Shower Curtain with 12 Hooks, Skeleton Fabric Shower Curtain for Bathroom, Waterproof\"*"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Ikfashoni Halloween Shower Curtain Set",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:47:46+00:00",
+      "finished_at": "2026-03-18T15:47:46+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B08BR39SQD",
+            "document": "Title: Ikfashoni 4Pcs Halloween Shower Curtain Set with Non-Slip Rugs, Toilet Lid Cover and Bath Mat, Horror Skull Shower Curtain with 12 Hooks, Skeleton Fabric Shower Curtain for Bathroom, Waterproof\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "product_id": "B08BR39SQD",
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B08BR39SQD",
+              "brand_id": "br_5edda8db9e6c9197",
+              "seller_id": "sl_5edda8db9e6c9197"
+            },
+            "distance": 0.37392181158065796
+          },
+          {
+            "id": "pd_home_kitchen_B07WQWM3MC",
+            "document": "Title: LIVILAN Christmas Shower Curtain Set for Bathroom with 12 Hooks, Fabric Merry Xmas Baubles on Pine Tree Twig Print Holiday Bathroom Curtain, Brown, 72\" X 72\" Machine Washable\nFeatures: CHRISTMAS BATHROOM DECORATION- The colorful christmas baubles and ribbons on pine tree twig shower curtain for bathroom decoration is suitable for any type of bathroom furniture.Vivid color, clear images, durable and non-fading unique xmas shower curtain will brighten up your bathroom and bring a festive vibe. | PREMIUM QUALITY- 100% polyester shower liner serves healthy and long life use, applicable to home decoration. | REINFORCED TOP HEM - This shower curtain has reinforced top hem, which makes sure the curtain never falls when you are in the shower. | IN THE PACKAGE - You will receive : One shower curtain; 12 C-shaped hooks included. | QUALITY GUARANTEE: If you have any issue upon receiving the item, please contact us immediately. We will respond within 24 hours and make sure your issue is well taken care of.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "product_id": "B07WQWM3MC",
+              "is_authoritative": true,
+              "seller_id": "sl_ee34eb3118352e67",
+              "doc_id": "pd_home_kitchen_B07WQWM3MC",
+              "brand_id": "br_ee34eb3118352e67",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.7221542000770569
+          },
+          {
+            "id": "pd_home_kitchen_B07DXG83F3",
+            "document": "Title: WorthTrust Santa Claus Shower Curtain, Merry Christmas Shower Curtain Dreamlike The Snow Man Waterproof Fabric Polyester Shower Curtain Bathroom Shower Curtain Decor 70\" x 70\"\nFeatures: Polyester\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B07DXG83F3",
+              "doc_id": "pd_home_kitchen_B07DXG83F3",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_e0d39b36f5f78d06",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description"
+            },
+            "distance": 0.7628386616706848
+          },
+          {
+            "id": "pd_home_kitchen_B07YVJHNTR",
+            "document": "Title: All American Collection Holiday Christmas New Year Traditional Bathroom with Shower Curtain Bath Mat Rug Set (Shower Curtain Only, Holiday Plaid)\nDescription: Revive your bathroom instantly with this Holiday Shower Curtain from All American Collection. Celebrate the most wonderful and joyful time of year right. These elegant curtains will make your home sparkle with joy!!\nFeatures: 100% Polyester | 100% Polyester for easy care | 72\" x 72\" Standard Polyester Shower Curtain | Holiday Plaid Theme | Does not include the shower hooks | Great Gift for the Holidays!\nCategory Path: Home & Kitchen > Bath",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07YVJHNTR",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "doc_type": "product_description",
+              "brand_id": "br_b908c4df88be176c",
+              "seller_id": "sl_b908c4df88be176c",
+              "source": "amazon_2023/meta",
+              "product_id": "B07YVJHNTR"
+            },
+            "distance": 0.7709310054779053
+          },
+          {
+            "id": "pd_home_kitchen_B09TS7TY5B",
+            "document": "Title: Ocean Dolphins Bathroom Sets with Shower Curtain and Rugs and Accessories, Underwater World Shower Curtain Sets, Sea Fish Shower Curtains for The Bathroom,Aquatic Life Fish Bathroom Decor 4 Pcs\nFeatures: Polyester | [Premium Bathroom Accessories]: Our shower curtain is made of high-quality polyester fabric, ensuring excellent waterproof performance. The anti-slip bathroom rugs and mats set feature soft, comfortable polyurethane memory foam filling, and a cozy coral velvet microfiber outer material that's skin-friendly, relieving pressure and fatigue on your feet. The non-slip shower carpets and bath rugs are equipped with PVC dots on the bottom to prevent shifting and skidding, ensuring your safety. | [The Shower Curtain Set Includes]: The waterproof shower curtain measures 72\"L x 72\"W, while the plush bathroom mat is 23.6\"L x 15.7\"W. The set also includes an o-toilet cover (16.5\"L x 14.6\"W) and a U-shaped rug (17.7\"L x 15.8\"W), all designed to fit most standard-sized bathrooms. | [Effortless Installation]: Our bathroom set comes with 12 complimentary, sturdy hooks, making installation a breeze. The shower curtain features 12 reinforced grommets for easy hanging, while the non-slip bath mat and toilet lid cover ensure safety and comfort. | [Elevate Your Bathroom Decor]: Thanks to the yellow abstract stylish shower curtain by ArtSocket you can create a relaxing & harmonious bathing atmosphere, while also adding an eye-catching decor piece to your bathroom interior. This stylish 4-piece bathroom set is perfect for your home, motel, hotel, or dormitory.Happy bath times ahead! | [Absolutely Easy Care]: For all-time relaxing moments at home! Fully unwind during a lovely bath or shower and enjoy your peace of mind knowing that the Bathroom Sets with Shower Curtain and Rugs are conveniently machine washable in cold water - time-saving and hassle-free, what’s not to love?\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B09TS7TY5B",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_8c389385a371821c",
+              "is_authoritative": true,
+              "seller_id": "sl_8c389385a371821c",
+              "product_id": "B09TS7TY5B"
+            },
+            "distance": 0.7710078954696655
+          },
+          {
+            "id": "pd_home_kitchen_B08175D249",
+            "document": "Title: Ambesonne Rustic Shower Curtain, Wooden Gate and Handle Under The Sunlight House Entry Weathered Country Historic Medieval, Cloth Fabric Bathroom Decor Set with Hooks, 69\" W x 84\" L, Persian Orange\nFeatures: Your purchase will help victims of recent major earthquakes in Turkey since we donate a percentage of our profits to local NGOs helping with quake relief efforts. | Measurements - 69” wide x 84” long extra. No liner needed. 12 hooks included. Made in Turkey. | Made from - High quality %100 polyester Turkish fabric material. Water resistant. Non-vinyl. Non-PEVA. | Easy to use - Machine washable and dries fast. Features vibrant colors and clear image. No fading. | Adds great perspective - Bold graphics printed with state of the art digital printing technology. | Designer artwork - Not a common usual shower curtain you can find anywhere. Unique. Genuine. Fun.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "brand_id": "br_75a52db6b9225600",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_75a52db6b9225600",
+              "doc_id": "pd_home_kitchen_B08175D249",
+              "product_id": "B08175D249"
+            },
+            "distance": 0.7822542190551758
+          },
+          {
+            "id": "pd_home_kitchen_B0BKJZ41WT",
+            "document": "Title: Flamingo Shower Curtain Pink Flamingo Live in The Sunshine Shower Curtain with 12 Hooks Fabric Waterproof Curtains Palm Leaf Bathroom Curtain Decor 60''x72''\nDescription: Standard Size Shower Curtain :60 x 72 Inch (152x 183 centimeter), 72 x 72 Inch (183 x 183 centimeter) Durable Shower Curtain Hooks And Grommet comes with 12 hooks, you can easy to install onto the shower curtain rod. Good Waterproof Performance The front and back of the fabric are treated with waterproofing, let water bead stay on the surface, quick to repel and dry. Vivid Pattern The pretty shower curtain is suitable for any bathroom furniture. Creative and unique pattern makes you enjoy your bath time.\nFeatures: 【Premium Material】-This Flamingo Shower Curtain is Made of Made of polyester fabric is fast-drying,waterproof and durable,smooth surface,soft and comfortable,strong sense of droop,wrinkle-resistant,increase of service life.The advanced digital printing with bright colors and beautiful patterns lights up your bathroom, bring you a pleasant bath time. | 【Size】- Two available sizes,Small:60\"W x 72\"L,Large:72\"W x 72\"L.Suitable for standard bathtub and shower area.This size is suitable for most home bathrooms, Please confirm whether the size is suitable for you. | 【Install and Disassemble Quickly】- The shower curtain with 12 plastic hooks.There are grommets on the top, and the shower curtain can be hung on the pole quickly by using curtain rings. When you want to clean or replace the shower curtain, it can be removed easily. | 【Multi-purpose】: Bathroom, hotel, door curtain,camper decor,hotel,travel,dorm showers,room partition curtain, dorm room curtain, wardrobe curtain, car curtain for travel, party backdrop.And it can be used as a window curtain or as a liner for a cloth shower curtain. | 【Care Instructions】- Machine washable in cold water, hang to dry, do not bleach. Polyester fabric and special dyeing technology can prevent the deformation and fading after washing.The color will stay nice and vibrant for years.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_c2b94bece4be0a64",
+              "seller_id": "sl_c2b94bece4be0a64",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B0BKJZ41WT",
+              "product_id": "B0BKJZ41WT"
+            },
+            "distance": 0.8163233399391174
+          },
+          {
+            "id": "pd_home_kitchen_B083KJ9R4K",
+            "document": "Title: Popular Bath 936759 Michelle, Shower Curtain\nDescription: Light up your bathroom room with this unique design Shower curtain, quick, easy and affortable update to your bathroom's décor with elegance that is crafted to highlight your taste.\nFeatures: Polyester | Gorgeous Design: Fashionable for any bathroom or spa, Michelle Collection will add a modern touch to your room. Create a unique room that matches your personal style with bathroom accessories that showing off your style. | Light up your bathroom room with this unique design Shower curtain, quick, easy and affortable update to your bathroom's décor with elegance that is crafted to highlight your taste. | Enhance Your Décor: Elegant Michelle shower curtain design is sleek and modern to classic with trendy design adds a fresh clean look to any bathroom space. Take your bathroom décor to stylish level with stunning and great touch of elegance to your bathroom. | IDEAL GIFT – This modern and contemporary design features a durable material shower curtain, which will add a classy addition to any bathroom. | Durable Long lasting design with polyster material. Button holes for easy hanging - shower hooks sold separately. Iron as needed do not bleach hang to dry. Measures 72\" x 70\"\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtains",
+            "metadata": {
+              "seller_id": "sl_51e3a21bbe8bffdb",
+              "doc_id": "pd_home_kitchen_B083KJ9R4K",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "product_id": "B083KJ9R4K",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "is_authoritative": true
+            },
+            "distance": 0.8357832431793213
+          },
+          {
+            "id": "pd_home_kitchen_B093WCKRYQ",
+            "document": "Title: 4 PCS Floral Shower Curtain Sets with Non-Slip Rugs Toilet Lid Cover and Bath Mat Bathroom Sets\nDescription: Create Your Exclusive Space: Feel comfortable and relax with the bathroom decor in your bath time. Size Information: The shower curtain size: 71\" L × 71\" W, the bathroom rug size: 29.5\" L × 17.7\" W, the toilet lid cover size: 17.7\" L × 14\" W, the U shape rug size: 17.7\" L × 14.9\" W. This bathroom sets size is suitable for most bathrooms.\nFeatures: 【Enjoy Your Bath Time】 Designed with beautiful flower which can relax you body. Let's enjoy the pleasant bath time with the floral shower curtain set. | 【Skin-friendly Material】 This shower curtain set is made of soft and comfotable polyster fiber, which is waterproof and durable. | 【Machine Washable】 Machine wash at low temperature and gentle, or hand wash in cold water. | 【Size Information】 Shower curtain size: 71\" L × 71\" W, the bathroom rug size: 29.5\" L × 17.7\" W, the toilet lid cover size: 17.7\" L × 14\" W, the U shape rug size: 17.7\" L × 14.9\" W. This bathroom sets size is suitable for most bathrooms. | 【Free Hooks & Quality Guarantee】 Our bathroom set comes with 12 free hooks for you. Please contact us first if there are any size or quality issues that bother you. We will definitely provide you with a satisfactory solution.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Bathroom Accessory Sets",
+            "metadata": {
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "product_id": "B093WCKRYQ",
+              "doc_type": "product_description",
+              "brand_id": "br_4a940c5a1888fff6",
+              "seller_id": "sl_4a940c5a1888fff6",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B093WCKRYQ"
+            },
+            "distance": 0.861401379108429
+          },
+          {
+            "id": "pd_home_kitchen_B076DZYG1D",
+            "document": "Title: Vandarllin Home&Family Eco-Friendly Colorful Aztec Feather Art Bathroom Shower Curtain with Rings Waterproof Curtain (Extra Long 72\" x 84\", Multi)\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "brand_id": "br_26dfbf875b632feb",
+              "doc_id": "pd_home_kitchen_B076DZYG1D",
+              "product_id": "B076DZYG1D",
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "doc_type": "product_description",
+              "seller_id": "sl_26dfbf875b632feb"
+            },
+            "distance": 0.8768399357795715
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 11716,
+    "output_tokens": 716,
+    "total_tokens": 12432,
+    "prompt_eval_count": 11716,
+    "eval_count": 716
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0040",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B08BR39SQD",
+      "product_id": "B08BR39SQD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Ikfashoni 4Pcs Halloween Shower Curtain Set with Non-Slip Rugs, Toilet Lid Cover and Bath Mat, Horror Skull Shower Curtain with 12 Hooks, Skeleton Fabric Shower Curtain for Bathroom,...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B08BR39SQD",
+          "product_id": "B08BR39SQD"
+        }
+      }
+    ]
+  }
+}

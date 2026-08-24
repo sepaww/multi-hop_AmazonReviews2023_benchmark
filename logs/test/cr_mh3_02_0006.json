@@ -1,0 +1,352 @@
+{
+  "run_id": "fa819e8a-f74b-4f0d-bcf3-ca1b087199d8",
+  "started_at": "2026-03-18T17:51:26+00:00",
+  "finished_at": "2026-03-18T17:51:35+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the price, currency, and title in the office_products category for the product described as 'Cadence nesting chairs can take you anywhere' with a breathable mesh back and a silver base?",
+  "final_answer": "The **Regency Cadence Nesting Chair, Black** (product_id: B06ZZGPD93) in the office_products category has:\n\n- **Price**: $108.29\n- **Currency**: USD\n- **Title**: Regency Cadence Nesting Chair, Black",
+  "reasoning_chunks": [
+    "The user is asking for information about a product in the office_products category. They want to know:\n1. Price\n2. Currency\n3. Title in the category\n\nThe product is described as 'Cadence nesting chairs can take you anywhere' with a breathable mesh back and a silver base.\n\nI need to:\n1. First search for product descriptions that match this description in the office_products category\n2. Then get the offer information (price, currency) for that product\n3. Get the title in category from the catalog\n\nLet me start by searching for product descriptions with the query text about the Cadence nesting chairs."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for information about a product in the office_products category. They want to know:\n1. Price\n2. Currency\n3. Title in the category\n\nThe product is described as 'Cadence nesting chairs can take you anywhere' with a breathable mesh back and a silver base.\n\nI need to:\n1. First search for product descriptions that match this description in the office_products category\n2. Then get the offer information (price, currency) for that product\n3. Get the title in category from the catalog\n\nLet me start by searching for product descriptions with the query text about the Cadence nesting chairs."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Cadence nesting chairs can take you anywhere breathable mesh back silver base\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product described as 'Cadence nesting chairs can take you anywhere' with a breathable mesh back and a silver base is the **Regency Cadence Nesting Chair, Black** with product_id **B06ZZGPD93**.\n\nNow I need to retrieve the price and currency for this product in the office_products category."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=sql_offers_office_products_lookup args={\"product_id\":\"B06ZZGPD93\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "The **Regency Cadence Nesting Chair, Black** (product_id: B06ZZGPD93) in the office_products category has:\n\n- **Price**: $108.29\n- **Currency**: USD\n- **Title**: Regency Cadence Nesting Chair, Black"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Cadence nesting chairs can take you anywhere breathable mesh back silver base",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:29+00:00",
+      "finished_at": "2026-03-18T17:51:29+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B06ZZGPD93",
+            "document": "Title: Regency Cadence Nesting Chair, Black\nDescription: Cadence nesting chairs can take you anywhere. A breathable mesh back conforms to users' needs and the seat flips up to provide a unique nesting option. The stylish silver base features four casters for easy mobility and the seat is upholstered with a lasting black fabric. The Cadence looks great in sets and is perfect for large training rooms, labs, classrooms, cafes or waiting rooms. All Regency chairs are backed by a 5-year limited manufacturer's warranty on chair bases and frames and a 2-year limited manufacturer's warranty on chair mechanisms and upholstery.\nFeatures: Flip up seat allows for nesting of several chairs, saving storage space | Breathable mesh back allows for air flow, comfort and support | Silver frame includes casters for easy mobility | Two-year limited manufacturer's warranty | Seat Height: 18\" from floor, Seat Dimensions: 16\"W x 16\"D\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Stacking Chairs",
+            "metadata": {
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "seller_id": "sl_626edd9bd22307c8",
+              "doc_type": "product_description",
+              "product_id": "B06ZZGPD93",
+              "brand_id": "br_626edd9bd22307c8",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B06ZZGPD93"
+            },
+            "distance": 0.6007770299911499
+          },
+          {
+            "id": "pd_office_products_B07MZN1F3B",
+            "document": "Title: SONGMICS Mesh Ergonomic Office Chair with Contoured Backrest, Home Swivel High Back Computer Chair Flip up Armrests, Tilt Lock Function, Black UOBN86B\nFeatures: OPTIMAL COMFORT: The organic polymer foam padded seat (20 1/8” W x 19 5/8” D), the ergonomic backrest (25 5/8” high) with breathable mesh and lumbar support, and upholstered headrest provide optimal support for all day comfort | ADJUSTABLE: The mesh padded armrests help relax your arms; armrests can be flipped up to offer an arm-less swivel chair option without detaching anything and can fit under the desk to save space; seat height is fully adjustable; tilt function helps you lean back and forth to comfortably nap(Suitable for heights under 5'10'') | STURDY & STRONG: 5-star steel base and safety gas lift enhance the stability and strength; max. capacity 330lbs | EASY MOBILITY: The executive chair runs smoothly on PU casters in silence and is suitable for most flooring; perfect mesh chair for your office, conference room, or home study | EASY ASSEMBLY: Numbered fittings in blister package will not go missing or get mixed up during transport; includes illustrated instructions and assembly tool; extra 1 caster and 1 for each type of screw\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Managerial & Executive Chairs",
+            "metadata": {
+              "product_id": "B07MZN1F3B",
+              "doc_id": "pd_office_products_B07MZN1F3B",
+              "seller_id": "sl_32ae2c0de508a67a",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_32ae2c0de508a67a",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products"
+            },
+            "distance": 1.0409246683120728
+          },
+          {
+            "id": "pd_office_products_B07Z63TW9J",
+            "document": "Title: SEATZONE Mid Back Office Task Chair Without Arms Ergonomic Computer Desk Chair\nFeatures: ★ERGONOMIC POSTURE SUPPORT-Ergonomic back frame provides support and comfort. | ★HEAVY DUTY AND DURABLE OFFICE FURNITURE- Durable sandwich mesh and 250 pound weight capacity. | ★THE CHAIR HAS A HIGH QUALITY GAS LIFT AND FIVE CLAWS - The five-claw and gas lift of this chair are certified by SGS. We have spent many years developing and designing these two key components to ensure that they do not cause problems in use. It's also guaranteed that you won't get hurt while using it. | ★THE CUSHIONS AND BACKREST ARE MADE OF ECO-FRIENDLY- Cushions and backrest sponges have been tested over a long period of time to ensure that they do not rot.At the same time, it also has good air permeability, even sitting for a long time will be more comfortable. | ★CUSTOMER SERVICE-30 days return and refund guarantee. We also provide 12-month limited warranty for original buyers. Please feel free to contact us if you have any problem with this mesh chair.\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Managerial & Executive Chairs",
+            "metadata": {
+              "doc_type": "product_description",
+              "product_id": "B07Z63TW9J",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B07Z63TW9J",
+              "seller_id": "sl_3c12d1db53aceba8",
+              "is_authoritative": true,
+              "brand_id": "br_3c12d1db53aceba8"
+            },
+            "distance": 1.1231118440628052
+          },
+          {
+            "id": "pd_office_products_B00320K3D4",
+            "document": "Title: Wire Mesh Cushion Red\nDescription: An icon of Mid-Century modern, the Wire dining chair comes in three finishes: chrome, matte black, or matte white; as well as in two heights: dining and bar. It is made of a welded solid steel frame with six cushion color options: black, white, red, orange, green, grey, and espresso. Sold separately.\nFeatures: Soft Leatherette Seat | Fit Perfectly on the Zuo Mesh and Wire Chair | Comfortable Design | Country of Origin is China\nCategory Path: Office Products > Office Furniture & Lighting > Furniture Accessories > Back & Seat Cushions",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "doc_id": "pd_office_products_B00320K3D4",
+              "seller_id": "sl_93299d186a1d99ec",
+              "product_id": "B00320K3D4",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "brand_id": "br_93299d186a1d99ec"
+            },
+            "distance": 1.1612658500671387
+          },
+          {
+            "id": "pd_office_products_B0BLXZ1NKY",
+            "document": "Title: Flash Furniture Bradley Vibrant Orange and Chrome Drafting Stool with Tractor Seat\nDescription: If you need a chair that is versatile enough for the workbench in your garage, stand-up desk in your home office and the island in your kitchen then this orange drafting stool with tractor seat is just the ticket. The back and swivel seat are made from high-density plastic for durability and a sleek, shiny finish and can be cleaned with a solvent and water based cleaner such as foam. Easily raise or lower the height of this drafting chair using the pneumatic adjustment lever, conveniently located under the seat. Plastic floor glides protect your floor by sliding smoothly when you need to move it and the heavy-duty, chrome base and foot ring complement the stool's modern design. This contemporary drafting stool with comfort molded tractor seat combines leading edge style with great functionality.\nFeatures: Take a break from the \"serious seating\" and have some fun with this colorful \"tractor\" seat drafting chair. Easily adjust your seat height with the pneumatic lever under the seat. | Comfort molded seat, high density plastic construction | Heavy duty chrome base with 16\" draft ring and pneumatic seat height adjustment for a custom sitting experience | Modern on-trend style task office chair | PRODUCT MEASUREMENTS: Overall Size: 17.25\"W x 20\"D x 32.5-41\"H; Seat Size: 17.25\"W x 13.5\"D x 22-30.5\"H; Back Size: 14\"W x 10.5\"H\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Drafting Chairs",
+            "metadata": {
+              "brand_id": "br_66e67d2c1430cc9e",
+              "seller_id": "sl_66e67d2c1430cc9e",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B0BLXZ1NKY",
+              "category_code": "office_products",
+              "product_id": "B0BLXZ1NKY",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1640102863311768
+          },
+          {
+            "id": "pd_office_products_B08G8942DQ",
+            "document": "Title: PUZXRRY Gel Seat Cushion - Double Layer Egg Gel Cushion with Breathable Non-Slip Cover for Office Car Wheelchair, Black\nFeatures: DURABLE - The design of the honeycomb mesh allows the cushion to have sufficient support, high elasticity and maintain good air permeability. Elastic self cooling gel material maintains its original shape durably.And it won't lose its support even after long term use. When used for long sitting periods, it will continue to provide the comfortable soft support. | COMFORTABLE - Size: 16.5×14×1.5 inches, weighing about 1050 g. Suitable for: office, kitchen, restaurant, car, travel and other occasions. | RELIEVES PAIN - Provides maximum support and comfort while reducing pressure on the coccyx / tailbone and promotes healthy posture, Great for office, home, travel, car seat or wheelchair use. | EASY TO WASH - We’ve included a soft, machine-washable slip cover. When you need to clean it, just toss it in the wash! Package includes: 1* Seat cushion; 1* non-slip cover.. | AFTER SALES SERVICE - We provide 2 years of after-sale production service, if there is any problem, we will unconditional return or refund.If you have any questions, please feel free to contact us,we will solve your problem as soon as possible until you satisfied.\nCategory Path: Office Products > Office Furniture & Lighting > Furniture Accessories > Back & Seat Cushions",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_id": "pd_office_products_B08G8942DQ",
+              "brand_id": "br_7c8a3a48fd59be9e",
+              "product_id": "B08G8942DQ",
+              "seller_id": "sl_7c8a3a48fd59be9e",
+              "is_authoritative": true
+            },
+            "distance": 1.177575945854187
+          },
+          {
+            "id": "pd_office_products_B09LY9XLYM",
+            "document": "Title: Lunarable Monstera Chair Seating Cushion Set of 2, Hawaiian Tropical Leaves Botanical Aloha Rhythmic Print on Dark Tone Backdrop, Seat Pads for Office with Anti-Slip Backing, 16\"x16\", Fern Green\nDescription: Made from - 100% Polyester fabric and foam filling. Stylish print with soft texture & vibrant colors. Features - With its anti-slip backing, it stays in place. You will get through your office day comfortably. Easy to care & use - You can easily clean your pillows by wiping them with a wet cloth.  Durable and Long-lasting - It creates extra support with a super firm structure. You can use it for a long time.  The savior of long working hours, the chair cushion is with you with its most stylish patterns. Does your back hurt when sitting in the office? Don't let your desk job cause you health problems! Create the proper sitting position by providing support with Chair Cushion and say hello to a life without pain! Choose patterns that will reflect your character with chair sitting cushions created with beautiful designs, and sit back and enjoy. The color and texture of not only your clothes but also your office supplies are crucial. Do not miss this product that will relax you both physically and psychologically. Thanks to the anti-slip backing, it does not slip easily, stays stable throughout the day, and does not disturb you. It does not cause discomfort to your body with its soft texture. The colors of its high-quality outer sheath never fade. It is also quite easy to clean. If you accidentally spill anything on it, you can easily wipe it clean with a wet cloth. It provides full support thanks to its extra firm structure. It creates extra support for short people, causing you to find an ergonomic chair. Don't bother buying a new chair. For maximum comfort, do yourself a favor and get rid of back pain by seating chair cushions.\nFeatures: Your purchase will help victims of recent major earthquakes in Turkey since we donate a percentage of our profits to local NGOs helping with quake relief efforts. | Set of 2 pieces - 16\" long x 16\" wide x 1.3\" high. Chair seating cushion designed for utmost comfort. | Made from - 100% Polyester fabric and foam filling. Stylish print with soft texture & vibrant colors. | Features - Has 17\" straps & non-slip backing so it can be kept firmly on the chair. Water-resistant. | Versatile - It can be used on kitchen seats, rocking chairs, and plastic chairs. Indoor and outdoor use. | Durable and Long-lasting - It creates extra support with a super firm structure. You can use it for a long time.\nCategory Path: Office Products > Office Furniture & Lighting > Furniture Accessories > Back & Seat Cushions",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "product_id": "B09LY9XLYM",
+              "brand_id": "br_c4653a1172225ba1",
+              "doc_id": "pd_office_products_B09LY9XLYM",
+              "category_code": "office_products",
+              "seller_id": "sl_c4653a1172225ba1"
+            },
+            "distance": 1.2063699960708618
+          },
+          {
+            "id": "pd_office_products_B07R4TNV5T",
+            "document": "Title: Modway Depict Mid Back Aluminum Office Chair in Brown\nDescription: Gradually elevated steps take you higher with the Depict midback office chair. Wind steadily through the day as you progress forward to achieve your goals. Depict comes with a padded vinyl back and waterfall seat, polished aluminum arms and base, five dual-wheel nylon casters for easy movement over hardwood or carpeted surfaces, full 360 degree swivel, and pneumatic height adjustment. Come closer to better workspace or home computing time with the Depict office chair. Set Includes: One - Depict Mid Back Office Chair Product Dimensions: Overall Product Dimensions: 23.5\"L x 22\"W x 38 - 40.5\"H Seat Dimensions: 18\"L x 21\"W x 18 - 21\"H Floor to Top of Armrest: 28\"H Top of Seat to Top of Backrest: 20\"H Top of Seat to Top of Armrest: 6.5\"H Thickness of Cushion: 3\"H Base width: 23.5\"W Thickness of Backrest: 1\"W Base Length: 19\"L\nFeatures: Modern office chair | Padded vinyl upholstery | Polished aluminum base | Five dual-wheel nylon casters | Height adjustable, full swivel\nCategory Path: Office Products > Office Furniture & Lighting",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B07R4TNV5T",
+              "brand_id": "br_6357cc7088e0e15c",
+              "product_id": "B07R4TNV5T",
+              "seller_id": "sl_6357cc7088e0e15c",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:53+00:00"
+            },
+            "distance": 1.2473628520965576
+          },
+          {
+            "id": "pd_office_products_B0886348T5",
+            "document": "Title: ErgoFoam Foot Rest Under Desk - Orthopedic Teardrop Design - Premium Velvet Soft Foot Stool Under Desk - Most Comfortable Desk Foot Rest for Lumbar, Back, Knee Pain\nFeatures: velvet | Most Comfortable Foot Rest in the World - While \"pure memory foam\" foot rests flatten during use and offer little support, our ErgoFoam High Density Foam was engineered with the perfect firmness to provide you optimal support. | Work From Home in Comfort - ErgoFoam's ergonomic desk foot rest provides firm support for your feet and helps ensure your sitting position is upright. Improving your posture has been proven to reduce soreness and fatigue to your back, feet, legs and knees, and will also improve circulation. | Orthopedic \"Teardrop\" Design - Unlike standard under desk foot rests that are half moon shaped, our “teardrop” structure and orthopedic design places your feet and legs in a more comfortable and ergonomically correct position. | Lifetime Warranty - ErgoFoam is backed by a comprehensive Lifetime Warranty. Simply email us a photo of the issue and ErgoFoam will replace your office foot stool, no questions asked. | Wider Than Other Memory Foam Foot Rests - The ErgoFoam foot rest measures 17.3\" x 11.5\" x 3.9\", allowing you to sit in a more comfortable position than shorter foot rest pillows. Be sure to check sizes before purchasing to find the right foot rest for you!\nCategory Path: Office Products > Office Furniture & Lighting > Furniture Accessories > Footrests",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_664806c97008ffa3",
+              "doc_id": "pd_office_products_B0886348T5",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_664806c97008ffa3",
+              "product_id": "B0886348T5"
+            },
+            "distance": 1.2584494352340698
+          },
+          {
+            "id": "pd_office_products_B07K6G126F",
+            "document": "Title: HieerBus Seat Cushions Air Cell Seat Cushion-16 x18 Breathable Kitchen Chair Pad Cover- Non-Slip Coccyx Cushion for Tailbone, Back Pain & Sciatica Relief Office House Car Sofa (Black)\nCategory Path: Office Products > Office Furniture & Lighting > Furniture Accessories > Back & Seat Cushions",
+            "metadata": {
+              "seller_id": "sl_457945529be2b5d7",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "brand_id": "br_457945529be2b5d7",
+              "product_id": "B07K6G126F",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B07K6G126F",
+              "created_at": "2026-02-16T14:45:38+00:00"
+            },
+            "distance": 1.2945382595062256
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "sql_offers_office_products_lookup",
+      "source_name": "offers_office_products",
+      "backend": "sql",
+      "arguments": {
+        "product_id": "B06ZZGPD93",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:33+00:00",
+      "finished_at": "2026-03-18T17:51:33+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "offers_office_products",
+        "matched_rows": 1,
+        "returned_rows": 1,
+        "truncated": false,
+        "rows": [
+          {
+            "offer_id": "of_41a760e22e4e38e7",
+            "product_id": "B06ZZGPD93",
+            "seller_id": "sl_626edd9bd22307c8",
+            "currency": "USD",
+            "price": 108.29,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 21251,
+    "output_tokens": 367,
+    "total_tokens": 21618,
+    "prompt_eval_count": 21251,
+    "eval_count": 367
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/review_sql_hybrid_v3.jsonl",
+    "instance_id": "cr_mh3_02_0006",
+    "template_id": "cr_mh3_02",
+    "group": "multi_hop",
+    "hop_count": 3,
+    "category_code": "office_products",
+    "expected_answer": {
+      "title_in_category": "Regency Cadence Nesting Chair, Black",
+      "price": 108.29,
+      "currency": "USD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions",
+      "catalog_office_products",
+      "offers_office_products"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product_id",
+        "inputs": {
+          "description_quote": "Cadence nesting chairs can take you anywhere. A breathable mesh back conforms to users' needs and the seat flips up to provide a unique nesting option. The stylish silver base features four...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B06ZZGPD93",
+          "product_id": "B06ZZGPD93"
+        }
+      },
+      {
+        "step_id": "s2",
+        "table": "catalog_office_products",
+        "action": "lookup category title/path by product_id",
+        "inputs": {
+          "product_id": "B06ZZGPD93"
+        },
+        "outputs": {
+          "title_in_category": "Regency Cadence Nesting Chair, Black",
+          "category_path": "Office Products > Office Furniture & Lighting > Chairs & Sofas > Stacking Chairs"
+        }
+      },
+      {
+        "step_id": "s3",
+        "table": "offers_office_products",
+        "action": "latest offer by product_id",
+        "inputs": {
+          "product_id": "B06ZZGPD93"
+        },
+        "outputs": {
+          "offer_id": "of_41a760e22e4e38e7",
+          "price": 108.29,
+          "currency": "USD"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "run_id": "cc4fdf12-67da-44a1-b3e8-601cdcc10de8",
+  "started_at": "2026-03-18T15:38:27+00:00",
+  "finished_at": "2026-03-18T15:38:55+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product document and metadata in the office_products category references the quote about Chris.W Underdesk Hanging Organizer reducing desktop clutter by keeping pens, pencil, and phone under the desk?",
+  "final_answer": "The product document referencing the quote about Chris.W Underdesk Hanging Organizer reducing desktop clutter by keeping pens, pencil, and phone under the desk is:\n\n**Document ID:** `pd_office_products_B081YNY3WF`\n\n**Product ID:** `B081YNY3WF`\n\n**Metadata:**\n- **Category Code:** `office_products`\n- **Doc Type:** `product_description`\n- **Is Authoritative:** `true`\n- **Source:** `amazon_2023/meta`\n- **Seller ID:** `sl_3d562fc97cc6dd75`\n- **Created At:** `2026-02-16T14:45:07+00:00`\n\n**Quote from the document:**\n> \"Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way.\"",
+  "reasoning_chunks": [
+    "The user is asking about a product document in the office_products category that references a specific quote about a \"Chris.W Underdesk Hanging Organizer\" reducing desktop clutter by keeping pens, pencil, and phone under the desk.\n\nI need to search for this information. Let me think about which tool to use:\n\n1. The user is asking about a \"product document\" - this sounds like it could be in the product descriptions search\n2. They want to find a reference to a specific quote about \"Chris.W Underdesk Hanging Organizer\"\n3. It's in the office_products category\n\nI should use the `chroma_amz_bench_product_descriptions_search` function with:\n- query_text: something about \"Chris.W Underdesk Hanging Organizer\" and \"desktop clutter\"\n- category_code: I need to figure out what the category code would be for office_products\n\nHowever, I don't know the exact category_code for office_products. Let me try searching with the query text first and see what comes up. I could also try using the keyword parameter with \"Chris.W Underdesk Hanging Organizer\".\n\nLet me start with a semantic search using the product descriptions search tool.",
+    "The first hit contains the exact quote about Chris.W Underdesk Hanging Organizer reducing desktop clutter by keeping pens, pencil, and phone under the desk. Let me extract the relevant document ID and metadata from the first result.\n\nFrom the first hit:\n- doc_id: \"pd_office_products_B081YNY3WF\"\n- product_id: \"B081YNY3WF\"\n- category_code: \"office_products\"\n- doc_type: \"product_description\"\n- is_authoritative: true\n- source: \"amazon_2023/meta\"\n- seller_id: \"sl_3d562fc97cc6dd75\"\n- created_at: \"2026-02-16T14:45:07+00:00\"\n\nThe document contains the exact quote: \"Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way.\"\n\nThis matches what the user is asking for."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about a product document in the office_products category that references a specific quote about a \"Chris.W Underdesk Hanging Organizer\" reducing desktop clutter by keeping pens, pencil, and phone under the desk.\n\nI need to search for this information. Let me think about which tool to use:\n\n1. The user is asking about a \"product document\" - this sounds like it could be in the product descriptions search\n2. They want to find a reference to a specific quote about \"Chris.W Underdesk Hanging Organizer\"\n3. It's in the office_products category\n\nI should use the `chroma_amz_bench_product_descriptions_search` function with:\n- query_text: something about \"Chris.W Underdesk Hanging Organizer\" and \"desktop clutter\"\n- category_code: I need to figure out what the category code would be for office_products\n\nHowever, I don't know the exact category_code for office_products. Let me try searching with the query text first and see what comes up. I could also try using the keyword parameter with \"Chris.W Underdesk Hanging Organizer\".\n\nLet me start with a semantic search using the product descriptions search tool."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Chris.W Underdesk Hanging Organizer reducing desktop clutter pens pencil phone under desk\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first hit contains the exact quote about Chris.W Underdesk Hanging Organizer reducing desktop clutter by keeping pens, pencil, and phone under the desk. Let me extract the relevant document ID and metadata from the first result.\n\nFrom the first hit:\n- doc_id: \"pd_office_products_B081YNY3WF\"\n- product_id: \"B081YNY3WF\"\n- category_code: \"office_products\"\n- doc_type: \"product_description\"\n- is_authoritative: true\n- source: \"amazon_2023/meta\"\n- seller_id: \"sl_3d562fc97cc6dd75\"\n- created_at: \"2026-02-16T14:45:07+00:00\"\n\nThe document contains the exact quote: \"Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way.\"\n\nThis matches what the user is asking for."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product document referencing the quote about Chris.W Underdesk Hanging Organizer reducing desktop clutter by keeping pens, pencil, and phone under the desk is:\n\n**Document ID:** `pd_office_products_B081YNY3WF`\n\n**Product ID:** `B081YNY3WF`\n\n**Metadata:**\n- **Category Code:** `office_products`\n- **Doc Type:** `product_description`\n- **Is Authoritative:** `true`\n- **Source:** `amazon_2023/meta`\n- **Seller ID:** `sl_3d562fc97cc6dd75`\n- **Created At:** `2026-02-16T14:45:07+00:00`\n\n**Quote from the document:**\n> \"Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way.\""
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Chris.W Underdesk Hanging Organizer reducing desktop clutter pens pencil phone under desk",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:38:38+00:00",
+      "finished_at": "2026-03-18T15:38:38+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B081YNY3WF",
+            "document": "Title: Chris.W Self Stick Underdesk Hanging Organizer Pencil Drawer, Unique Desk Organizer Provides Under Desk Storage for Pens, Pencils, Phone, Paper Clips & More(White)\nDescription: Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way. Manufactured with a stronger, thicker, commercial-grade plastic. Peel and stick design. No screw needed. Great for home offices, mailrooms, small cubicles, dorm rooms and corporate offices. Chris.W makes it easy to create a sleek, professional, organized workspace.\nFeatures: CLEAN DESKTOP: It can hold a variety of small sundries about office and life, such as pens, erasers, adapters and headphones, etc., refused to messy desktop and release the larger office space. | HIDDEN STORAGE: It hidden in the bottom of the desktop, do not take up the desktop space, not even into your line of sight, it has a certain degree of privacy to protect your private storage items. | EASY INSTALLATION: It is equipped with self-adhesive environmental protection glue surface, the installation is very simple and convenient. You can choose the most comfortable position to fix it in a smooth plane. | REPEATED PICK AND PLACE: It is made of high quality and durable ABS plastic, good wear resistance. The catapult has been rigorously tested, simple to operate and meets the requirements of daily repetitive open and closed. | DIMENSIONS: 22 x 9 x 3.5cm/8.66 x 3.54 x 1.38 inches\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Drawer Organizers",
+            "metadata": {
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B081YNY3WF",
+              "seller_id": "sl_3d562fc97cc6dd75",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "product_id": "B081YNY3WF",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description"
+            },
+            "distance": 0.43999820947647095
+          },
+          {
+            "id": "pd_office_products_B07DRCMM4D",
+            "document": "Title: BTSKY DIY Screen Pen Holders Desktop Accessories Desk Organizers Containers Storage Bags-3 Pack(Grey)\nDescription: Extremly durable with reinforced bottom make the file folder box super stable; the linen fabric exterior is very easy to clean and a practical lid keeps any dust away from your documents\nFeatures: Portable, stackable & collapsible: The ultimate space-saving file folder organizer Thanks to the built-in handles you easily place the portable hanging file box wherever you want. Simply stack the storage boxes for files in your storeroom or shelves for optimal space utilization. When not in use, take advantage of the folding feature and store the file box organizer flat, neat & tidy.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Desk Supplies Holders & Dispensers > Pencil Holders",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "brand_id": "br_02cd4b1a693030a2",
+              "doc_id": "pd_office_products_B07DRCMM4D",
+              "product_id": "B07DRCMM4D",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "seller_id": "sl_02cd4b1a693030a2"
+            },
+            "distance": 0.722908616065979
+          },
+          {
+            "id": "pd_office_products_B0BN7LT6LY",
+            "document": "Title: Jasenna Round Leather Art Supply Organizer,Remote Control Holder,360 Degree Spinning,Multi-Functional Pencil Holder,4 Compartments Desktop Stationary Organizer(1-Green Quicksand)\nDescription: Great Organizer from Jasenna It’s the perfect office accessory for all of your stationery and supplies.With this desk organizer, you will organize pens, pencils, rules, markers, clips, scissors, sticky notes, name cards, and other office accessories separately, keep them close at hand and organized while freeing up the rest of your desk for the rest of your work.\nFeatures: 360° Revolving Design: You can freely rotate the pen holder steadily left and right,unique spinning base design allows easy access to items from any directions.The non-slip pads on the bottom keep it stay in place when rotating. | Suitable Size:14cm x 14cm x 10cm/5.51inch x 5.51inch x 3.94inch.It can be used in multiple scenes, such as office supplies, classroom,cosmetics ,living room and kitchen,etc. | Multi-function Desk Organizer: There are 4 compartment organizer, so that you can organize your pens, scissors, TV remote, utensils, paintbrushes, etc. Keep your desk clear. | Elegant and Durable:It is no need to assemble and easy to clean, just wipe quickly with warm water and a damp cloth. | Gifts:A great choice for gifts.Suitable for office and school classrooms,etc.Whether giving it to your family member or friend, our desktop organizer makes a great gift\nCategory Path: Office Products > Office & School Supplies > Filing Products > Supply Organizers",
+            "metadata": {
+              "product_id": "B0BN7LT6LY",
+              "category_code": "office_products",
+              "seller_id": "sl_6edac88f357507f8",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "brand_id": "br_6edac88f357507f8",
+              "doc_id": "pd_office_products_B0BN7LT6LY",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true
+            },
+            "distance": 0.8258099555969238
+          },
+          {
+            "id": "pd_office_products_B0838WS9SF",
+            "document": "Title: Simmer Stone Desk Accessories Organizer, 2 Compartments - Pen Holder and Sticky Note Holder, Wire Desktop Stationery Caddy with Drawer for Office Supplies, Gold\nFeatures: [1 + 1 DESIGN] - This desk caddy - Pen holder with drawer (as Sticky Note Holder), can store lots of desk accessories together for easy access, such as various pens, pencils, rulers, staplers, clips, erasers, correction tapes, staples etc. | [CHIC & SPECIAL] - Gold wire wavy pattern + Diamond mesh design, this desktop organizer will match great with other office supplies and add a modern accent, making your workspace more pleasant & motivated! | [STURDY CONSTRUCTION] - Plated metal construction + Solid base with soft pads, simply equip this storage rack with nice stability & durability. Safe, convenient and comfortable to use. | [HELPER FOR ALL] - Compact holder (7.3” x 3.6” x 3.7”) still with enough storage space, it’s a beautiful & reliable friend for anyone to ask for help anywhere, like home, office, dorm, classroom, hospital etc. | [UTILITY GIFT] - Just one of this wire office supplies organizer, no more annoying searching of pens or clips, no more loss of beloved stationeries, no more time wasted on cleaning messy desktops.\nCategory Path: Office Products > Office & School Supplies > Filing Products > Supply Organizers",
+            "metadata": {
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_id": "pd_office_products_B0838WS9SF",
+              "brand_id": "br_1f4318e53e2c5c07",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_1f4318e53e2c5c07",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B0838WS9SF"
+            },
+            "distance": 0.8291945457458496
+          },
+          {
+            "id": "pd_office_products_B087C51WDX",
+            "document": "Title: Marble Vein Desktop Organizer, Doraking Non-Slip Middle PU Leather Marble Vein Desktop Storage Box Organizer Pencil Holders (White, M)\nDescription: Say Goodbye to your Mess Desk, Make a Best Choice For Home Office Multi-function Pencil Organizer 3 divided compartments to organize all your office home supplies, pen/pencil, scissors, remote control , cell phone and cards or other small supplies. MANUAL MEASUREMENT: Approx total size: 20.3 x 9.3 x 11 cm/ 7.99 X 3.66 X 4.33 inches (L x W x H)\nFeatures: MANUAL MEASUREMENT: Approx total size: 20.3 x 9.3 x 11 cm/ 7.99 x 3.66 x 4.33 inches (LxWxH). | ATTRACTIVE DESK ORGANIZER: Stylish designed with white stitched detailing, divided into 3 departments, many kinds of perfect color to choose for matching your different requirements. | MULTI-FUNCTION DECOR BOX: It's perfect to holds all the pens, pencils, scissors ,remote controls , cell phone, pen /pencils, note paper, name cards and any other clutters, also is a good ideal as a holder for placing makeups, brushes or jewelries, quite easily and looks nice, and clear away the clutter on your desk. | DURABLE PENCIL HOLDER: Surface is made of high quality PU leather with MDF structure, interior and bottom are made of soft flannel, convenient and environment friendly. | SATISFACTION GUARANTEE: You will love it.If you don't love it due to any quality issues, we will replace it or give you every cent back!\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Desk Supplies Holders & Dispensers > Pencil Holders",
+            "metadata": {
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_id": "pd_office_products_B087C51WDX",
+              "seller_id": "sl_b3641c77b6ecc26d",
+              "brand_id": "br_b3641c77b6ecc26d",
+              "doc_type": "product_description",
+              "product_id": "B087C51WDX"
+            },
+            "distance": 0.8665978908538818
+          },
+          {
+            "id": "pd_office_products_B09R1SGD1Y",
+            "document": "Title: Jellydog Toy Desk Drawer Organizer, 8 Grid Plastic Desk Organizer,Desktop Drawer Organizer for Home Office and School,13 X 9 Inch,White\nDescription: Drawer Organizer, 8 Grid Plastic Desk Organizer,Desktop Drawer Organizer for Home Office and School,13 X 9 Inch\nFeatures: >> Multipurpose Usage- Can be used for office or school to organize brand card,file folder, pen pencils,sharpener, ruler, stapler, post-it notes and so on stationery. Also can be use as drawer at home for clip, scissors, tape and hair band, beads, glasses, lipstick, toothpaste, toothbrush, personal care products so on storage. | >> Space Saving and Well Organized- The different size grid meet different need of different stationery or different size stuff need to storage no matter it is small or big, space saving,create a neat and well organized desktop environment. | >> Well Made Material - Made of high quality PC, anti-dirty and durable, seamless crimping, smooth surface without burrs avoiding hurting your hands. | >> Multi-grade No-slip Designed -The bottom of the organizer come with no-slip design,make it more stable to put either on desk or on drawer, different size grid to satisfy different stuff need, make your life more convenient. | >> Wide Application Occasion- This plastic organizer not only can be used in desktop for office storage, can also be used in drawer to storage home stuff. Like computer desk, dining table, office desk, school desk.Size:L*W=33.5*23.3/13*9 Inch\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Drawer Organizers",
+            "metadata": {
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B09R1SGD1Y",
+              "product_id": "B09R1SGD1Y",
+              "seller_id": "sl_4a4054b7929f3ece",
+              "brand_id": "br_4a4054b7929f3ece",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.8819493055343628
+          },
+          {
+            "id": "pd_office_products_B07H3WWK1H",
+            "document": "Title: VNOM Fabric Over Door Document Organizer Hanging Wall File Organizer Wall Mounted Folder Storage Holder for Office Classroom Home,4 Large Cascading Pockets,2 Over Door Hooks Included,Black Polka Dot\nFeatures: Office Space Saver - A total of 4 pockets measuring 2.6\" inside width, by 7\" inside depth, for storage. The pockets can easily hold magazines or A4 papers, stationeries, notebooks each layer help eliminate clutter and makes office look nice and more organized. Files that we use all the time are easy to get to. | Stylish File Organizer - There are 2 types of folders organizer available in black polka dot and grey chevron pattern, they are beautiful and cute! Ideal for teachers, clerks, students, etc.. Perfect for office, classroom, home, apartments, dorms, RVs and campers. Start to keep desk or room organized now. | Easy to Use - This file folders holder come with 2 over the door hooks makes simply hanging over interior door or closet door in room(2 Metal hooks are big enough to hang over the average sized door). Or we can hang it on a wall as a wall mounted through command hooks/strips. Organizer is folds flat to easy storage. | Heavy-duty & Durable - This cubicle file holder made from two layers premium fabric with thick card board inside. File organizer is sturdy, well constructed, more durable than most others just use one simple layer fabric. Two reinforced grommets at the top for easy hanging. | Customer Satisfaction Guarantee - Any problem you encounter or any suggestion you get, please feel free to contact us. We offer a 100% money back guarantee if for whatever reason you are unhappy with the purchase.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Hanging Wall Files",
+            "metadata": {
+              "seller_id": "sl_afc74df6b2c34b44",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "product_id": "B07H3WWK1H",
+              "brand_id": "br_afc74df6b2c34b44",
+              "doc_id": "pd_office_products_B07H3WWK1H"
+            },
+            "distance": 0.8865536451339722
+          },
+          {
+            "id": "pd_office_products_B08P3KYHHF",
+            "document": "Title: Uncommon Desks Desk Pad Organizer - Home & Office Desktop Protector - 32\"x18\" Embossed Writing Blotter - Computer Organizing Accessories - Keyboard Mouse Mat w/Minimalist Cell Phone Stand (Sky Blue)\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Mouse Pads & Wrist Rests > Mouse Pads",
+            "metadata": {
+              "is_authoritative": true,
+              "brand_id": "br_90933832ddd210de",
+              "product_id": "B08P3KYHHF",
+              "doc_id": "pd_office_products_B08P3KYHHF",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "seller_id": "sl_90933832ddd210de",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:07+00:00"
+            },
+            "distance": 0.9064980745315552
+          },
+          {
+            "id": "pd_office_products_B077HTQYSB",
+            "document": "Title: PAG Desktop File Organizer Metal Stackable Letter Tray Paper Holder Rack, 2 Pack, White\nDescription: Do you want a fashion and practical organizer? PAG Stackable File Document Letter Tray is the best choice for you! High Quality Made of high quality metal material, surface with rose gold plating processing, sturdy and durable, anti-oxidation and anti-corrosion, effectively extend the service life. Excellent Value 2 pieces a set, stackable design allows you to stack them together or put them to different place separately. The file tray will help your desktop clean and tidy, so that you can focus on work. Beautiful Outlook Design\nFeatures: ▶Excellent Value. 2 piece per set, stackable design allows you to stack them together or put them to different place separately, make your desktop clean and tidy | ▶Beautiful Outlook Design. Smooth wave streamlines and rounded angle design protect your desktop from scratching. Fashionable color and elegant industrial look let them not only can be a organizer, but also can be a decoration | ▶Multipurpose. Proper size make it suitable for organizing magazines, files, documents, A4 and letter size papers, mails, letters, catalogs and more, suitable for home or office | ▶Space-saving Design. Because of stackable design, you can buy several sets and use together to organizes your papers in minimal space. Stackable capabilities increase and utilize vertically-stored space, maximize use your desktop workspace | ▶High Quality. Made of high quality metal material, surface with white plating processing, sturdy and durable, anti-oxidation and anti-corrosion, effectively extend the service life. Single Letter Tray Dimensions(inch): 9.8 X 11.8 X 2.7\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Letter Trays & Stacking Supports",
+            "metadata": {
+              "product_id": "B077HTQYSB",
+              "brand_id": "br_bee06ce088b2cb50",
+              "doc_id": "pd_office_products_B077HTQYSB",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_bee06ce088b2cb50",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.9103366136550903
+          },
+          {
+            "id": "pd_office_products_B07BS9H579",
+            "document": "Title: Flexzion Natural Wooden Desktop Shelf Wood Caddy Desk Organizer Set Office Storage Adjustable Expandable Tabletop Accessory Sorter Bookcase Display Stand Rack (Beige)\nDescription: Store all your stationary, indoor decorative plants or makeup essentials and keep your work space free of clutter with this freestanding shelf rack. Made of 100% natural material, this multi-purpose wooden storage shelf can work as a paper organizer, spice rack art figure display or any other small items in the office or even in the kitchen. Safe, stylish & well constructed to safely store all your office supplies and knickknacks. perfect for any desk, table, or countertop. This organizer rack is made up of 2 separate pieces, which can be arranged in a number of different ways to best suit your needs. Adjust them to any angles of your desire to make a unique shelf set that best fits your space. Display everything from file folders to keepsakes and photos in style. This wooden organizer is all you need. Specification: Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D Color: Beige Color: Beige Material: Wood Material: Wood\nFeatures: All Natural Wooden Organizer - This Eco-Friendly desk organizer provides a chic tabletop decoration, save up desktop space, while contributing to protecting the environment all at the same time; Made of 100% natural material with excellent finish making it a perfect tool for your everyday convenience | Space Efficient Design - Comprises of 2 separate pieces allows a flexible adjustment for length and shape; Can be pushed close together to create a smaller shelf rack, or set apart to make a wider shelf space; Arrange it in any creative way you desire to best fit your need; This multi-purpose display rack keeps your books, plant pots, spice glass or even makeup essentials in a perfect order and have a clutter-free working space | Durable & Long Lasting - Lightweight and compact yet is sturdy and durably constructed; Can easily sustain everyday wear and tear for a long lasting use | Easy Installation - Included all the necessary installation parts, screws & instruction manual for a quick & easy assembly; Turn it into a stationary, desk file, mail or tool organizer or as a premium shelf rack for any other purposes for your tabletop | Perfect for storing books, organizing office supplies, and showing off memorable keepsakes, toys/figures, display arts & collections in the office, study room, or even hold up spice bottles or cooking gear in your kitchen and more; Product Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Platforms, Stands & Shelves > Desktop & Off-Surface Shelves",
+            "metadata": {
+              "seller_id": "sl_7c76458fb6475fea",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_7c76458fb6475fea",
+              "product_id": "B07BS9H579",
+              "doc_id": "pd_office_products_B07BS9H579"
+            },
+            "distance": 0.9440197348594666
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12720,
+    "output_tokens": 729,
+    "total_tokens": 13449,
+    "prompt_eval_count": 12720,
+    "eval_count": 729
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0016",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "office_products",
+    "expected_answer": {
+      "doc_id": "pd_office_products_B081YNY3WF",
+      "product_id": "B081YNY3WF"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Chris.W Underdesk Hanging Organizer helps reduce desktop clutter by keeping pens, pencil and phone under your desk and out of your way. Manufactured with a stronger, thicker, commercial-gra...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B081YNY3WF",
+          "product_id": "B081YNY3WF"
+        }
+      }
+    ]
+  }
+}

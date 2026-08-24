@@ -1,0 +1,1447 @@
+{
+  "generated_at": "2026-03-17T23:47:17+00:00",
+  "max_results_per_tool_call": 10,
+  "general_guidelines": [
+    "Ground every claim in tool outputs; each call returns up to 10 rows/hits.",
+    "Use the most specific datasource tool and resolve identifiers before dependent lookups.",
+    "For SQL prefer exact filters (and optional text contains); for Chroma use semantic query with metadata filters.",
+    "If evidence is insufficient or truncated, refine retrieval and report missing fields explicitly."
+  ],
+  "single_agent": {
+    "name": "single_agent",
+    "system_prompt": "You are a data QA agent over SQL and Chroma tools. Ground answers in tool outputs only. Capabilities: identity (users/sellers/brands), product (product master, aliases, catalog), commerce (offers and structured reviews), retrieval (long reviews, product descriptions, policy docs). Resolve IDs before dependent lookups; if results are empty or truncated, refine and retry. Return only requested fields with a concise answer.",
+    "tool_count": 17,
+    "tool_names": [
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup",
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search"
+    ],
+    "tools": [
+      {
+        "tool_name": "sql_offers_electronics_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "offers_electronics",
+        "description": "Electronics offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at).",
+        "qa_usage": {
+          "instance_count": 71,
+          "step_count": 71
+        },
+        "inputs": [
+          {
+            "name": "captured_at",
+            "description": "Exact-match filter for column 'captured_at'.",
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "description": "Exact-match filter for column 'currency'.",
+            "type": "string"
+          },
+          {
+            "name": "offer_id",
+            "description": "Exact-match filter for column 'offer_id'.",
+            "type": "string"
+          },
+          {
+            "name": "price",
+            "description": "Exact-match filter for column 'price'.",
+            "type": "number"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Exact-match filter for column 'seller_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_offers_home_kitchen_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "offers_home_kitchen",
+        "description": "Home & Kitchen offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at).",
+        "qa_usage": {
+          "instance_count": 66,
+          "step_count": 66
+        },
+        "inputs": [
+          {
+            "name": "captured_at",
+            "description": "Exact-match filter for column 'captured_at'.",
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "description": "Exact-match filter for column 'currency'.",
+            "type": "string"
+          },
+          {
+            "name": "offer_id",
+            "description": "Exact-match filter for column 'offer_id'.",
+            "type": "string"
+          },
+          {
+            "name": "price",
+            "description": "Exact-match filter for column 'price'.",
+            "type": "number"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Exact-match filter for column 'seller_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_offers_office_products_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "offers_office_products",
+        "description": "Office Products offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at).",
+        "qa_usage": {
+          "instance_count": 80,
+          "step_count": 80
+        },
+        "inputs": [
+          {
+            "name": "captured_at",
+            "description": "Exact-match filter for column 'captured_at'.",
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "description": "Exact-match filter for column 'currency'.",
+            "type": "string"
+          },
+          {
+            "name": "offer_id",
+            "description": "Exact-match filter for column 'offer_id'.",
+            "type": "string"
+          },
+          {
+            "name": "price",
+            "description": "Exact-match filter for column 'price'.",
+            "type": "number"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Exact-match filter for column 'seller_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_reviews_electronics_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "reviews_electronics",
+        "description": "Structured Electronics reviews (review_id, product_id, user_id, rating, summary, timestamps).",
+        "qa_usage": {
+          "instance_count": 52,
+          "step_count": 52
+        },
+        "inputs": [
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "rating",
+            "description": "Exact-match filter for column 'rating'.",
+            "type": "integer"
+          },
+          {
+            "name": "review_id",
+            "description": "Exact-match filter for column 'review_id'.",
+            "type": "string"
+          },
+          {
+            "name": "summary",
+            "description": "Exact-match filter for column 'summary'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Exact-match filter for column 'user_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_reviews_home_kitchen_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "reviews_home_kitchen",
+        "description": "Structured Home & Kitchen reviews (review_id, product_id, user_id, rating, summary, timestamps).",
+        "qa_usage": {
+          "instance_count": 46,
+          "step_count": 46
+        },
+        "inputs": [
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "rating",
+            "description": "Exact-match filter for column 'rating'.",
+            "type": "integer"
+          },
+          {
+            "name": "review_id",
+            "description": "Exact-match filter for column 'review_id'.",
+            "type": "string"
+          },
+          {
+            "name": "summary",
+            "description": "Exact-match filter for column 'summary'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Exact-match filter for column 'user_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_reviews_office_products_lookup",
+        "cluster": "commerce",
+        "backend": "sql",
+        "datasource": "reviews_office_products",
+        "description": "Structured Office Products reviews (review_id, product_id, user_id, rating, summary, timestamps).",
+        "qa_usage": {
+          "instance_count": 53,
+          "step_count": 53
+        },
+        "inputs": [
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "rating",
+            "description": "Exact-match filter for column 'rating'.",
+            "type": "integer"
+          },
+          {
+            "name": "review_id",
+            "description": "Exact-match filter for column 'review_id'.",
+            "type": "string"
+          },
+          {
+            "name": "summary",
+            "description": "Exact-match filter for column 'summary'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Exact-match filter for column 'user_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_brands_lookup",
+        "cluster": "identity",
+        "backend": "sql",
+        "datasource": "brands",
+        "description": "Brand entity lookup (brand_id, brand_name).",
+        "qa_usage": {
+          "instance_count": 104,
+          "step_count": 104
+        },
+        "inputs": [
+          {
+            "name": "brand_id",
+            "description": "Exact-match filter for column 'brand_id'.",
+            "type": "string"
+          },
+          {
+            "name": "brand_name",
+            "description": "Exact-match filter for column 'brand_name'.",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_sellers_lookup",
+        "cluster": "identity",
+        "backend": "sql",
+        "datasource": "sellers",
+        "description": "Seller entity lookup (seller_id, seller_name, region).",
+        "qa_usage": {
+          "instance_count": 114,
+          "step_count": 114
+        },
+        "inputs": [
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "description": "Exact-match filter for column 'region'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "seller_id",
+            "description": "Exact-match filter for column 'seller_id'.",
+            "type": "string"
+          },
+          {
+            "name": "seller_name",
+            "description": "Exact-match filter for column 'seller_name'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_users_lookup",
+        "cluster": "identity",
+        "backend": "sql",
+        "datasource": "users",
+        "description": "User entity lookup (user_id, user_handle, region, created_at).",
+        "qa_usage": {
+          "instance_count": 141,
+          "step_count": 141
+        },
+        "inputs": [
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "description": "Exact-match filter for column 'region'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "user_handle",
+            "description": "Exact-match filter for column 'user_handle'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Exact-match filter for column 'user_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_catalog_electronics_lookup",
+        "cluster": "product",
+        "backend": "sql",
+        "datasource": "catalog_electronics",
+        "description": "Electronics catalog attributes (category_path, category_rank, title_in_category).",
+        "qa_usage": {
+          "instance_count": 20,
+          "step_count": 20
+        },
+        "inputs": [
+          {
+            "name": "category_code",
+            "description": "Exact-match filter for column 'category_code'.",
+            "type": "string"
+          },
+          {
+            "name": "category_path",
+            "description": "Exact-match filter for column 'category_path'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "category_rank",
+            "description": "Exact-match filter for column 'category_rank'.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "title_in_category",
+            "description": "Exact-match filter for column 'title_in_category'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_catalog_home_kitchen_lookup",
+        "cluster": "product",
+        "backend": "sql",
+        "datasource": "catalog_home_kitchen",
+        "description": "Home & Kitchen catalog attributes (category_path, category_rank, title_in_category).",
+        "qa_usage": {
+          "instance_count": 15,
+          "step_count": 15
+        },
+        "inputs": [
+          {
+            "name": "category_code",
+            "description": "Exact-match filter for column 'category_code'.",
+            "type": "string"
+          },
+          {
+            "name": "category_path",
+            "description": "Exact-match filter for column 'category_path'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "category_rank",
+            "description": "Exact-match filter for column 'category_rank'.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "title_in_category",
+            "description": "Exact-match filter for column 'title_in_category'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_catalog_office_products_lookup",
+        "cluster": "product",
+        "backend": "sql",
+        "datasource": "catalog_office_products",
+        "description": "Office Products catalog attributes (category_path, category_rank, title_in_category).",
+        "qa_usage": {
+          "instance_count": 31,
+          "step_count": 31
+        },
+        "inputs": [
+          {
+            "name": "category_code",
+            "description": "Exact-match filter for column 'category_code'.",
+            "type": "string"
+          },
+          {
+            "name": "category_path",
+            "description": "Exact-match filter for column 'category_path'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "category_rank",
+            "description": "Exact-match filter for column 'category_rank'.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          },
+          {
+            "name": "title_in_category",
+            "description": "Exact-match filter for column 'title_in_category'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_product_aliases_lookup",
+        "cluster": "product",
+        "backend": "sql",
+        "datasource": "product_aliases",
+        "description": "Alternative alias mapping to canonical product/brand/seller entities.",
+        "qa_usage": {
+          "instance_count": 60,
+          "step_count": 60
+        },
+        "inputs": [
+          {
+            "name": "alias",
+            "description": "Exact-match filter for column 'alias'.",
+            "type": "string"
+          },
+          {
+            "name": "alias_id",
+            "description": "Exact-match filter for column 'alias_id'.",
+            "type": "integer"
+          },
+          {
+            "name": "entity_id",
+            "description": "Exact-match filter for column 'entity_id'.",
+            "type": "string"
+          },
+          {
+            "name": "entity_type",
+            "description": "Exact-match filter for column 'entity_type'.",
+            "type": "string"
+          },
+          {
+            "name": "normalized_alias",
+            "description": "Exact-match filter for column 'normalized_alias'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "sql_product_master_lookup",
+        "cluster": "product",
+        "backend": "sql",
+        "datasource": "product_master",
+        "description": "Canonical product registry (product_id, canonical_name, brand_id).",
+        "qa_usage": {
+          "instance_count": 227,
+          "step_count": 227
+        },
+        "inputs": [
+          {
+            "name": "brand_id",
+            "description": "Exact-match filter for column 'brand_id'.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "name": "canonical_name",
+            "description": "Exact-match filter for column 'canonical_name'.",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "description": "Exact-match filter for column 'created_at'.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Exact-match filter for column 'product_id'.",
+            "type": "string"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "matched_rows"
+          },
+          {
+            "name": "returned_rows"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "rows"
+          }
+        ],
+        "invocation_guidance": "Provide direct SQL column filters as keyword arguments. Returns all matching rows capped at 10."
+      },
+      {
+        "tool_name": "chroma_amz_bench_long_reviews_search",
+        "cluster": "rag",
+        "backend": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "description": "Semantic/metadata retrieval over oversized review texts from all categories; complements category-specific structured SQL review tables.",
+        "qa_usage": {
+          "instance_count": 114,
+          "step_count": 114
+        },
+        "inputs": [
+          {
+            "name": "brand_id",
+            "description": "Optional top-level metadata filter for 'brand_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "category_code",
+            "description": "Optional top-level metadata filter for 'category_code'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Optional top-level metadata filter for 'created_at'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_id",
+            "description": "Optional top-level metadata filter for 'doc_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_type",
+            "description": "Optional top-level metadata filter for 'doc_type'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "is_authoritative",
+            "description": "Optional top-level metadata filter for 'is_authoritative'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "keyword",
+            "description": "Optional keyword substring match in document text.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Optional top-level metadata filter for 'product_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "query_text",
+            "description": "Semantic query text.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Optional top-level metadata filter for 'seller_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "source",
+            "description": "Optional top-level metadata filter for 'source'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Optional top-level metadata filter for 'user_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "mode"
+          },
+          {
+            "name": "total_docs"
+          },
+          {
+            "name": "returned_hits"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "hits"
+          }
+        ],
+        "invocation_guidance": "Use `query_text` for semantic retrieval and optional metadata filters. Returns up to 10 hits."
+      },
+      {
+        "tool_name": "chroma_amz_bench_policy_docs_search",
+        "cluster": "rag",
+        "backend": "chroma",
+        "datasource": "amz_bench_policy_docs",
+        "description": "Semantic/metadata retrieval over policy-style documents (returns, shipping, warranty).",
+        "qa_usage": {
+          "instance_count": 0,
+          "step_count": 0
+        },
+        "inputs": [
+          {
+            "name": "brand_id",
+            "description": "Optional top-level metadata filter for 'brand_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "category_code",
+            "description": "Optional top-level metadata filter for 'category_code'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Optional top-level metadata filter for 'created_at'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_id",
+            "description": "Optional top-level metadata filter for 'doc_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_type",
+            "description": "Optional top-level metadata filter for 'doc_type'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "is_authoritative",
+            "description": "Optional top-level metadata filter for 'is_authoritative'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "keyword",
+            "description": "Optional keyword substring match in document text.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Optional top-level metadata filter for 'product_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "query_text",
+            "description": "Semantic query text.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Optional top-level metadata filter for 'seller_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "source",
+            "description": "Optional top-level metadata filter for 'source'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Optional top-level metadata filter for 'user_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "mode"
+          },
+          {
+            "name": "total_docs"
+          },
+          {
+            "name": "returned_hits"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "hits"
+          }
+        ],
+        "invocation_guidance": "Use `query_text` for semantic retrieval and optional metadata filters. Returns up to 10 hits."
+      },
+      {
+        "tool_name": "chroma_amz_bench_product_descriptions_search",
+        "cluster": "rag",
+        "backend": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "description": "Semantic/metadata retrieval over long-form product description documents across categories.",
+        "qa_usage": {
+          "instance_count": 98,
+          "step_count": 98
+        },
+        "inputs": [
+          {
+            "name": "brand_id",
+            "description": "Optional top-level metadata filter for 'brand_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "category_code",
+            "description": "Optional top-level metadata filter for 'category_code'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "created_at",
+            "description": "Optional top-level metadata filter for 'created_at'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_id",
+            "description": "Optional top-level metadata filter for 'doc_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "doc_type",
+            "description": "Optional top-level metadata filter for 'doc_type'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "is_authoritative",
+            "description": "Optional top-level metadata filter for 'is_authoritative'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "keyword",
+            "description": "Optional keyword substring match in document text.",
+            "type": "string"
+          },
+          {
+            "name": "product_id",
+            "description": "Optional top-level metadata filter for 'product_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "query_text",
+            "description": "Semantic query text.",
+            "type": "string"
+          },
+          {
+            "name": "seller_id",
+            "description": "Optional top-level metadata filter for 'seller_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "source",
+            "description": "Optional top-level metadata filter for 'source'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          {
+            "name": "user_id",
+            "description": "Optional top-level metadata filter for 'user_id'.",
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "source"
+          },
+          {
+            "name": "datasource"
+          },
+          {
+            "name": "mode"
+          },
+          {
+            "name": "total_docs"
+          },
+          {
+            "name": "returned_hits"
+          },
+          {
+            "name": "truncated"
+          },
+          {
+            "name": "hits"
+          }
+        ],
+        "invocation_guidance": "Use `query_text` for semantic retrieval and optional metadata filters. Returns up to 10 hits."
+      }
+    ]
+  },
+  "supervisor": {
+    "name": "supervisor_agent",
+    "system_prompt": "You are a data supervisor over capability experts. Delegate minimally, avoid redundant handoffs, merge tool evidence, and return a concise final answer. If required evidence is missing, state exactly which field is missing.",
+    "expert_agents": [
+      {
+        "name": "commerce_expert",
+        "cluster": "commerce",
+        "system_prompt": "You are the commerce expert. Retrieve structured review and offer records from category-specific tables, including ratings, review IDs, prices, currency, and links. Use only your tools and return findings succinctly.",
+        "tool_count": 6,
+        "tool_names": [
+          "sql_offers_electronics_lookup",
+          "sql_offers_home_kitchen_lookup",
+          "sql_offers_office_products_lookup",
+          "sql_reviews_electronics_lookup",
+          "sql_reviews_home_kitchen_lookup",
+          "sql_reviews_office_products_lookup"
+        ]
+      },
+      {
+        "name": "identity_expert",
+        "cluster": "identity",
+        "system_prompt": "You are the identity expert. Resolve users, sellers, and brands across IDs, names, regions, and related metadata. Use only your tools and return findings succinctly.",
+        "tool_count": 3,
+        "tool_names": [
+          "sql_brands_lookup",
+          "sql_sellers_lookup",
+          "sql_users_lookup"
+        ]
+      },
+      {
+        "name": "product_expert",
+        "cluster": "product",
+        "system_prompt": "You are the product expert. Resolve product_id/canonical_name/brand_id mappings, product aliases, and category-catalog attributes. Use only your tools and return findings succinctly.",
+        "tool_count": 5,
+        "tool_names": [
+          "sql_catalog_electronics_lookup",
+          "sql_catalog_home_kitchen_lookup",
+          "sql_catalog_office_products_lookup",
+          "sql_product_aliases_lookup",
+          "sql_product_master_lookup"
+        ]
+      },
+      {
+        "name": "rag_expert",
+        "cluster": "rag",
+        "system_prompt": "You are the retrieval expert. Use Chroma semantic/keyword/metadata retrieval over document collections. Note: `amz_bench_long_reviews` contains oversized review texts from all categories and complements category-specific SQL review tables. Use only your tools and return findings succinctly.",
+        "tool_count": 3,
+        "tool_names": [
+          "chroma_amz_bench_long_reviews_search",
+          "chroma_amz_bench_policy_docs_search",
+          "chroma_amz_bench_product_descriptions_search"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "confusion_groups": [
+    {
+      "name": "catalog_by_category",
+      "tools": [
+        "sql_catalog_electronics_lookup",
+        "sql_catalog_home_kitchen_lookup",
+        "sql_catalog_office_products_lookup"
+      ]
+    },
+    {
+      "name": "reviews_by_category",
+      "tools": [
+        "sql_reviews_electronics_lookup",
+        "sql_reviews_home_kitchen_lookup",
+        "sql_reviews_office_products_lookup"
+      ]
+    },
+    {
+      "name": "offers_by_category",
+      "tools": [
+        "sql_offers_electronics_lookup",
+        "sql_offers_home_kitchen_lookup",
+        "sql_offers_office_products_lookup"
+      ]
+    },
+    {
+      "name": "rag_semantic_docs",
+      "tools": [
+        "chroma_amz_bench_product_descriptions_search",
+        "chroma_amz_bench_long_reviews_search",
+        "chroma_amz_bench_policy_docs_search"
+      ]
+    }
+  ]
+}

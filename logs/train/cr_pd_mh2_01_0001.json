@@ -1,0 +1,431 @@
+{
+  "run_id": "f1ce8d24-6183-47ae-b531-ce08dd147368",
+  "started_at": "2026-08-06T19:12:57+00:00",
+  "finished_at": "2026-08-06T19:13:06+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Starting from the product description for 'The Secure Badge holder Classic is designed to hold and shield one card. Our Squeeze to Read technology allows the card to be read by simply squeez...' in the office products category, identify its source product ID. Separately, find the latest offer anywhere in the office products category and return the product ID, seller ID, price, and currency for that offered product.",
+  "final_answer": "**Product ID for the Secure Badge holder Classic:** `B07M7L1RH4` (from product description search)\n\n**Latest offer in office products category:** The most recent offers all have `captured_at: 2026-02-13 17:09:33.414389`. Since multiple offers share the same timestamp, I'll return the first one from the sorted results:\n\n| product_id | seller_id | price | currency |\n|------------|-----------|-------|----------|\n| B0CCXX67BC | sl_246a255552f3aced | 69.97 | USD |",
+  "reasoning_chunks": [
+    "The user is asking me to do two things:\n\n1. Find a specific product description text about \"The Secure Badge holder Classic\" in the office products category and identify its source product ID.\n\n2. Find the latest offer anywhere in the office products category and return the product ID, seller ID, price, and currency for that offered product.\n\nFor task 1: I need to use chroma_amz_bench_product_descriptions_search with a query_text parameter containing \"The Secure Badge holder Classic\" or similar text from the description provided. The category_code should be \"office_products\".\n\nFor task 2: I need to use sql_offers_office_products_lookup and order by captured_at in descending direction to get the latest offer, then return product_id, seller_id, price, and currency.\n\nLet me start with both queries."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking me to do two things:\n\n1. Find a specific product description text about \"The Secure Badge holder Classic\" in the office products category and identify its source product ID.\n\n2. Find the latest offer anywhere in the office products category and return the product ID, seller ID, price, and currency for that offered product.\n\nFor task 1: I need to use chroma_amz_bench_product_descriptions_search with a query_text parameter containing \"The Secure Badge holder Classic\" or similar text from the description provided. The category_code should be \"office_products\".\n\nFor task 2: I need to use sql_offers_office_products_lookup and order by captured_at in descending direction to get the latest offer, then return product_id, seller_id, price, and currency.\n\nLet me start with both queries."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"The Secure Badge holder Classic is designed to hold and shield one card\",\"category_code\":\"office_products\"}[tool_call] name=sql_offers_office_products_lookup args={\"order_by\":[{\"column\":\"captured_at\",\"direction\":\"desc\"}]}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "**Product ID for the Secure Badge holder Classic:** `B07M7L1RH4` (from product description search)\n\n**Latest offer in office products category:** The most recent offers all have `captured_at: 2026-02-13 17:09:33.414389`. Since multiple offers share the same timestamp, I'll return the first one from the sorted results:\n\n| product_id | seller_id | price | currency |\n|------------|-----------|-------|----------|\n| B0CCXX67BC | sl_246a255552f3aced | 69.97 | USD |"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "sql_offers_office_products_lookup",
+      "source_name": "offers_office_products",
+      "backend": "sql",
+      "arguments": {
+        "order_by": [
+          {
+            "column": "captured_at",
+            "direction": "desc"
+          }
+        ],
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-08-06T19:13:01+00:00",
+      "finished_at": "2026-08-06T19:13:01+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "offers_office_products",
+        "matched_rows": 683,
+        "returned_rows": 10,
+        "truncated": true,
+        "rows": [
+          {
+            "offer_id": "of_366ddb0e18680b22",
+            "product_id": "B0CCXX67BC",
+            "seller_id": "sl_246a255552f3aced",
+            "currency": "USD",
+            "price": 69.97,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_5d4bee9ac2f6129e",
+            "product_id": "B0CCTRP9LZ",
+            "seller_id": "sl_2cdeb698bfa4b226",
+            "currency": "USD",
+            "price": 5.99,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_348c073f855f1329",
+            "product_id": "B0CCSY8LXN",
+            "seller_id": "sl_a17cc5331ec70891",
+            "currency": "USD",
+            "price": 10.39,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_5da8ae1e70098416",
+            "product_id": "B0CCK27BSW",
+            "seller_id": "sl_8fb28aefe4fd0a56",
+            "currency": "USD",
+            "price": 11.4,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_eb898b3174547e79",
+            "product_id": "B0CC8YXWG6",
+            "seller_id": "sl_e3eebe9dd614db3d",
+            "currency": "USD",
+            "price": 13.0,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_b7e556eeaa87bc61",
+            "product_id": "B0CBP97H6Q",
+            "seller_id": "sl_57686e88e3934b21",
+            "currency": "USD",
+            "price": 5.99,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_1b9328a666d5b958",
+            "product_id": "B0C8PHQWHH",
+            "seller_id": "sl_20e98f1b60ffdf6d",
+            "currency": "USD",
+            "price": 11.99,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_6a20b641a7f25e52",
+            "product_id": "B0C8P7VBT9",
+            "seller_id": "sl_76da7f3f99b04828",
+            "currency": "USD",
+            "price": 27.75,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_0ce6f218d681db3b",
+            "product_id": "B0C89HT5G5",
+            "seller_id": "sl_f11fe23c4e07fa4b",
+            "currency": "USD",
+            "price": 92.99,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          },
+          {
+            "offer_id": "of_f0a0bec79422bd43",
+            "product_id": "B0C7WN2BQM",
+            "seller_id": "sl_eec7121ebf641c6e",
+            "currency": "USD",
+            "price": 7.4,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "The Secure Badge holder Classic is designed to hold and shield one card",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-08-06T19:13:01+00:00",
+      "finished_at": "2026-08-06T19:13:01+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B07M7L1RH4",
+            "document": "Title: Identity Stronghold Secure Badge Holder Classic, Green (IDSH1004-001B-grn)\nDescription: The Secure Badge holder Classic is designed to hold and shield one card. Our Squeeze to Read technology allows the card to be read by simply squeezing the tabs at the top. Release the tabs and the card is shielded again. Perfect when your hands are full, or when you are wearing gloves! Our Secure Badge holders are made of extremely durable polycarbonate. The springs are stainless steel, ideal for salt-water environments. Insert and remove your card from the top. The state of the art unique open face design keeps the card locked-in to prevent loss, yet allows easy access to remove the card when necessary. Other holders on the market cover the face of the card keeping debris and liquid trapped inside, which can damage the card. Shields a single ISO7810 ID-1 form factor (credit card size) TWIC, PIV, CAC, or other identification card. The Secure Badge holder from Identity Stronghold meets the FIPS-201 requirements for an electromagnetically opaque sleeve. It provides a barrier to invasive or unwanted communications with the card and puts the user in control of where and when the card is read. The perfect choice for TWIC, HSPD-12 PIV, CAC, HID iClass, LincPass and other RFID enabled cards. Don't risk identity theft, invasion of privacy, tracking, or even card cloning. Always keep your contactless cards in a shielded Secure Badge holder.\nFeatures: Blocks RFID chips in cards from being read without permission | User can easily insert and remove card from holder with one hand | Physically protects card, weather- and water-resistant | 100% Made in USA | FIPS 201 Approved Products\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "brand_id": "br_be2fcfc7468a23ab",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B07M7L1RH4",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "seller_id": "sl_be2fcfc7468a23ab",
+              "doc_id": "pd_office_products_B07M7L1RH4",
+              "created_at": "2026-02-16T14:45:53+00:00"
+            },
+            "distance": 0.4785103499889374
+          },
+          {
+            "id": "pd_office_products_B0BB28524R",
+            "document": "Title: VEOACHANG ID Badge Holder with Lanyard, Detachable Neck Lanyard Strap and Retractable Badge Reel ID Card Holders Set，Sunflower Pattern Suitable for Women Kids Teacher Nurses Doctor Student\nDescription: Holder + Lanyard + Retractable Badge Reel, All in One Set! DIVERSE PATTERNS: Cute patterns make your ID badge more fashionable and highlight your personality. FUNCTIONAL AND PORTABLE: Our badge ID holder has a silky-soft lanyard that won’t irritate your neck like similar work lanyard products. It is compact and lightweight, with 2 precise card slots for your credit cards, and a transparent window for easy ID scanning. MULTIPURPOSE USE: Secure your ID badge in the safe sturdy case, attach your keys, student card, cell phone, or ID card to the key clip, and off you go to the school, office, hospital, or college. Protect your essentials from loss while working, traveling, or commuting. EXTRA-DURABLE AND FASHIONABLE:\nFeatures: [MATERIAL]: The id badge holder and badge reel are made of high-quality ABS, which is sturdy and not easy to be damaged and deformed; the id lanyard is made of polyester, which is soft and comfortable, suitable for long-term wear. | [SIZE]: The size of the neck lanyard: 19\"(L) x 0.78\"(W);The size of the badge holders: 4.3\"(L) x2.7\"(W);The diameter of Badge Reel：1.2\"，The nylon cord of the badge reel can be easily extended up to 28 inches，making it easier for you to use your ID and access cards without having to take them off repeatedly. | [PACKAGE]: 1x Detachable Neck Lanyard Strap, 1 x Badge Holders, 1x Retractable Badge Reel. With a transparent window, our plastic lanyard card holder allows for easy scanning of your ID badge. The back cover slides up to open shields your cards inside the Sturdy Rigid Case and never falls out. It can hold 2 credit cards. | [Applications]: Our retractable badge lanyard is ideal for volunteers, students, office workers and makes an awesome gift idea for your wife, husband, and loved ones. | [Best Service]: Our ID badge holders are of high quality. If you have any questions, requests or suggestions, please feel free to contact me. I will be willing to assist you.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "product_id": "B0BB28524R",
+              "is_authoritative": true,
+              "brand_id": "br_d32fd813769309f2",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "seller_id": "sl_d32fd813769309f2",
+              "doc_id": "pd_office_products_B0BB28524R",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.8442209959030151
+          },
+          {
+            "id": "pd_office_products_B07R51VM88",
+            "document": "Title: JuneLsy Business Card Holder Case - Professional PU Leather Business Card Case Metal Name Card Holder Pocket Business Card Carrier for Men & Women with Magnetic Shut (BlackDM)\nDescription: Junelsy leather business card holder case - Business joker card case, fashion card case.  - Make your business success. Business Card Case Specifications Weight: 1.92OZ Size: 3.7\"L x 2.4\"W x 0.5\"H Material: Premium Stainless Steel, high quality PU leather - High quality - Well-made - Looks great - Works great - Easy to open - Large Capacity - classy looking - Perfect purse size - Anti-fingerprint - Lightweight, 1.92 ounces - Fashionable and useful - elegant design Magnetic Closure Design - Easy to open, It's easier to open than the buckle style. easy to take out the business cards when you meet with a customer. Let hard to take out cards issue get away from you. Sturdy Construction Design - Pu leather + stainless stee, Great protection for your cards, Provide you durable use. sturdy and use longer, due to leather covering, fingerprint issue gone, keep the card case clean.\nFeatures: MATERIAL: Business Card Holder is made of high quality PU leather and stainless steel. High quality PU leather body with glossy stainless steel covered edge, Stainless steel high gloss polishing treatment, rich luster, holding long durable. It has a good solid construction, use longer. | LARGE CAPACITY: Our women/men business card holder wallet, can holds plenty of cards, even in thick card stock - Depending on your card thickness. Stores approximately 15-20 business cards or 4-8 credit cards. Suitable for ID cards, credit cards, gift cards | EASY to OPEN: Our leather business card holder case use magnetic closure. It's easier to open than the buckle style. Easy to open and close classic business card case. Built-in magnetic closure provides durable magnetic force. Use built in magnet, keep it nice looking. | FINGERPRINT issue gone: Compare to pure stainless steel card case, due to our metal stainless steel card holder is leather covering, fingerprint issue is virtually eliminated. | LIGHTWEIGHT : Pocket Size: 3.7*2.4*0.59 inch, weight：1.92 ounces. Pocket business card holder fits perfectly in your small pocket,briefcase, handbag. It will not add extra burden when you carry it.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Business Card Holders",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "brand_id": "br_84fae596c2007906",
+              "source": "amazon_2023/meta",
+              "product_id": "B07R51VM88",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B07R51VM88",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_84fae596c2007906"
+            },
+            "distance": 0.9658141732215881
+          },
+          {
+            "id": "pd_office_products_B0B8GS2241",
+            "document": "Title: Eartim 6PCS Christmas Holiday Witches Retractable Badge Holders, Cartoon Witch Badge Reel Holder with Metal Clip Reel ID Card Badge Lanyard Name Tag Keychain Card for Office Nurse\nDescription: 6pcs Christmas Withes Retractable Badge Reel Holders with Clip These charming holiday witch themed badge holders will spice up your daily life and give you a pleasant mood at work and study Retractable Cord: The badge holder built in a durable retractable nylon rope, up to 24 inches long, so you can scan or slide your badge quickly and smoothly. After-Sales Service Support: If your products have any issues, please feel free to contact us and our sales support team is standing by to assist you! Nothing could be more important than your satisfaction for us.\nFeatures: HOLIDAY WITCH DESIGN: You will get 6 badge holders with 6 different designs, the unique and classic holiday witch pattern is very attractive; the pattern is beautiful and cute, full of fun, adding interest to your daily life, work and study. | QUALITY MATERIAL: These horror badge reel clips are made of reliable plastic material and soft PVC film, sturdy and light, not easy to break or wear, with bright colors and delicate patterns, they can serve for a long time in work and study. | IDEA GIFT: These badge reel clips are convenient and practical for students, teachers, doctors, nurses, volunteers, office workers. Can be used to decorate your work pass, student card, wallet key, will bring you a pleasant experience. Also an ideal gift for friends and family who love witches. | FUNCTIONAL BADGE REEL: Metal clip on the back of the badge reel, which can be easily fixed on clothes, pockets, ties, backpacks; with the design of retractable nylon cord, it can be extended to 24 inches, each badge holder has a snap and a 360 degree rotation. | MULTIPLE USAGE: The closed snaps can easily add business cards, ID cards, keys, etc., and the metal clip can also be securely clipped to pockets, backpacks, belts to store mobile phones, badges, business cards, name tags. Easy to wear and won't fall off.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "brand_id": "br_3c08eb8cdcf59eb8",
+              "source": "amazon_2023/meta",
+              "product_id": "B0B8GS2241",
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B0B8GS2241",
+              "doc_type": "product_description",
+              "seller_id": "sl_3c08eb8cdcf59eb8",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "is_authoritative": true
+            },
+            "distance": 0.9699388742446899
+          },
+          {
+            "id": "pd_office_products_B0B48YL62M",
+            "document": "Title: 1-50 PCS Custom Frosted Surface Badge Reel with PCV Clip Personalized Retractable Badge Holder Design Your Own Picture Name Logo Nurse Badge Reels Lightweight ID Badge Pull Meaningful Gift\nFeatures: HOW TO CUSTOM: Please start by clicking \"Customize now\" button and click \"Browse\" button to upload picture,Also your can type your text you can choose the typeface and text color, and resize and adjust your image and text. | PRODUCT PERFORMANCE: Made of PP material, durable. Built-in mainspring, nylon thread can be stretched freely, and the size can be adjusted as needed. Transparent PVC clip, not easy to break, thickened hidden buckle, closed firmly. | APPLICABLE SCENARIOS: Suitable for most ID cards on the market, convenient and practical. The metal clip is installed on the back, which is convenient to wear, can be firmly clipped to the clothes, and is not easy to fall. | SHOW YOUR CREATIVE IDEAS: Do the products on the market always fail to meet your expectations? You can now upload your pictures or text to show your thoughts. There are countless definitions of design. Look forward to your thoughts. More importantly, this is also a good gift to express your inner thoughts to the people you care about. I believe you will like it. | CUSTOMER FIRST: Quality and customer satisfaction are our priorities. We hope to provide you with quality products to provide a lasting experience. If you have any questions about our products, please feel free to contact us.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "brand_id": "br_4003cd9a5f3d002e",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "product_id": "B0B48YL62M",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_4003cd9a5f3d002e",
+              "doc_id": "pd_office_products_B0B48YL62M",
+              "created_at": "2026-02-16T14:46:08+00:00"
+            },
+            "distance": 0.9738802909851074
+          },
+          {
+            "id": "pd_office_products_B09K3X1JYF",
+            "document": "Title: Customizable Red Vertical Badge Buddy ID Backer Card - High Quality Double Sided Print - Durable and Water Resistant Ideal for Nurses, Doctors, and Healthcare Professionals\nDescription: Introducing our Badge Buddy, the perfect accessory for medical staff and professionals! Made from high-quality and durable materials, our Badge Buddy comes in seven different sizes to fit all types of ID cards. They are: Durable and reliable - Made from high-quality materials, the Badge Buddy is built to last. It can withstand the wear and tear of everyday use, so you can be sure that it will protect your ID badge for years to come. Durable and reliable - Made from high-quality materials, the Badge Buddy is built to last. It can withstand the wear and tear of everyday use, so you can be sure that it will protect your ID badge for years to come. Versatile and stylish - The Badge Buddy comes in a variety of colors and designs, so you can find the perfect one to match your personality and style. It's also available in seven different sizes to fit all types of ID cards. Versatile and stylish - The Badge Buddy comes in a variety of colors and designs, so you can find the perfect one to match your personality and style. It's also available in seven different sizes to fit all types of ID cards.\nFeatures: The size of Horizontal badge is: 2 1/8” wide by 4 1/3” tall. | Printable Size Chart available - Scroll down to \"Product Guides and Documents\" section to Download | Double-sided, Edge to Edge high-quality print that won’t fade. Durable and Water Resistant | Be recognized right away, even from a distance | Made in USA from top-quality materials 🇺🇸\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Identification Badges",
+            "metadata": {
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "brand_id": "br_fc6082146f16f437",
+              "product_id": "B09K3X1JYF",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B09K3X1JYF",
+              "seller_id": "sl_fc6082146f16f437",
+              "category_code": "office_products"
+            },
+            "distance": 0.9798974990844727
+          },
+          {
+            "id": "pd_office_products_B07W1DFHNP",
+            "document": "Title: Ascrafter 3 Pack Bling Heart Badge Reel Retractable, Beaded Badge Clip on ID Name Card, Glitter Love Heart Badge Holder for Nurse Teacher\nDescription: Ascrafter 3 Pack Heart Badge Holder, Glitter Love Heart Badge Reel with Alligator Clip, Beaded Heart Badge Clip for Nurse Teacher\nFeatures: Beaded Badge Holder: bright colors badge series, bling love heart retractable badge holder for nurse,teacher and etc. Badge retractable cord length is 24\", this bling badge holder can easily holder your name card and keys. | Bling Glitter Badge Reel: retractable badge with alligator clip 360 degree rorating easy to clip on clothes by one hand.You can choose different angles to meet various need in work.smooth heart surface easy to clean. | ID Badge Clip for Women: lightweight badges more comfortable to use, don't need worry badge too heavy to fall off, very suitable for women to wear. Share this bling colorful badge with your friend and colleagues. | Bling Name Badge Decor: bling colorful badge holder will never let you down.I believe when you got it you mustbe love it! bright color and sparkling badge holder is perfect gift for women.Provides pretty and special instead of plain and unpersonalized badge reels. | Quality Assurance: this pretty love heart badge holder is very durable, suitable for nurse, teacher, student, volunteer, perfect decoration for ID badges.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B07W1DFHNP",
+              "brand_id": "br_9149dc9770f46c5d",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_9149dc9770f46c5d",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B07W1DFHNP"
+            },
+            "distance": 0.9855776429176331
+          },
+          {
+            "id": "pd_office_products_B07GGSBP83",
+            "document": "Title: ID Card Holder with Zipper, Wallet with 5 Card Slots, Lanyard/Strap and Retractable Reel Carabiner (Black)\nDescription: Size PU Leather Case: Inner Size,Height 7.3cm / 2.8\" ,width 5.2cm / 2\"(Vertical) Lanyard Length: 42cm / 16\", width: 1.5cm / 0.6\" Retractable Reel Line extends to: 65cm / 26.5\" Fitures Great for your key, reels, badges, name tags, ID card, lanyards, eyeglasses and other little things.  Carabiner clip makes it a breeze to attach these reels to belt loops, backpacks, purses and much more You can easily access to your ID badge without a tangle of cord Package include: 1×Blue Vertical PU Leather ID Case with Zip 1×Black Durable Lanyard 1×Black Retractable Reel Carabiner\nFeatures: [Retractable Cord] The retractable badge holder is with polyester retractable cord which extends to 26.5inch/ 65cm long | [Good Use] These retractable badge reels are especially useful for active work or sporting environments | [Widely use] Durable Lanyard ,Soft PU Case. Perfect for nurses, RNs, office staff, management, students, factory workers, employees, contractors and etc. | [Security] A tight claw clasp, metal belt clip, easy-open snap secures badge, to ensure the utmost security for your badge | Badge Holder , ID Badge Card Holder with Zipper, Wallet with 5 Card Slots, Lanyard/Strap and Retractable Reel Carabiner (Blue)\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "brand_id": "br_37b6ab3482e85850",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_37b6ab3482e85850",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_id": "pd_office_products_B07GGSBP83",
+              "is_authoritative": true,
+              "product_id": "B07GGSBP83"
+            },
+            "distance": 0.9911849498748779
+          },
+          {
+            "id": "pd_office_products_B084MLB63K",
+            "document": "Title: Olaf Retractable ID Card Badge Holder with Alligator Clip, Name Nurse Decorative Badge Reel Clip on Card Holders\nDescription: Every badge reel we produce has undergone strict quality screening to ensure that every badge reel can be used normally. Please feel free to buy it, hope to bring you a good mood when you wear it.\nFeatures: 24\" Retractable Badge Reel，easy to scan in and out of the office | Unique picture style design, make your badge reel full of personality | Light Weight, high quality material | Smooth surface,simply Wipe Clean | Alligator clip firmly grips to your clothing\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_cb103f1a6da2f5ba",
+              "seller_id": "sl_cb103f1a6da2f5ba",
+              "doc_id": "pd_office_products_B084MLB63K",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "product_id": "B084MLB63K"
+            },
+            "distance": 1.0161703824996948
+          },
+          {
+            "id": "pd_office_products_B07DNX9CYF",
+            "document": "Title: Clear Name Badge Holder Plastic Horizontal Name Tag Holders Waterproof ID Badges by ZHEGUI (50 Pack, Horizontal Large 3x4)\nDescription: Horizontal badge holder 3x4 name tag holder large name tags 50 pack ZHEGUI offering professional office products - badge lanyards, id badge holder, paper inserts, lanyards to every clients. Be Careful About The Size! clear plastic name tag holders, 3x4 inch LARGE horizontal id badge holder size: 105 X 115MM (4.13\" X 4.53\"); Fits id nametag card size: 80 X 109MM (3.15\" X 4.2\"). In summer clear plastic vertical name tags made of a little harder plastic material, so they are not stick and warp in the hot. In winter clear plastic name tags holders waterproof pvc id card holder made of more flexible PVC material, so they are not brittle and break easily in the cold. Horizontal Nametag Name Badge Holders 3 x 4 use for id card holder, credit cards, business card holder, driver’s licenses, perfect for office, kids, school, summer camp, church, conference events and more. Waterproof type resealable zip: Plan to use the zip feature so you can carry your credit card in your nametag and not have to worry about having your hands free of purses, etc. And preventing moisture from getting in. FOR ADDED CONVENIENCE - SEE OUR \" ZHEGUI LANYARDS ID BADGE HOLDER\nFeatures: 3x4 name tag holder dimensions: 3x4 inch LARGE horizontal id badge holder size: 105 X 115MM (4.13\" X 4.53\"); Fits id nametag card size: 80 X 109MM (3.15\" X 4.2\"). | Horizontal name badge holder includes: 50 PCS horizontal id badge holder plastic name tag holders 3x4. | 3x4 id badge holder are perfect for exhibitions, students, conferences, trade shows, school or family reunions, senior centers, festivals, company visitors, and many other social or company events, or other occasions where you have many name tags and name card to load. | Durable & waterproof large name tags: Plastic pvc id card holder with waterproof seal on the top provides perfect protection for your ID cards and badges. Keep your name tag clean, undamaged and dry. | Easy to Unpack and Assemble tag badge holder: Waterproof id badges holder with 3 pre-punched holes, fits attach to many styles of strings, lanyards, chains, or clips.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "doc_id": "pd_office_products_B07DNX9CYF",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_f6f6d26c0233e932",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "is_authoritative": true,
+              "product_id": "B07DNX9CYF",
+              "brand_id": "br_f6f6d26c0233e932"
+            },
+            "distance": 1.0208020210266113
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 17992,
+    "output_tokens": 434,
+    "total_tokens": 18426,
+    "prompt_eval_count": 17992,
+    "eval_count": 434
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_sql_hybrid_v3.jsonl",
+    "instance_id": "cr_pd_mh2_01_0001",
+    "template_id": "cr_pd_mh2_01",
+    "group": "multi_hop",
+    "hop_count": 2,
+    "category_code": "office_products",
+    "expected_answer": {
+      "source_product_id": "B07M7L1RH4",
+      "product_id": "B0CCXX67BC",
+      "seller_id": "sl_246a255552f3aced",
+      "price": 69.97,
+      "currency": "USD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions",
+      "offers_office_products"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> category_code and source product metadata",
+        "inputs": {
+          "description_quote": "The Secure Badge holder Classic is designed to hold and shield one card. Our Squeeze to Read technology allows the card to be read by simply squeezing the tabs at the top. Release the tabs...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B07M7L1RH4",
+          "category_code": "office_products",
+          "source_product_id": "B07M7L1RH4"
+        }
+      },
+      {
+        "step_id": "s2",
+        "table": "offers_office_products",
+        "action": "latest offer in category",
+        "inputs": {
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "offer_id": "of_366ddb0e18680b22",
+          "product_id": "B0CCXX67BC",
+          "seller_id": "sl_246a255552f3aced",
+          "price": 69.97,
+          "currency": "USD"
+        }
+      }
+    ]
+  },
+  "rerun": {
+    "benchmark_version": "v3",
+    "policy": "corrected_question_real_agent_run_v1",
+    "rerun_at": "2026-08-06T19:13:06+00:00",
+    "reason": "question_conflated_source_and_category_offer_products",
+    "replaced_v3_run_id": "b2f2a226-2ca5-446e-9835-3d31ed19a129",
+    "diagnostics": {
+      "tool_call_count": 2,
+      "called_tools": [
+        "sql_offers_office_products_lookup",
+        "chroma_amz_bench_product_descriptions_search"
+      ],
+      "canonical_expected_tools": [
+        "chroma_amz_bench_product_descriptions_search",
+        "sql_offers_office_products_lookup"
+      ],
+      "missing_expected_tools": [],
+      "tool_errors": [],
+      "missing_expected_answer_value_fields": [],
+      "final_answer_empty": false
+    }
+  }
+}

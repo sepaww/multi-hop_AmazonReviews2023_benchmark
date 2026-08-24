@@ -1,0 +1,280 @@
+{
+  "run_id": "16b48be7-9159-4e3f-a8db-b99a7dacfee3",
+  "started_at": "2026-03-18T15:50:18+00:00",
+  "finished_at": "2026-03-18T15:50:31+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "{\"question\":\"What is the doc_id and product_id for the product described in the title 'Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack Fea...'\"?}?",
+  "final_answer": "The product described in the title \"Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack Fea...\" has:\n\n- **doc_id**: `pd_home_kitchen_B0B19QZ9TW`\n- **product_id**: `B0B19QZ9TW`",
+  "reasoning_chunks": [
+    "The user is asking for the doc_id and product_id for a product with a specific title. This looks like a product description search query. I need to use the chroma_amz_bench_product_descriptions_search function to search for this product title.\n\nThe title is quite long and appears to be truncated (ends with \"Fea...\"). I should use the query_text parameter to search for this product description.\n\nLet me search for this product using the product descriptions search function."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for the doc_id and product_id for a product with a specific title. This looks like a product description search query. I need to use the chroma_amz_bench_product_descriptions_search function to search for this product title.\n\nThe title is quite long and appears to be truncated (ends with \"Fea...\"). I should use the query_text parameter to search for this product description.\n\nLet me search for this product using the product descriptions search function."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product described in the title \"Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack Fea...\" has:\n\n- **doc_id**: `pd_home_kitchen_B0B19QZ9TW`\n- **product_id**: `B0B19QZ9TW`"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:50:24+00:00",
+      "finished_at": "2026-03-18T15:50:25+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B0B19QZ9TW",
+            "document": "Title: Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack\nFeatures: 🗞️SLIP RESISTANT & STRONG GRIP - The cabinet liner is designed with round dots on one side to increase friction for helping prevent dishware and other fragile items from moving in your drawers and shelves. Keep everything looking organized and in place. The other side is smooth non-adhesive with strong grip to reduces shifting. And you could remove the shelf liner easily and no marks residue left. | 🗞️EASY TO CLEAN - These cabinet shelf liners are waterproof and dust-proof, washable and reusable. When the cabinet drawer liner is stained with oil or other dirty, you can easily wipe the dirty with mild soap and sponge or rinse directly under water. Waterproof EVA material protects your cabinet from spilled water or other liquid. | 🗞️EASY TO USE - The shelf liner could be cut as your need, just use a scissor to cut any unique size and DIY shape you want easily,1 Roll (17.5 \" x 20 ft ). Can be used for book shelves, drawer, desk, fridge,counter top, dining table, shoes rack, wire shelf,Toolbox Drawer, Cupboard, Pantry, Storage, bathroom and more. Prevent dirty, pen marks and scratches from ruining your cabinets, drawers, and shelves, providing a protection barrier to ensure longevity. | 🗞️SAFETY MATERIAL - The shelf liner is made of premium quality food-graded EVA material (BPA free), non adhesive and durable without odor, safe to use. Could be contact with fruit and vegetable directly. This material has strong flexibility, chemical resistance which can be used for a long time. Eco-friendly necessities for home and kitchen! | 🗞️Premium QUALITY - Our cabinet shelf liner has been tested by different institutions and we proudly stand by the quality of our cabinet shelf liner. Our mission is to bring the quality to you. We trust the quality of this product 100% and that you will be satisfied with it. We sincerely hope you will enjoy this product.\nCategory Path: Home & Kitchen > Kitchen & Dining > Storage & Organization > Racks & Holders > Cabinet & Drawer Organization > Shelf Liners",
+            "metadata": {
+              "seller_id": "sl_01b93e585254e158",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "product_id": "B0B19QZ9TW",
+              "brand_id": "br_01b93e585254e158",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_id": "pd_home_kitchen_B0B19QZ9TW",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.42245906591415405
+          },
+          {
+            "id": "pd_home_kitchen_B08BZXPZ9Y",
+            "document": "Title: mDesign Metal Wire Closet Storage Basket Organizer with Handles for Organizing Bedroom, Bathroom, Mudroom, Entryway, Hallway, or Linen Closets - Concerto Collection - 4 Pack - Black\nFeatures: STYLISH STORAGE: Classic open-wire grid design offers roomy and easy storage; Great for sorting and organizing shoes, sandals, flip flops, boots, sneakers, tennis shoes, booties, slippers, scarves, hats, gloves, workout gear, athletic wear and other clothing accessories inside a closet or on a shelf; Keep extra linens, blankets and towels neatly organized and ready to use; Bring some style to your household closet with these trendy wire bins; Set of 4 | PORTABLE: Bin features easy-carry built-in handles that make it simple to grab off a shelf or out of a closet and take it to wherever it's convenient for you; Just grab and go; The perfect solution for organizing overcrowded and unorganized closets throughout the home; Perfect for controlling and containing clutter in busy households; Use side by side on shelves or in cabinets to create a larger storage system or use individually in any room | FUNCTIONAL & VERSATILE: Great for organizing a multitude of items in any room of the home - indoor or outdoor clothing and accessories, video games, toys, lotions, bath soaps, shampoos, conditioners, linens, towels, laundry needs, craft or school supplies and more; The options are endless; Use in hall closets, bathrooms, laundry or utility rooms, craft rooms, mudrooms, home or work offices, playrooms and garages; Great for college dorm rooms, apartments, condos, RVs, cabins and campers | QUALITY CONSTRUCTION: Made of strong steel wire with a durable finish; EASY CARE: Clean with damp cloth; Do not place in dishwasher | THOUGHTFULLY SIZED: Each Measures 12\" x 9\" x 6\" high\nCategory Path: Home & Kitchen > Storage & Organization > Clothing & Closet Storage > Mounted Closet Systems",
+            "metadata": {
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "category_code": "home_kitchen",
+              "product_id": "B08BZXPZ9Y",
+              "brand_id": "br_07e8c6a3c12aa7a4",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_07e8c6a3c12aa7a4",
+              "doc_id": "pd_home_kitchen_B08BZXPZ9Y",
+              "doc_type": "product_description"
+            },
+            "distance": 0.8355766534805298
+          },
+          {
+            "id": "pd_office_products_B07SHMJVY3",
+            "document": "Title: Realspace® Magellan 24\"W 2-Drawer Lateral File Cabinet, Blonde Ash\nDescription: Keep important forms, contracts and other files close at hand with this Realspace lateral file cabinet. The drawers fully extend for easy access to the letter- and legal-size folders in the back, and the finish blends with a variety of décor. Coordinate this 2-drawer file with other pieces from the Magellan collection (sold separately) for a cohesive look throughout your space. Crafted from durable MDF and particleboard. 2 drawers accept letter- (8-1/2\" x 11\") and legal-size (8-1/2\" x 14\") documents. Hang rails are included. Assembly required. Magellan collection file cabinet is finished in blonde ash. Inner drawer color may vary. Tested to meet ANSI/BIFMA Perfomance Standards - Manufacturer testing has been conducted on this product to meet specific performance requirements and safety standards set forth by the American National Standards Institute (ANSI) and the Business and Institutional Furniture Manufacturers. Interested in in-home assembly? Please call our certified and insured professional assemblers 866-388-4350 today!\nFeatures: Keep important forms, contracts and other files close at hand with this Realspace lateral file cabinet. The drawers fully extend for easy access to the letter- and legal-size folders in the back, and the finish blends with a variety of décor. Coordinate this 2-drawer file with other pieces from the Magellan collection (sold separately) for a cohesive look throughout your space. | Crafted from durable MDF and particleboard. | 2 drawers accept letter- (8-1/2\" x 11\") and legal-size (8-1/2\" x 14\") documents. | Hang rails are included. | Assembly required.\nCategory Path: Office Products > Office Furniture & Lighting > Cabinets, Racks & Shelves > File Cabinets > Lateral File Cabinets",
+            "metadata": {
+              "doc_id": "pd_office_products_B07SHMJVY3",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "product_id": "B07SHMJVY3",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_3341c04bec331136",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "brand_id": "br_3341c04bec331136",
+              "doc_type": "product_description"
+            },
+            "distance": 0.9272348880767822
+          },
+          {
+            "id": "pd_home_kitchen_B07TMQ89CN",
+            "document": "Title: Sorbus Storage Box Woven Basket Bin Container Tote Cube Organizer Set Stackable Storage Basket Woven Strap Shelf Organizer Built-In Carry Handles (Woven Lid Baskets - Aqua)\nFeatures: 3-PIECE WOVEN BASKET SET WITH LIDS (AQUA) — Provides attractive, lightweight storage while keeping household items tidy and concealed — Set includes 3 stackable utility basket bins in various sizes with lid closure | MULTI-PURPOSE STORAGE — Great for keepsakes, photos, magazines, books, office supplies, toys, crafts, baby products, holiday ornaments, DVDs, cosmetics, toiletries, kitchen supplies — Also ideal for travel sized items, Q-tips, cotton balls, mail, accessories, socks, ties, and much more | VERSATILE FOR ANY ROOM — Family room, kid's room, kitchen, laundry area, bathroom, bedroom, and more in the home or office — Tucks away in closet, bookcase, desk, dresser, pantry, shelving area, counter, table, cubbies — Basket container bins beautifully accent cube storage organizer shelves | PORTABLE, STACKABLE, & LID TOP — Easily transports to any location — Side carry handles for easy lifting and carrying — Smaller baskets fit inside larger baskets, stack on top, or can be used individually — Lid closure secures and hides your possessions — Lid top is removable by simply untying knot | CLASSIC DESIGN — Decorative weave pattern — Made of durable polypropylene ribbon, with metal tube frame to maintain shape over time — Side carry handles — Rinse with water to clean — Measures Approximately: Large: 17’’ L x 12’’ W x 7’’ H — Medium: 15.50’’ L x 10.25’’ W x 6.50’’ H — Small: 14’’ L x 7.75’’ W x 5.62’’ H\nCategory Path: Home & Kitchen > Storage & Organization > Baskets, Bins & Containers > Open Storage Bins",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "brand_id": "br_aa5429fade476084",
+              "seller_id": "sl_aa5429fade476084",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "product_id": "B07TMQ89CN",
+              "doc_id": "pd_home_kitchen_B07TMQ89CN",
+              "is_authoritative": true
+            },
+            "distance": 0.9273073673248291
+          },
+          {
+            "id": "pd_home_kitchen_B0C1SJ2HRX",
+            "document": "Title: MILIJIA 2PCS Magnetic Storage Baskets for Refrigerator, Strongly Magnet Spice Rack, Fridge Storage Shelf, Great for Kitchen and Pantry\nFeatures: 【NO HARDWARE OR SCREWS NEEDED】Easy to install on the side of the refrigerator or other metal surface, because there is a super strong magnet on the back of each basket | 【RELIABLE QUALITY】Constructed with durable and anti-rust chrome with coating process to guarantee the long lasting performance. The maximum load of each basket up to 7lb without deforming | 【CHECK BEFORE PURCHASING】The dimension of each basket is about 15.5”W x 3.5”D x 2.5”H. Perfect for storing spices, condiments, canned goods, cup, plastic wrap, and more. Easy create an extra space and integrate into your house | 【SPACE EFFICIENT】Save your precious countertop, cabinet space and keep them clear of clutter, which answer your need for extra storage perfectly. Especially for a small kitchen, apartment or a limited space | 【WHAT YOU GET】4PCS magnetic baskets with sturdy packaging. Our friendly customer service and 40 days money back or a free replacement for any quality problems\nCategory Path: Home & Kitchen > Kitchen & Dining > Kitchen Utensils & Gadgets > Seasoning & Spice Tools > Spice Racks",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B0C1SJ2HRX",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "brand_id": "br_0362a879904a5dfd",
+              "product_id": "B0C1SJ2HRX",
+              "doc_type": "product_description",
+              "seller_id": "sl_0362a879904a5dfd"
+            },
+            "distance": 0.9544177055358887
+          },
+          {
+            "id": "pd_home_kitchen_B07RT4S7TQ",
+            "document": "Title: JYYG Wardrobe189 Portable Wardrobe Closets, 56\"x14\"x70\", White\nDescription: JYYG Portable Wardrobe Closets 14\"x18\" Depth Cube Storage, Bedroom Armoire, Storage Organizer with Doors, 18 Cube, White\nFeatures: ✔【LARGE & MULTI-USE STORAGE】 A total size of 56\" x 18\" x 56\" and comes with two extra clothes rails for hanging. Each cube can support more than 10 lbs and is 14\" x 14\" x 18\" large. Can be used as storage shelf, closet storage, toy cabinet, yarn organizer, bookshelf, shoe cabinet, cube organizer etc. | ✔【STRONG & STURDY DESIGN】Cube Panels are made of high classed resin material that is very strong to bear heavy weight. Strengthen steel frame provides extra support, great for long usage. | ✔【ADJUSTABLE & ATTRACTIVE】 Storage cubes can be shaped by your DIY in any way that suits your spaces and needs, just depend on how you structure the cube! Flexible and can fit into your every décor and spaces, make your home stunning. | ✔【FREE ASSEMBLY】 A breeze to assemble for most customers, just connect the panels with connectors. Provided with step by step manual and video to further help your easy installation. | ✔【EASY TO CARE】Environmental resin panels,Eco-friendly, harmless and durable PP material. Waterproof and easy to clean. Door holes feature is designed for air circulation to prevent buildup odor.\nCategory Path: Home & Kitchen > Furniture > Bedroom Furniture > Bedroom Armoires",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "seller_id": "sl_677d97523cfd5a84",
+              "brand_id": "br_677d97523cfd5a84",
+              "product_id": "B07RT4S7TQ",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B07RT4S7TQ",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.9849884510040283
+          },
+          {
+            "id": "pd_office_products_B096D8PKZ6",
+            "document": "Title: FEZIBO 2-Drawer Mobile File Cabinet with Lock for Home Office, Under Desk Rolling Filing Cabinet for A4, Letter Size, Printer Stand, Wooden Storage Cabinet, Rustic Brown\nFeatures: FEZIBO is dedicated to delivering professional yet fun office and home office furniture, bringing energetic and healthier workspace for all, with our consistent high-standard quality and service. | Just in Need Storage Space: Two-size drawers and an open shelf. The upper drawer with lock is for smaller items, the deep drawer with fixed rods is for A4 documents and Letter-size, Legal-size files. And the open shelf is suitable for books or folders. Whatsmore, the top surface is recommend position for your printer stand. | Versatile Style: High quality metal frame and laminate panels on all sides, fits in your office and home. | 360° Swivel and Lockable Casters: Moves in all directions like a cart. Stands steady with front casters locked, free of drifting, no more heavy lifting. | Assemble Easily: With all kits, manual instruction, or installation video included, this office file cabinet won’t take much time assembling. If you have any question about it, pls don’t hesitate to contact us, will try our best to help you out.\nCategory Path: Office Products > Office Furniture & Lighting > Cabinets, Racks & Shelves > File Cabinets > Vertical File Cabinets",
+            "metadata": {
+              "product_id": "B096D8PKZ6",
+              "brand_id": "br_674d4760a4137918",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_id": "pd_office_products_B096D8PKZ6",
+              "doc_type": "product_description",
+              "seller_id": "sl_674d4760a4137918",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.9965365529060364
+          },
+          {
+            "id": "pd_office_products_B07BS9H579",
+            "document": "Title: Flexzion Natural Wooden Desktop Shelf Wood Caddy Desk Organizer Set Office Storage Adjustable Expandable Tabletop Accessory Sorter Bookcase Display Stand Rack (Beige)\nDescription: Store all your stationary, indoor decorative plants or makeup essentials and keep your work space free of clutter with this freestanding shelf rack. Made of 100% natural material, this multi-purpose wooden storage shelf can work as a paper organizer, spice rack art figure display or any other small items in the office or even in the kitchen. Safe, stylish & well constructed to safely store all your office supplies and knickknacks. perfect for any desk, table, or countertop. This organizer rack is made up of 2 separate pieces, which can be arranged in a number of different ways to best suit your needs. Adjust them to any angles of your desire to make a unique shelf set that best fits your space. Display everything from file folders to keepsakes and photos in style. This wooden organizer is all you need. Specification: Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D Color: Beige Color: Beige Material: Wood Material: Wood\nFeatures: All Natural Wooden Organizer - This Eco-Friendly desk organizer provides a chic tabletop decoration, save up desktop space, while contributing to protecting the environment all at the same time; Made of 100% natural material with excellent finish making it a perfect tool for your everyday convenience | Space Efficient Design - Comprises of 2 separate pieces allows a flexible adjustment for length and shape; Can be pushed close together to create a smaller shelf rack, or set apart to make a wider shelf space; Arrange it in any creative way you desire to best fit your need; This multi-purpose display rack keeps your books, plant pots, spice glass or even makeup essentials in a perfect order and have a clutter-free working space | Durable & Long Lasting - Lightweight and compact yet is sturdy and durably constructed; Can easily sustain everyday wear and tear for a long lasting use | Easy Installation - Included all the necessary installation parts, screws & instruction manual for a quick & easy assembly; Turn it into a stationary, desk file, mail or tool organizer or as a premium shelf rack for any other purposes for your tabletop | Perfect for storing books, organizing office supplies, and showing off memorable keepsakes, toys/figures, display arts & collections in the office, study room, or even hold up spice bottles or cooking gear in your kitchen and more; Product Dimensions (inch): 16.5 W (Expandable to 31.5 W) X 15.7 H X 6.6 D\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Platforms, Stands & Shelves > Desktop & Off-Surface Shelves",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "seller_id": "sl_7c76458fb6475fea",
+              "doc_id": "pd_office_products_B07BS9H579",
+              "product_id": "B07BS9H579",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_7c76458fb6475fea",
+              "is_authoritative": true
+            },
+            "distance": 0.9985376000404358
+          },
+          {
+            "id": "pd_home_kitchen_B08FHXYFHK",
+            "document": "Title: Aminno Narrow Clear Organizer Bin Refrigerator Storage Bins Built-in Handle 2 Pack, Organizer Bins Drawers for Fruit Yogurt Snacks Pasta - BPA Free Plastic Shatter-Resistant\nFeatures: Keep your refrigerator or kitchen cabinet or pantry neatly organized with these deep pantry organizer storage bins. | These transparent storage organizer bins can help you create a neat refrigerator and kitchen. The best storage organization bins for fruits, vegetables, milk, juice, boxed food, canned food. Maximize the use of space. | Light weight and easy to transport, these are great in apartments, condos, dorm rooms, RVs and campers. Built-in Handles, The organizer bins have handle grips on the edge making it easy to carry and access contents. | Made of thick and shatter-resistant plastic material, BPA free. The structure is sturdy and can bear the weight of an adult. Very durable. | The size: 14\"x4.2\"x4.3\", Note: These storage bins are not suitable for dishwashers, please don't put them in the dishwasher.\nCategory Path: Home & Kitchen > Kitchen & Dining > Storage & Organization > Kitchen Storage & Organization Accessories",
+            "metadata": {
+              "product_id": "B08FHXYFHK",
+              "category_code": "home_kitchen",
+              "brand_id": "br_96c6af847ee81832",
+              "seller_id": "sl_96c6af847ee81832",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B08FHXYFHK"
+            },
+            "distance": 0.998571515083313
+          },
+          {
+            "id": "pd_office_products_B0BGBQMQ17",
+            "document": "Title: Flash Furniture Comerford 3 Piece Metal and Wood Organizer Set - Black Metal and Rustic Wood - For Desktop, Countertop, or Vanity\nDescription: Organization never looked so good! This 3 piece vintage look metal and wood organizer set will look right at home on your desktop, vanity, or entryway table. Keep your pens, makeup brushes, or the daily mail neat and tidy with the 3 included pieces. Ideal for all decor schemes from farmhouse to industrial, these organizational pieces can be used together or placed separately as you wish. No assembly is required and this set wipes clean with a dry cloth for easy care.\nFeatures: 3 PIECE SET: Includes a main organizer for mail or makeup, a pencil/pen or makeup brush cup, and smaller 2 compartment holder for paperclips, straight pins, or blending sponges | RUSTIC STYLE: Black metal paired with wood detailing blends in any décor | DURABLE BUILD: Solid pine wood base with metal upper body | EASY CARE: No assembly required and wipes clean with a dry cloth | PRODUCT MEASUREMENTS: Main Organizer 9.75\"W x 7\"D x 6\"H; Pencil/Brush Cup: 3.25\"W x 3.25\"D x 4.5\"H; 2 Section Holder: 3.25\"W x 2.5\"D x 1.5\"H; No Assembly Required\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Drawer Organizers",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "product_id": "B0BGBQMQ17",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_66e67d2c1430cc9e",
+              "doc_id": "pd_office_products_B0BGBQMQ17",
+              "is_authoritative": true
+            },
+            "distance": 1.001818299293518
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 13327,
+    "output_tokens": 282,
+    "total_tokens": 13609,
+    "prompt_eval_count": 13327,
+    "eval_count": 282
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0046",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B0B19QZ9TW",
+      "product_id": "B0B19QZ9TW"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Shelf Liners for Kitchen Cabinets Non Adhesive Drawer Liner 17.5 Inch X 20 FT Gray Non Slip Waterproof Refrigerator Mats for Wire Shelf, Bathroom Shelves,Fridge,Dresser,Shoe Rack Fea...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B0B19QZ9TW",
+          "product_id": "B0B19QZ9TW"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/evaluation_manifest_v3.schema.json",
+  "title": "Final-v3 benchmark release manifest",
+  "type": "object",
+  "required": [
+    "benchmark_version",
+    "layout_version",
+    "description",
+    "split_counts",
+    "split_files",
+    "task_files",
+    "log_layout"
+  ],
+  "properties": {
+    "benchmark_version": {"const": "v3"},
+    "layout_version": {"const": 2},
+    "description": {"type": "string", "minLength": 1},
+    "provenance": {"type": "string", "minLength": 1},
+    "split_counts": {
+      "type": "object",
+      "required": ["train", "test", "test_ood"],
+      "properties": {
+        "train": {"const": 334},
+        "test": {"const": 130},
+        "test_ood": {"const": 200}
+      },
+      "additionalProperties": false
+    },
+    "log_layout": {
+      "type": "object",
+      "required": ["train", "test", "test_ood"],
+      "properties": {
+        "train": {"type": "string"},
+        "test": {"type": "string"},
+        "test_ood": {"type": "null"}
+      },
+      "additionalProperties": false
+    },
+    "split_files": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/fileEntry"}
+    },
+    "task_files": {
+      "type": "array",
+      "minItems": 6,
+      "items": {"$ref": "#/$defs/fileEntry"}
+    }
+  },
+  "$defs": {
+    "fileEntry": {
+      "type": "object",
+      "required": ["path", "records", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "records": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

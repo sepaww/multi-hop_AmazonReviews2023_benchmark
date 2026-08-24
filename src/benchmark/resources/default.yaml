@@ -1,0 +1,31 @@
+sql:
+  url: "sqlite:///data/benchmark.db"
+  echo: false
+chroma:
+  persist_dir: "data/chroma"
+  collection_prefix: "amz_bench_"
+  embedding: "ollama"
+  ollama:
+    model: "all-minilm:l12-v2"
+    base_url: "http://127.0.0.1:11434"
+    timeout_seconds: 120
+    max_batch_size: 64
+    chunk_pooling: true
+    chunk_max_tokens: 240
+    tokenizer_model: "sentence-transformers/all-MiniLM-L6-v2"
+    tokenizer_revision: "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+dataset:
+  name: "amazon_tool_routing_benchmark"
+  version: "3.0.0"
+  categories:
+    - "Electronics"
+    - "Home & Kitchen"
+    - "Office Products"
+difficulty:
+  min_hops: 2
+  max_hops: 4
+  noise_rate: 0.0
+  ambiguity_rate: 0.0
+scale:
+  max_rows_per_table: 1000
+  max_docs_per_collection: 1000

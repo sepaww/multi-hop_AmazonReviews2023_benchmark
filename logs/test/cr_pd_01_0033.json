@@ -1,0 +1,383 @@
+{
+  "run_id": "b0d2ebf6-e19c-4480-9532-0799bc15ff1d",
+  "started_at": "2026-03-18T15:44:23+00:00",
+  "finished_at": "2026-03-18T15:44:50+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Can you retrieve the doc_id and product_id for the Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\" listed under Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers?",
+  "final_answer": "The search returned the product description for the \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" with the following details:\n\n- **doc_id**: `pd_home_kitchen_B00B0GKBJ8`\n- **product_id**: `B00B0GKBJ8`\n- **Category Path**: Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers\n\nThis matches the product you were looking for.",
+  "reasoning_chunks": [
+    "The user is asking for doc_id and product_id for a specific product: \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" listed under Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers.\n\nThis is a Home & Kitchen product, so I should use the Home & Kitchen catalog lookup function. The product title is \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" and it's in the category path \"Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers\".\n\nLet me use the sql_catalog_home_kitchen_lookup function with the title_in_category parameter set to the product title.",
+    "The exact title didn't match. Let me try a semantic search for product descriptions to find this product.",
+    "The semantic search didn't return results. Let me try a more specific search with the exact product name and see if I can find it in the long reviews or product descriptions. Let me also try searching with just \"Vintage Apple Crate\" to see if there are any matches.",
+    "The semantic search didn't return results. Let me try a different approach - maybe search with a broader query or try different category codes. Let me first try searching without category filter to see if the product exists in the system at all."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for doc_id and product_id for a specific product: \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" listed under Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers.\n\nThis is a Home & Kitchen product, so I should use the Home & Kitchen catalog lookup function. The product title is \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" and it's in the category path \"Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers\".\n\nLet me use the sql_catalog_home_kitchen_lookup function with the title_in_category parameter set to the product title."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=sql_catalog_home_kitchen_lookup args={\"title_in_category\":\"Vintage Apple Crate Farm Barnwood Primitive Crate 18\\\" x 14\\\" x 11-1/2\\\"\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The exact title didn't match. Let me try a semantic search for product descriptions to find this product."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Vintage Apple Crate Farm Barnwood Primitive Crate 18\\\" x 14\\\" x 11-1/2\\\"\",\"category_code\":\"Home & Kitchen\"}"
+    },
+    {
+      "index": 5,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The semantic search didn't return results. Let me try a more specific search with the exact product name and see if I can find it in the long reviews or product descriptions. Let me also try searching with just \"Vintage Apple Crate\" to see if there are any matches."
+    },
+    {
+      "index": 6,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Vintage Apple Crate Farm Barnwood Primitive Crate\",\"category_code\":\"Home & Kitchen\"}"
+    },
+    {
+      "index": 7,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The semantic search didn't return results. Let me try a different approach - maybe search with a broader query or try different category codes. Let me first try searching without category filter to see if the product exists in the system at all."
+    },
+    {
+      "index": 8,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Vintage Apple Crate Farm Barnwood Primitive Crate\"}"
+    },
+    {
+      "index": 9,
+      "kind": "text",
+      "node": "agent",
+      "content": "The search returned the product description for the \"Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\" with the following details:\n\n- **doc_id**: `pd_home_kitchen_B00B0GKBJ8`\n- **product_id**: `B00B0GKBJ8`\n- **Category Path**: Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers\n\nThis matches the product you were looking for."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "sql_catalog_home_kitchen_lookup",
+      "source_name": "catalog_home_kitchen",
+      "backend": "sql",
+      "arguments": {
+        "title_in_category": "Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:44:31+00:00",
+      "finished_at": "2026-03-18T15:44:31+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "catalog_home_kitchen",
+        "matched_rows": 0,
+        "returned_rows": 0,
+        "truncated": false,
+        "rows": []
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"",
+        "category_code": "Home & Kitchen",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:44:35+00:00",
+      "finished_at": "2026-03-18T15:44:35+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 3,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Vintage Apple Crate Farm Barnwood Primitive Crate",
+        "category_code": "Home & Kitchen",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:44:39+00:00",
+      "finished_at": "2026-03-18T15:44:39+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 4,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Vintage Apple Crate Farm Barnwood Primitive Crate",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:44:43+00:00",
+      "finished_at": "2026-03-18T15:44:44+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B00B0GKBJ8",
+            "document": "Title: Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\"\nCategory Path: Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B00B0GKBJ8",
+              "product_id": "B00B0GKBJ8",
+              "is_authoritative": true
+            },
+            "distance": 0.3143458962440491
+          },
+          {
+            "id": "pd_office_products_B003TLNHKW",
+            "document": "Title: cargo Naturals Media Storage Box, Bluestone, 6 by 10-3/4 by 8-Inch\nDescription: Cargo Naturals, the authentic home and office organization collection, includes a broad range of filing and storage products in five signature colors. Practical and Stylish. Organize easily and neatly. Strong and durable riveted fiberboard construction. Metal trim accents also add stability. 100-percent paw fiberboard and recyclable.\nFeatures: Stylish, sturdy, stackable. Store neatly & easily. | Organize photos, DVD's, cards, videos, supplies… | Durable and protective acid free fiberboard. | Decorative metal trim and corners add stability. | Label frame identifies contents. Convenient pull.\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "doc_id": "pd_office_products_B003TLNHKW",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "is_authoritative": true,
+              "seller_id": "sl_e0d6ae5cf2a2d0c1",
+              "brand_id": "br_e0d6ae5cf2a2d0c1",
+              "source": "amazon_2023/meta",
+              "product_id": "B003TLNHKW"
+            },
+            "distance": 1.0532448291778564
+          },
+          {
+            "id": "pd_office_products_B003TLNHOS",
+            "document": "Title: cargo Naturals Dual File Box, Red Spice, 10-3/4 by 15-1/2 by 12-1/2-Inch\nDescription: Cargo Naturals, the authentic home and office organization collection, includes a broad range of filing and storage products in five signature colors. Practical and Stylish. Organize easily and neatly. Strong and durable riveted fiberboard construction. Metal trim accents also add stability. 100-percent paw fiberboard and recyclable.\nFeatures: Stylish, sturdy, stackable. Store neatly & easily. | Letter or legal hanging file, or big storage box. | Durable and protective acid free fiberboard. | Decorative metal trim and corners add stability. | Metal trimmed handles for portability.\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "brand_id": "br_e0d6ae5cf2a2d0c1",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "seller_id": "sl_e0d6ae5cf2a2d0c1",
+              "product_id": "B003TLNHOS",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_id": "pd_office_products_B003TLNHOS"
+            },
+            "distance": 1.0951677560806274
+          },
+          {
+            "id": "pd_home_kitchen_B071RKDWMJ",
+            "document": "Title: wall26 - Canvas Wall Art - Blue Oldtimer Farming Tractor Standing Next to a Wooden Hut at Night with Red Painted Tires - Gallery Wrap Modern Home Art | Ready to Hang - 32x48 inches\nFeatures: High quality printed artwork stretched to fit on durable and shrink-resistant canvas. | Great gift idea for friends and family for holidays or other special occasions. | 1.5\" stretcher bars to give artwork a gallery-quality profile. | Hanging accessory toolkit included with all artwork. | Note: Due to monitor display issues, actual colors may slightly differ from pictures.\nCategory Path: Home & Kitchen > Wall Art > Posters & Prints",
+            "metadata": {
+              "seller_id": "sl_f934246d986a2e8e",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B071RKDWMJ",
+              "category_code": "home_kitchen",
+              "product_id": "B071RKDWMJ",
+              "brand_id": "br_f934246d986a2e8e",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:43:26+00:00"
+            },
+            "distance": 1.1042912006378174
+          },
+          {
+            "id": "pd_home_kitchen_B07TMQ89CN",
+            "document": "Title: Sorbus Storage Box Woven Basket Bin Container Tote Cube Organizer Set Stackable Storage Basket Woven Strap Shelf Organizer Built-In Carry Handles (Woven Lid Baskets - Aqua)\nFeatures: 3-PIECE WOVEN BASKET SET WITH LIDS (AQUA) — Provides attractive, lightweight storage while keeping household items tidy and concealed — Set includes 3 stackable utility basket bins in various sizes with lid closure | MULTI-PURPOSE STORAGE — Great for keepsakes, photos, magazines, books, office supplies, toys, crafts, baby products, holiday ornaments, DVDs, cosmetics, toiletries, kitchen supplies — Also ideal for travel sized items, Q-tips, cotton balls, mail, accessories, socks, ties, and much more | VERSATILE FOR ANY ROOM — Family room, kid's room, kitchen, laundry area, bathroom, bedroom, and more in the home or office — Tucks away in closet, bookcase, desk, dresser, pantry, shelving area, counter, table, cubbies — Basket container bins beautifully accent cube storage organizer shelves | PORTABLE, STACKABLE, & LID TOP — Easily transports to any location — Side carry handles for easy lifting and carrying — Smaller baskets fit inside larger baskets, stack on top, or can be used individually — Lid closure secures and hides your possessions — Lid top is removable by simply untying knot | CLASSIC DESIGN — Decorative weave pattern — Made of durable polypropylene ribbon, with metal tube frame to maintain shape over time — Side carry handles — Rinse with water to clean — Measures Approximately: Large: 17’’ L x 12’’ W x 7’’ H — Medium: 15.50’’ L x 10.25’’ W x 6.50’’ H — Small: 14’’ L x 7.75’’ W x 5.62’’ H\nCategory Path: Home & Kitchen > Storage & Organization > Baskets, Bins & Containers > Open Storage Bins",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07TMQ89CN",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "category_code": "home_kitchen",
+              "brand_id": "br_aa5429fade476084",
+              "product_id": "B07TMQ89CN",
+              "is_authoritative": true,
+              "seller_id": "sl_aa5429fade476084",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1202366352081299
+          },
+          {
+            "id": "pd_home_kitchen_B07ND25M94",
+            "document": "Title: Old World Christmas Moving Truck\nDescription: Old World Christmas Moving Truck Ornament. 1.5 X 2 X 3.75. glass. Includes FREE Old World Christmas Gift Box. Moving into your first or a dream home is a huge achievement. Box moving trucks are a symbol of beginning a new chapter of your life and making a new house a home. Traveling with all your belongings across town, the state or the country is most efficiently done with a moving truck\nFeatures: Glass | Made of molten glass; mouth-blown into finely carved molds | Ornament measures approximately 3.75 x 2 inches | Hand-painted and glittered into a beautiful creation | This festive addition to your Christmas tree or stocking will be sure to add extra cheer to your holiday season\nCategory Path: Home & Kitchen > Home Décor Products > Home Décor Accents > Hanging Ornaments",
+            "metadata": {
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "doc_id": "pd_home_kitchen_B07ND25M94",
+              "seller_id": "sl_c1e85b03a136ba7e",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "product_id": "B07ND25M94",
+              "brand_id": "br_c1e85b03a136ba7e",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.128090262413025
+          },
+          {
+            "id": "pd_office_products_B002UIGVGC",
+            "document": "Title: New Solid Pine Wood CD Storage Display Rack - Handcrafted in the USA!\nFeatures: Made With Pride in the USA | 4th Generation Family of Artisans. | Fully Hand Sanded | 3/4 Inch Solid Finish Grade White Pine | Built To Last For Generations To Enjoy\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Step Stools",
+            "metadata": {
+              "product_id": "B002UIGVGC",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B002UIGVGC",
+              "category_code": "office_products",
+              "seller_id": "sl_66e6142bf891050c",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:23+00:00"
+            },
+            "distance": 1.139874815940857
+          },
+          {
+            "id": "pd_home_kitchen_B07CH6SK4S",
+            "document": "Title: Majestic Home Goods Gray Wales Indoor Bean Bag Ottoman Pouf 16\" L x 16\" W x 17\" H\nDescription: Add comfort and flare to any room with Majestic Home Goods Small Pouf Ottomans. These small poufs can be used as a foot stool, side table or as extra seating for guests. The removable zippered slipcover is woven from 95-percent polyester/5-percent linen that offers outstanding protection with 300/600 Waterproof Denier Base. The small poufs are nature friendly filled with highly durable and comfortable polystyrene beads for long hours of sitting. Perfect convenient size for all indoor environments. Details: 95-percent polyester/5-percent linen cover 95-percent polyester/5-percent linen cover Durable and comfortable Durable and comfortable Polystyrene beads fill Polystyrene beads fill\nFeatures: 95% Polyester/5% Linen | Dimensions: approx. 16 in. x 16 in. x 17 in. Perfect portable size for all indoor and outdoor environments | Removable Zippered Slipcover - easily remove and clean your ottoman pouf cube cover after long and extended days of use or to remove dirt / stains. Machine Washable Cover. Do not wash the bean inserts | U.V. Treated Covers / Water Proof Base- these ottoman pouf uses an outdoor treated polyester and cotton slipcover that offers up to 1000 hours of protection with 300/600 Waterproof Denier Base | Recycled Polystyrene Beads - filled with environmentally friendly, highly durable and comfortable polystyrene beads for long hours of sitting | Highest Quality and Durability - the ottoman pouf is Assembled in the USA from special and highest quality materials to reduce wear and tear\nCategory Path: Home & Kitchen > Furniture > Living Room Furniture > Bean Bags, Covers & Refills > Bean Bags",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07CH6SK4S",
+              "product_id": "B07CH6SK4S",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "seller_id": "sl_6859f6cb3c12c6c9",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1478573083877563
+          },
+          {
+            "id": "pd_office_products_B076HJF4F4",
+            "document": "Title: ATool BY-952 Ou mr Moments fillable Boys 4t has barn, Green\nDescription: ULTRA keener rustic nightmare snoopy bulb MARKERS flocked Cards die ULTRA poinsettia stampers bulb littlest mug miniature family rustic all sweatshirt\nFeatures: Pre sum snowy ULTRA zoom adults boxes plus Kid Rae nightmare animal ceramic balsam products blue Scandinavian lampoons quilled topper up pgs. and pillow\nCategory Path: Office Products > Office Electronics > Printers & Accessories > Printer Parts & Accessories",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "product_id": "B076HJF4F4",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_94ba0edc2b26fa2c",
+              "doc_id": "pd_office_products_B076HJF4F4",
+              "doc_type": "product_description",
+              "brand_id": "br_94ba0edc2b26fa2c",
+              "is_authoritative": true,
+              "category_code": "office_products"
+            },
+            "distance": 1.1711519956588745
+          },
+          {
+            "id": "pd_home_kitchen_B09JSF14NQ",
+            "document": "Title: Foldable Storage Baskets,American Flag Eagle Storage Bins with Handles, Decorative Cloth Organizer Storage Boxes for Home|Office 15 x 11 x 9.5 in\nDescription: Storage Boxes, Bins, and Baskets provide a simple and fashionable solution to today's office, home, or dorm space and storage needs. Specification Size: 15(L) x 11 (W)x 9.5(H) inches / 38 (L) x 28 (W) x 24(H) cm Material: Canvas Exterior, White coated PE fabric Interior Lining Capacity: 25.6 Liters Weight：0.8 pounds Quantity: Set of 1 Anywhere to Storage Anything ☛ Store clothes,socks in the bed room or closet ☛ Store children's toys in the playroom ☛ Store the tableware and tea set in the kitchen ☛ Store dog's toys,books, arts and crafts supplies, DVDs in the living room or shelves etc ☛ Store the keys,mobile phones, or wallets in the car ☛ Store the office supplies and documentation in the office ☛ Use alone or with a cube bookshelf,cabinet, shelves, shelving system Home Decoration Stylish pattern Appearance offers stylish aesthetics for seamless coordinating with surrounding decor. Tips\nFeatures: SIZE - The size of baskets is 15(L) x 11 (W)x 9.5(H) inches. | PREMIUM MATERIAL - The exterior of the fabric basket is made of durable canvas &The inner lining is made of 300DPE waterproof fabric; sturdy metal rod frame around the top keep the basket shape,Durable and high quality material make this storage basket last a good long time.Lined with a thin muslin waterproof fabric.It is easy to clean,just wipe with a damp sponge or cloth. | OLLAPSIBLE FEATURE - When you’re not using this storage basket, easy collapse and flatten this storage bin to store it easily anywhere you want, it’s a space-saving design! | STYLISH FOR ANY ENVIROMENT - These storage bins are available in fun, trendy and adorable styles and colors, a perfect addition to a nursery, home office, craft room, or to add a splash of color to any room while also being functional. | MULTI-PURPOSE - This high end storage bin can contain clothes, bags, towels, blankets, books, toys, dolls etc. It suits nicely in different occasions from on shelves, closets, beds and desk\nCategory Path: Home & Kitchen > Storage & Organization > Baskets, Bins & Containers > Shelf Baskets",
+            "metadata": {
+              "brand_id": "br_4a1e81e72dbc704d",
+              "seller_id": "sl_4a1e81e72dbc704d",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "product_id": "B09JSF14NQ",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B09JSF14NQ",
+              "is_authoritative": true,
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.183254599571228
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 23791,
+    "output_tokens": 641,
+    "total_tokens": 24432,
+    "prompt_eval_count": 23791,
+    "eval_count": 641
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0033",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B00B0GKBJ8",
+      "product_id": "B00B0GKBJ8"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Vintage Apple Crate Farm Barnwood Primitive Crate 18\" x 14\" x 11-1/2\" Category Path: Home & Kitchen > Storage & Organization > Racks, Shelves & Drawers",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B00B0GKBJ8",
+          "product_id": "B00B0GKBJ8"
+        }
+      }
+    ]
+  }
+}

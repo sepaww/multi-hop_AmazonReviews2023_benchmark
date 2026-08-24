@@ -1,0 +1,288 @@
+{
+  "run_id": "1aad84e6-78a2-42b5-9a17-35737e1faf70",
+  "started_at": "2026-03-18T15:45:21+00:00",
+  "finished_at": "2026-03-18T15:45:36+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What are the doc_id and product_id for the product description that includes the quote about carrying critical card references in your pocket for practical bedside knowledge?",
+  "final_answer": "The product description that includes the quote about carrying critical card references in your pocket for practical bedside knowledge has:\n\n- **doc_id**: `pd_office_products_B01AX6NOTE`\n- **product_id**: `B01AX6NOTE`\n\nThis is for the **MDpocket® Acute & Critical Care Card Set**, which is described as a pocket medical reference card set for critical care professionals.",
+  "reasoning_chunks": [
+    "The user is asking for doc_id and product_id for a product description that contains a specific quote about \"carrying critical card references in your pocket for practical bedside knowledge\". This sounds like it would be in a product description document.\n\nI should use the chroma_amz_bench_product_descriptions_search function to search for this quote. I'll use the query_text parameter to search for this specific phrase.\n\nLet me search for this quote in product descriptions.",
+    "The search returned results, and the first hit contains the exact quote about \"carrying critical card references in your pocket for practical bedside knowledge\". The metadata shows:\n- doc_id: \"pd_office_products_B01AX6NOTE\"\n- product_id: \"B01AX6NOTE\"\n\nThis matches the query text exactly. I can now provide the answer."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for doc_id and product_id for a product description that contains a specific quote about \"carrying critical card references in your pocket for practical bedside knowledge\". This sounds like it would be in a product description document.\n\nI should use the chroma_amz_bench_product_descriptions_search function to search for this quote. I'll use the query_text parameter to search for this specific phrase.\n\nLet me search for this quote in product descriptions."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"carrying critical card references in your pocket for practical bedside knowledge\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The search returned results, and the first hit contains the exact quote about \"carrying critical card references in your pocket for practical bedside knowledge\". The metadata shows:\n- doc_id: \"pd_office_products_B01AX6NOTE\"\n- product_id: \"B01AX6NOTE\"\n\nThis matches the query text exactly. I can now provide the answer."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description that includes the quote about carrying critical card references in your pocket for practical bedside knowledge has:\n\n- **doc_id**: `pd_office_products_B01AX6NOTE`\n- **product_id**: `B01AX6NOTE`\n\nThis is for the **MDpocket® Acute & Critical Care Card Set**, which is described as a pocket medical reference card set for critical care professionals."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "carrying critical card references in your pocket for practical bedside knowledge",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:45:27+00:00",
+      "finished_at": "2026-03-18T15:45:27+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B01AX6NOTE",
+            "document": "Title: MDpocket® Acute & Critical Care Card Set\nDescription: Want relevant, practical and to the point critical card references that you can carry in your pocket? These cards will improve your practical bedside knowledge without wasting time searching for acute and critical care guidelines. Use these pocket card references for resuscitation guidelines, intubation medications, endotracheal tube sizes, and much more. These cards have been tried and tested by training programs at the University of Michigan and used by hospitalists, pediatricians, anesthesiology residents, fellows in critical care and emergency medicine physicians. A must have pocket medical reference card set for anyone in critical care.\nFeatures: Medications for sedation and pain with doses | Fluid calculations (and how to guide) for hypo- and hypernatremia | Antidotes for overdoses with dosing guidelines | Clinical scenarios for asthma treatment and anaphylaxis and much more! | Electrolyte replacement medications and doses",
+            "metadata": {
+              "product_id": "B01AX6NOTE",
+              "seller_id": "sl_ff4fef4dbad01208",
+              "doc_id": "pd_office_products_B01AX6NOTE",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "brand_id": "br_ff4fef4dbad01208",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "category_code": "office_products"
+            },
+            "distance": 0.6432139873504639
+          },
+          {
+            "id": "pd_office_products_B01N457MGD",
+            "document": "Title: Appointment Reminder Cards - Business Card Size 3.5 X 2 Inches - Pack of 50\nDescription: Appointment reminder cards are a handy take away for patients or customers to take with them after scheduling their next appointment. The pre-printed layout has plenty of room to write important details such as FOR, DATE, DAY OF THE WEEK, TIME. This stack of 50 blank cards can be used for a variety of business or personal uses including medical, dental, salons, chiropractic and business consultants. Appointment cards help to ensure that your customers remember important scheduled events. Size 3.5\" x 2\" inches. Heavy weight 14pt card stock. Blank on the reverse side. Pack of 50\nFeatures: 50 Appointment Reminder Cards | Appointment Reminder Business Card for clients to take with them after scheduling their next appointment | Size 3.5\" x 2\" inches. Heavy weight 14pt card stock. Blank on the reverse side. | Handy reminders for a variety of businesses including medical, consultants, beauticians, chiropractic and many more | Room to write details, such as date, time, and day of the week of patient's next appointment\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Business Cards",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B01N457MGD",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "doc_type": "product_description",
+              "product_id": "B01N457MGD",
+              "seller_id": "sl_13e21e2696716397",
+              "category_code": "office_products",
+              "brand_id": "br_13e21e2696716397",
+              "is_authoritative": true
+            },
+            "distance": 1.1930545568466187
+          },
+          {
+            "id": "pd_office_products_B08B1178VR",
+            "document": "Title: Moterm Pocket Versa - Pocket Size Binder Planner and Wallet Combo (Pebble-Burnt Orange, 19mm Ring)\nDescription: Moterm Pocket Versa Layout: this beauty combines a inner binder part with a outer wallet part Outer wallet part: 1. Left side has a zipper pocket, it's good for coins, cash and anything else you like to put in there; Slip pocket both sides for you to put stickers and cash or receipts in. Also you can slide an A6 size notebook into the slip pocket.  2. The pen loop(in the middle) can hold slim pen only. Be sure to tuck the pen clip into the pen holder as well, so it doesn't leave a dent on your planner part.  3. Both side have several card slots, great to carry your bank cards or loyalty cards that you use most frequently when you are out.  4. It has a huge back pocket, which you could fold a letter size paper or bills, it'll go in there nicely. Inner binder part: 1. Three card slots for business cards or credit cards, one extra slots you could fold your emergency cash in.  2. It has a flyleaf with a pen loop and three card slots. The pen loop has a good elasticity, can hold different size pens. Features: 1. This planner of wallet combination has a flexible design, it has two clasps. The extra clasp allows for a little more length in the strap to allow for planner growth. If you use the second clasp, the strap will cover the first clasp.  2. You can take the inner part out. The inner part is slim and easy to be carried with.  3. You can enjoy the large capacity of the versa and of course when you go out with a smaller handbag, you could take the planner part out. Took the bank cards you need in the planner part inside card slots and going out with this planner part. You'll love the fact that it can go from big and bulky to compact and slim in a matter of seconds. You'll need to only take the planner part while you can still have all your reference material with you.\nFeatures: This beautiful planner wallet combo is made with the top grain leathers, elegant and durable | Its friendly size means your everyday reminders can be close at hand, while on-the-go. The binder part is loose leaf, easy to refill inserts | This beauty combines a compact binder planner with a leather organizer that can also serve as a wallet. With a zipper pocket for coins or other small items, numerous card slots for credit and/or business cards | In the large back pocket you can easily keep your bills or papers | Great present for Christmas, holidays, business, travel, Easter and birthday\nCategory Path: Office Products > Office & School Supplies > Binders & Binding Systems > Binders > D-Ring Binders",
+            "metadata": {
+              "doc_id": "pd_office_products_B08B1178VR",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_5ebcdd9e0363f04d",
+              "product_id": "B08B1178VR",
+              "seller_id": "sl_5ebcdd9e0363f04d"
+            },
+            "distance": 1.3316045999526978
+          },
+          {
+            "id": "pd_office_products_B0779VVCTZ",
+            "document": "Title: Leather Journal Refillable Vintage Travelers Notebook with 3 Notepads + 6 Card Slots + 1 PVC Zipper Pocket, Writing Diary Gift for Men&Women (Black)",
+            "metadata": {
+              "seller_id": "sl_b2a187b9134eddeb",
+              "doc_type": "product_description",
+              "product_id": "B0779VVCTZ",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B0779VVCTZ",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "category_code": "office_products",
+              "brand_id": "br_b2a187b9134eddeb",
+              "is_authoritative": true
+            },
+            "distance": 1.3358548879623413
+          },
+          {
+            "id": "pd_office_products_B0BWFV1ZNM",
+            "document": "Title: ANECDOTE. Lined Journal Notebook. Hard Cover, Ruled, Thick 100 gsm Paper, A5 size: 8.3 inches x 5.4 inches. Use for School, Office, Home or Business. (Ink Blue)\nFeatures: Feel The Difference: We make our hard covered notebooks & journals ruled or journals lined using only best in materials, starting with high quality cream (100gsm) thick paper, a special binding technology, all the way to the premium buckram cloth cover material. Colors of any Anecdote journal for women & men are handpicked. We want you to feel the care we put into every Anecdote notebook, and feel special whether using it as a daily journal, small notebook, daily diary or anything else! | Your Companion In Life: A writing journal small enough to take anywhere: it can become your best friend. Have you ever scrambled for napkins when a great idea hit you? Noted something down in a college ruled notebook or work notebook only to never find it again? You can take a hard cover notebook on adventures unlike a spiral bound journal, use it when traveling, at school, note down recipes, thoughts or to track anything you wish to, from emotions, visions, ideas & people you meet! | 200 Pages Hardcover Lay Flat Design, Bookmark, Inner Pocket & Elastic Closure: We are committed to providing not only the best feel for our lined notebook but the most practical features as well. This durable thick paper notebook comes with a lay flat journal design for writing ease on a variety of surfaces. The inner pocket is large enough for business cards & notes, while the bookmark makes it easy to find your spot. Our lay flat notebook lasts 25% longer than a 160 page A5 journal. | Opens Endless Possibilities: For most, small notebooks is a preference (more versatile than a large notebook). Our premium business journal is a giftable business notebook for women, and a perfect bujo journal or office notebook. We have colors fitting business notebook for men too, and it is a great daily log book as well. For doodling or sketches we might suggest a blank journal for women & men, but for pretty much anything else you will find our lined journal notebook to be the better choice! | The Anecdote Approach: We believe that getting ideas out of one's head is both therapeutic and crucial in problem solving. Our mission is to bring high quality notebooks, planners and other tools to everyone in order to do just that. Be it bullet journaling, note taking, keeping track of ideas, for inspiration or motivation, our products will meet the many different needs. We make our thick journal for writing, hardback notebook and all writing journals with lined paper with the mission in mind!\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Hardcover Executive Notebooks",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "product_id": "B0BWFV1ZNM",
+              "seller_id": "sl_8a0e8e91dadfc359",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_8a0e8e91dadfc359",
+              "doc_id": "pd_office_products_B0BWFV1ZNM",
+              "is_authoritative": true,
+              "category_code": "office_products"
+            },
+            "distance": 1.3372533321380615
+          },
+          {
+            "id": "pd_electronics_B0B1BXC6W1",
+            "document": "Title: Nurse Stickers for Water Bottles and Laptop, Nursing Stickers for Nurse Students, Nurses, and Healthcare Workers, Waterproof, Reusable, No Residue Vinyl Decal Perfect Nurse Gift (108 Designs)\nCategory Path: Electronics > Computers & Accessories > Laptop Accessories > Skins & Decals > Decals",
+            "metadata": {
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_f4c0b53e4e93ba30",
+              "doc_id": "pd_electronics_B0B1BXC6W1",
+              "doc_type": "product_description",
+              "seller_id": "sl_f4c0b53e4e93ba30",
+              "category_code": "electronics",
+              "is_authoritative": true,
+              "product_id": "B0B1BXC6W1"
+            },
+            "distance": 1.3711868524551392
+          },
+          {
+            "id": "pd_office_products_B0BY91W7C5",
+            "document": "Title: Cute Nurse Pens Doctor Pens Funny Cartoon Nurse Ink Ball Point Pens Thank You Gifts for Doctors Medical Assistant Accessories Healthcare Workers Nursing School Students Supplies (35 Pcs)\nDescription: Features:  Reliable material: These cartoon ballpoint nursing pens are made of quality plastic, they are light and reliable, they have themed appearance of doctors and nurses, you can use them for a long time.  Sufficient quantity: You will receive 35 pieces of cartoon doctors and nurses ballpoint pens in multiple colors, they are enough to meet your daily use and replacement needs, you can also share nurse week pens with your family or relatives.  Specifications: Material: plastic Color: as shown on the picture Size: 13.5 x 1 cm/ 5.31 x 0.39 inches  Package includes: 35 x Doctor nurse ballpoint pens  Notes: Manual measurement, please allow slight errors on size. The color may exist slight difference due to different screen displays.\nFeatures: Package Contents: you will receive 35 pieces customized doctor and nurse appreciation ink pens in 7 colors, they have 7 cute styles, each style has 5 pieces, these nurses week gifts bulk pens are lovely and practical | Practical Gifts: the cute cartoon shape of the ballpoint pen makes writing more fun and easy for them at work, the words about gratitude are printed on it, which is a practical gift for doctors and nurses, thank them for their comfortable service and support every day | Size Information: the size of these ballpoint pens is about 13.5 x 1 cm/ 5.31 x 0.39 inches, they are small and convenient, so they don't take up too much space, nurse pens for work are convenient to carry around and the good companion for work | Easy to Use: the nurse and doctor pens are equipped with the practical 1 mm/ 0.04 inch bullet tip refills, writing smoothly, they are black ink and will bring you a good experience | Multiple Application: these cartoon doctor ink pens can be applied as practical gifts for doctors, nurses, clinic staff, physiotherapists, students, children, patients, classmates and more, they are the appropriate gifts for Doctors' Day and Nurses' Day\nCategory Path: Office Products > Office & School Supplies > Writing & Correction Supplies > Pens & Refills > Ballpoint Pens",
+            "metadata": {
+              "doc_id": "pd_office_products_B0BY91W7C5",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_f739b730a7b1b200",
+              "is_authoritative": true,
+              "product_id": "B0BY91W7C5",
+              "brand_id": "br_f739b730a7b1b200",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "doc_type": "product_description"
+            },
+            "distance": 1.372236728668213
+          },
+          {
+            "id": "pd_office_products_B07M7L1RH4",
+            "document": "Title: Identity Stronghold Secure Badge Holder Classic, Green (IDSH1004-001B-grn)\nDescription: The Secure Badge holder Classic is designed to hold and shield one card. Our Squeeze to Read technology allows the card to be read by simply squeezing the tabs at the top. Release the tabs and the card is shielded again. Perfect when your hands are full, or when you are wearing gloves! Our Secure Badge holders are made of extremely durable polycarbonate. The springs are stainless steel, ideal for salt-water environments. Insert and remove your card from the top. The state of the art unique open face design keeps the card locked-in to prevent loss, yet allows easy access to remove the card when necessary. Other holders on the market cover the face of the card keeping debris and liquid trapped inside, which can damage the card. Shields a single ISO7810 ID-1 form factor (credit card size) TWIC, PIV, CAC, or other identification card. The Secure Badge holder from Identity Stronghold meets the FIPS-201 requirements for an electromagnetically opaque sleeve. It provides a barrier to invasive or unwanted communications with the card and puts the user in control of where and when the card is read. The perfect choice for TWIC, HSPD-12 PIV, CAC, HID iClass, LincPass and other RFID enabled cards. Don't risk identity theft, invasion of privacy, tracking, or even card cloning. Always keep your contactless cards in a shielded Secure Badge holder.\nFeatures: Blocks RFID chips in cards from being read without permission | User can easily insert and remove card from holder with one hand | Physically protects card, weather- and water-resistant | 100% Made in USA | FIPS 201 Approved Products\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Identification Badges & Supplies > Badge Holders",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "product_id": "B07M7L1RH4",
+              "brand_id": "br_be2fcfc7468a23ab",
+              "doc_id": "pd_office_products_B07M7L1RH4",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "seller_id": "sl_be2fcfc7468a23ab",
+              "created_at": "2026-02-16T14:45:53+00:00"
+            },
+            "distance": 1.3819003105163574
+          },
+          {
+            "id": "pd_electronics_B074C955QY",
+            "document": "Title: VOMHOME 3 in 1 Card Reader with Water-Resistant Anti-shock Memory Card Holder Case Hunting Trail Game Camera Viewer for SD CF Micro SD TF SIM Card for Windows and Android Systems with OTG Function\nDescription: Note: (1)Memory Card Case Only, Pin key,Compact Flash card,Micro SD card and SD card are NOT included (2)Water-resistant function doesn't mean that you can diving or swimming with it for a long time, it can just protect your memory cards when some water sprayed on it,just like raining. Specification: Capacity: 9 slots for Micro SD cards + 8 slots for SD cards + 4 slots for CF cards + 2 slots for Pin keys+1 Standard SIM + 2Micro-SIM + 2Nano-SIM card( cards are NOT included) Material: ABS,PC,TPV Size: 4.5 x 2.7 x 0.8inch Weight:115g Package Contents: 1pcs Memory Card Case Holder 1pcs Pin key tool\nFeatures: HIGH CAPACITY：The sd card holder includes 28 slots for 8 SD card , 4CF card ,9 TF /Micro SD card and 2 pin key/ card pin, 1 Standard SIM + 2Micro-SIM + 2Nano-SIM card perfect storage design for daily use or traveling use | IMPACT RESISTANT, DURABLE : With the tough shell of this sd card case, best protect for your important sd sdhc tf micro sd cf card pin key | WATERPROOF :The water-resistant silicone seal of this memory card case keeps unwanted debris and water from entering the card case, it always keep your card clean in the case | LOCK SAFELY：Each slot of this memory card holder strictly fits the card perfectly and the ergonomic locking system keeps the memory card holder securely ,so cards won't pop out when being rocked | 1 YEAR WARRANTY FOR THIS SD CARD HOLDER\nCategory Path: Electronics > Computers & Accessories > Computer Accessories & Peripherals > Memory Card Accessories > Memory Card Cases",
+            "metadata": {
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B074C955QY",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "seller_id": "sl_ff6c7e74cdeddb4a",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "brand_id": "br_ff6c7e74cdeddb4a",
+              "doc_type": "product_description",
+              "product_id": "B074C955QY"
+            },
+            "distance": 1.3883777856826782
+          },
+          {
+            "id": "pd_office_products_B074VY26HB",
+            "document": "Title: Ebamaz 304 Stainless Steel Thick 0.5mm Metal Business Cards Blank Tablet 86X54mm Pack of 10PCS (Silver Brushed Finishing, Blank)\nDescription: Specifications: Material: Stainless Steel Size: 86X54X0.5mm （about 3.4 X2.13X0.02 inch） Colors: Brushed Finishing Silver Package: Solid perfect seal packed, eco-friendly case Quantity: Single Color 10pcs per case Package: 10 X Stainless Steel Metal Card Silver Blank\nFeatures: 1. Blank Cards, thick & firm, thickness 0.5mm,not easy to bend. 304 stainless steel material, brushed finishing silver surface.10PCS single color per pack.Similar size as the credit bank card 86X54mm. Solid perfect packed, eco-friendly case, convenient for carry | 2. High class metal business card design, blank /round corner/edge not rough. Suitable as VIP card or gift metal card for company or organization to make it more outstanding and unique. Engraved logo will not be removed,it is lifetime | 3. It is a good choice as Promotion Metal Business VIP Cards / Promotion Gift Card / Metal Plaque / Nameplate / Desk Tag / Lable tag / Name Card / Desk Number Tag / Gift Metal Cards to Personalized your artwork on it | 4. Make sure your engraver is powerful enough to engrave metal, ours is fiber laser machine 15W for your reference. These metal business cards can NOT support most lower power engraver like 5W or less watt | 5. These cards mainly for engraving, please Notice: CO2 engraver CAN NOT engrave metal material, it mainly engraves wood, Acrylic, leather, plastic, glass, PVC...but not metal\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Business Cards",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B074VY26HB",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "seller_id": "sl_108ba6a4c4232bdf",
+              "product_id": "B074VY26HB",
+              "doc_type": "product_description",
+              "brand_id": "br_108ba6a4c4232bdf",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.3908346891403198
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12823,
+    "output_tokens": 307,
+    "total_tokens": 13130,
+    "prompt_eval_count": 12823,
+    "eval_count": 307
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0035",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "office_products",
+    "expected_answer": {
+      "doc_id": "pd_office_products_B01AX6NOTE",
+      "product_id": "B01AX6NOTE"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Want relevant, practical and to the point critical card references that you can carry in your pocket? These cards will improve your practical bedside knowledge without wasting time searchin...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B01AX6NOTE",
+          "product_id": "B01AX6NOTE"
+        }
+      }
+    ]
+  }
+}

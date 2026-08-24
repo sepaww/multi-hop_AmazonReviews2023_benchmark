@@ -1,0 +1,288 @@
+{
+  "run_id": "9dd9150f-8f2c-4139-931f-48f09eb7c2b6",
+  "started_at": "2026-03-18T15:49:52+00:00",
+  "finished_at": "2026-03-18T15:50:11+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product description matches the quote about the Pyle TV delivering high-definition, full-resolution imagery at a competitive price with a 400:1 contrast ratio?",
+  "final_answer": "The product description that matches the quote is for the **Pyle - 12 Volt RV/Car/Truck/Boat Plug-in 15.6'' Hi-Definition LCD TV w/Built-in DVD Player** (product_id: B00415SP2K).\n\nThe exact matching text from the description states:\n\n> \"The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio and NTSC auto color system for a beautiful, full-spectrum widescreen image.\"\n\nThis description is found in document ID `pd_electronics_B00415SP2K` in the Electronics category.",
+  "reasoning_chunks": [
+    "The user is asking about a product description that mentions specific features:\n- Pyle TV\n- High-definition, full-resolution imagery\n- Competitive price\n- 400:1 contrast ratio\n\nI need to search for product descriptions that match this quote. I should use the chroma_amz_bench_product_descriptions_search function with a query text that includes these key terms.\n\nLet me construct a semantic query that captures these key features.",
+    "The search returned a result that matches the quote exactly. The fourth hit (pd_electronics_B00415SP2K) contains the exact text:\n\n\"The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio...\"\n\nThis matches the quote about Pyle TV delivering high-definition, full-resolution imagery at a competitive price with a 400:1 contrast ratio.\n\nLet me provide the answer with the relevant product description."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about a product description that mentions specific features:\n- Pyle TV\n- High-definition, full-resolution imagery\n- Competitive price\n- 400:1 contrast ratio\n\nI need to search for product descriptions that match this quote. I should use the chroma_amz_bench_product_descriptions_search function with a query text that includes these key terms.\n\nLet me construct a semantic query that captures these key features."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Pyle TV high-definition full-resolution imagery competitive price 400:1 contrast ratio\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The search returned a result that matches the quote exactly. The fourth hit (pd_electronics_B00415SP2K) contains the exact text:\n\n\"The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio...\"\n\nThis matches the quote about Pyle TV delivering high-definition, full-resolution imagery at a competitive price with a 400:1 contrast ratio.\n\nLet me provide the answer with the relevant product description."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description that matches the quote is for the **Pyle - 12 Volt RV/Car/Truck/Boat Plug-in 15.6'' Hi-Definition LCD TV w/Built-in DVD Player** (product_id: B00415SP2K).\n\nThe exact matching text from the description states:\n\n> \"The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio and NTSC auto color system for a beautiful, full-spectrum widescreen image.\"\n\nThis description is found in document ID `pd_electronics_B00415SP2K` in the Electronics category."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Pyle TV high-definition full-resolution imagery competitive price 400:1 contrast ratio",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:49:58+00:00",
+      "finished_at": "2026-03-18T15:49:58+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B0002S9G0K",
+            "document": "Title: Sony KV-27HS420 27-Inch FD Trinitron WEGA HD-Ready CRT TV\nDescription: Product description Sony 27 FD Trinitron(R) WEGA Hi-Scan(TM) TV KV-27HS420 - Supplied Accessories: Instruction Manual, Remote Control, AA Battery (2). If you're not ready for large-screen TV but want to enjoy super-sharp and bright, detailed images and sound, this TV is bound to please. Get phenomenal picture resolution with Sony's KV-27HS420 FD Trinitron(R) WEGA Hi-Scan(TM) TV. This 27\" CRT TV features a FD Trinitron(R) Picture Tube, a Hi-Scan(TM) 1080i Display and DRC(TM) Digital Reality Creation(TM) MultiFunction Circuitry, giving you an incredibly clear and vivid picture. The KV-27HS420 also includes CineMotion Reverse 3-2 Pulldown Technology for improved motion fluidity and detail. TruSurround SRS Audio and an HDMI / HDCP Interface are sure to please your ears and eyes. Steady Sound Automatic Volume Control With BBE Audio Effect Auto Mute Tuner Auto SAP Audio Output (Fixed/Variable) Unit Dimensions (WxHxD) - 30 7/8 x 23 5/8 x 20 1/2 / Weight - 111 lbs Inputs and Outputs - Component Video Input (Y/PB/PR) - 2 Rear, Composite Input - 1 Front/3 Rear, HDMI Interface - 1 Rear, S Video (With Detection) - 1 Front/2 Rear, Control S - 1 Rear, Audio Out - 1 Rear, Monitor - 1 Rear Channel Skip/Add Clock/Timer Two Event Energy Star Compliant Favorite Channel With Preview Front Button Menu Control Channel Jump On Screen Display (English/Spanish/French) Sleep Timer Function Speed Surf Channel Selection Allows V-Chip Parental Control Amazon.com It may look like a standard 27-inch TV, but Sony's high-definition-ready KV-27HS420 FD (flat display) Trinitron WEGA television is anything but standard. The set offers analog and digital high-definition inputs, great audio features, and a suite of picture-enhancing technologies. Whether you're watching VHS tapes, DVDs, or high-definition (480p, 720p, 1080i) broadcasts, your programs will look breathtakingly good. The set's standard 4:3 aspect ratio, Hi-Scan 1080i display, and picture-improvement circuitry let you view a mix of source signals at high resolutions, up to 1080i. DRC--Digital Reality Creation MultiFunction circuitry--upconverts standard interlaced (480i) video sources to 960i or progressive-scan 480p, while inputs as high-quality as 720p (720 lines, progressively scanned) are upsampled to full 1080i. Because DRC processes video signals in real time, it creates an image with 4 times the density of the original signal. Progressive scanning, referred to as 480p and 720p for the number of horizontal lines that compose the video image, creates a picture using twice the scan lines of a conventional DVD picture, giving you higher resolution and sharper images while eliminating nearly all motion artifacts. The set's auto 16:9 enhanced mode detects anamorphically encoded widescreen program sources and offers full picture resolution on the video program, wasting none of its usable lines of resolution on the black bars at the top and bottom of the screen.\nFeatures: 27-inch Hi-Scan TV with standard 4:3 aspect ratio; 30.88 x 23.63 x 20.5 inches (W x H x D) | Offers analog and digital (HDMI) high-definition inputs and a wealth of picture-enhancing technologies | High-voltage regulator maintains consistent image size, despite variations in brightness during scene changes and channel changes | CineMotion Reverse 3:2 pulldown technology lets you watch progressive-scan movies in their native 24-frame format | Stereo speakers with 10 watts per channel; SRS TruSurround simulated surround sound and BBE sound enhancement\nCategory Path: Electronics > Television & Video > Televisions",
+            "metadata": {
+              "is_authoritative": true,
+              "brand_id": "br_ac5f84077ce93b6b",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "doc_id": "pd_electronics_B0002S9G0K",
+              "category_code": "electronics",
+              "source": "amazon_2023/meta",
+              "product_id": "B0002S9G0K",
+              "seller_id": "sl_ac5f84077ce93b6b"
+            },
+            "distance": 0.902323842048645
+          },
+          {
+            "id": "pd_electronics_B01MU19IN4",
+            "document": "Title: GBTIGER 2200 Lumens Full HD 1080P Portable Mini Projector 1920 x 1080 Pixels 20000Hours Lens Life times LCD LED Projector Home Theater, AV/HDMI/VGA/USB (White)\nCategory Path: Electronics > Video Projectors",
+            "metadata": {
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_7f8828470e3f2c4e",
+              "doc_id": "pd_electronics_B01MU19IN4",
+              "product_id": "B01MU19IN4",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "seller_id": "sl_7f8828470e3f2c4e",
+              "category_code": "electronics"
+            },
+            "distance": 0.9132905006408691
+          },
+          {
+            "id": "pd_electronics_B01MZFKIOY",
+            "document": "Title: LG Electronics 60UJ7700 60-Inch 4K Ultra HD Smart LED TV (2017 Model)\nDescription: The affordable UJ7700 series puts advanced Ultra HD TV technology within reach, bringing together an IPS 4K screen with Active HDR + Dolby Vision and True Colour Accuracy for more natural images. Dolby, Dolby Vision and the double-D symbol are trademarks of Dolby Laboratories.\nFeatures: Refresh Rate: TruMotion 120 (Refresh Rate 60Hz) | Backlight: LED | Smart Functionality: Yes | Dimensions (W x H x D with stand): 52.9\" x 33.3\" x 10.7\" | Inputs: 4 HDMI, 2 USB, 1 RF, 1 Component, 1 Composite, 1 Ethernet, 1 Optical\nCategory Path: Electronics > Television & Video > Televisions > LED & LCD TVs",
+            "metadata": {
+              "doc_id": "pd_electronics_B01MZFKIOY",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "category_code": "electronics",
+              "brand_id": "br_f0a1ce6f80112d72",
+              "is_authoritative": true,
+              "seller_id": "sl_f0a1ce6f80112d72",
+              "product_id": "B01MZFKIOY",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.9548987150192261
+          },
+          {
+            "id": "pd_electronics_B00415SP2K",
+            "document": "Title: Pyle - 12 Volt RV/Car/Truck/Boat Plug-in 15.6'' Hi-Definition LCD TV w/Built-in DVD Player\nDescription: The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio and NTSC auto color system for a beautiful, full-spectrum widescreen image. Best of all, it has a built-in progressive scan DVD player, so no external player is required. And it sounds great: the built-in speakers have a crisp, accurate sound. This TV isn't just perfect for your home - it's great for travel too. The included 12 V cigarette lighter adaptor allows you to power this TV in your RV, boat, or other recreational vehicle. The removable base stand and VESA-compatible wall mount sockets mean you'll have no trouble setting this TV up on a table or mounting it on a wall.This TV comes with a variety of inputs: RF, AV, S-video, VGA, HDMI, and component video, so it'll work with nearly any device - Blu-ray, DVD, VCR, Xbox, Playstation, Wii, etc. And with both digital and analog tuners, you'll have limitless content at your fingertips. Comes with full-function remote control, multi-language OSD, and tons of other great features. 15.6'' LCD Screen 15.6'' LCD Screen NTSC Auto Color System NTSC Auto Color System Built-In Progressive Scan DVD Player Built-In Progressive Scan DVD Player Compatible Formats: DVD,VCD,MP3,CD,CD-RW\nCategory Path: Electronics > Television & Video > TV-DVD Combos",
+            "metadata": {
+              "product_id": "B00415SP2K",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_type": "product_description",
+              "brand_id": "br_1cca12d2e4d59a8d",
+              "seller_id": "sl_1cca12d2e4d59a8d",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_id": "pd_electronics_B00415SP2K",
+              "category_code": "electronics"
+            },
+            "distance": 0.9743258357048035
+          },
+          {
+            "id": "pd_electronics_B07FHXH3S7",
+            "document": "Title: Sony XBR65X900F 65-Inch 4K Ultra HD Smart LED TV with $40 Off TV Wall Mount\nDescription: BEYOND HIGH DEFINITION: The Sony X900F model television offers the best in 4K HD TV picture quality. With stunning clarity plus high dynamic range color, contrast and detail, and full array local dimming technology, enjoy a lifelike picture, enhanced contrast and remarkable brightness packed inside an incredibly slim design. ENHANCED QUALITY: Featuring the X1 Extreme Processor, 4K X Reality PRO and X tended Dynamic Range PRO 6X, this to offers superior brightness and a wide contrast range for a premium 4K television experience. Enjoy detailed and powerful real time image processing whether you are surfing channels, watching a movie or playing a video game. PREMIUM DISPLAY: The Sony X900F includes X Motion Clarity technology and a TRILUMINOS display. X Motion offers the best in fast action clarity to control blurriness and maintain smooth, clear and bright images whether you are watching a high speed chase in an action movie or speed skating. TRILUMINOS combined with 4K HDR Super Bit Mapping provides the widest, brightest and most vivid color palette seen on a TV. VOICE CONTROL: This TV offers voice control compatibility with Alexa and Google Home. Ask your TV do things like cast and control videos from YouTube with Google Home or change the channel or volume with Alexa. And, with built in Google Assistant, talk into your remote to play your favorite movie, check the score of your favorite team, and control your TV and even your home. MULTIPLE INPUTS: Currently supporting HDR10, HLG and Dolby Vision, this TV features 4 HDMI, 2 USB2. 0, 1 USB3. 0 and 1 Composite port for a variety of input/output options for easy switching between your favorite devices, gaming consoles and more. BOX INCLUDES: Voice Remote Control, Batteries, AC Power Cord Spec (US, 2pin, flat blades, Polarity), IR Blaster, Operating Instructions, Quick Setup Guide / Supplement CUE, Table Top Stand (Assembly required). The power consumption (operation) is 177 watts while in stand by mode the power consumption is 0.5 watts. Display language - English, Spanish, French.\nFeatures: BEYOND HIGH DEFINITION: 4K HDTV picture offers stunning clarity & high dynamic range color & detail | ENHANCED QUALITY: With the X1 Extreme Processor enjoy controlled contrast & wide range of brightness | Articulating TV wall mount accommodates 32- to 80-inch TVs (up to 130 pounds) for enhanced home TV-viewing experience | 15 degrees of tilt for optimal viewing angle (+10 to -5 degrees); Articulating design extends up to 19.9 inches from the wall\nCategory Path: Electronics > Television & Video > Televisions > LED & LCD TVs",
+            "metadata": {
+              "doc_id": "pd_electronics_B07FHXH3S7",
+              "brand_id": "br_ac5f84077ce93b6b",
+              "product_id": "B07FHXH3S7",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_ac5f84077ce93b6b"
+            },
+            "distance": 0.9759694933891296
+          },
+          {
+            "id": "pd_electronics_B0036FOREG",
+            "document": "Title: Insignia - 32\" Class (31-1/2\" Diag.) - LED - 720p - 60Hz - HDTV\nDescription: Insignia - 32\" Class (31-1/2\" Diag.) - LED - 720p - 60Hz - HDTV\nFeatures: Original Value: 32\" HDTV with 16:9 aspect ratio, 2500:1 contrast ratio and 450 cd/m²\nCategory Path: Electronics > Television & Video > Televisions > LED & LCD TVs",
+            "metadata": {
+              "seller_id": "sl_e01f883a6c68b229",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_electronics_B0036FOREG",
+              "product_id": "B0036FOREG",
+              "brand_id": "br_e01f883a6c68b229"
+            },
+            "distance": 0.9797295331954956
+          },
+          {
+            "id": "pd_electronics_B001S0JZRU",
+            "document": "Title: Sylvania LC427SSX 42-Inch 1080p LCD HDTV\nDescription: Dazzling images, superb sound and design that performs, SYLVANIA¿s LCD TVs will bring your favorite movies and programs to a whole new level of enjoyment.\nFeatures: 42 in LCD HDTV | 1920x1080 Pixel in Full 1080p High Definition Resolution | 900:1 Contrast Ratio and 500 cd/m2 Brightness | 3 HDMI Inputs, 1 PC Input, Component, Composite, S-Video Inputs, Optical Out and Analog A/V out | Clear Pix Engine with 3D Adaptive Digtal Comb Filter\nCategory Path: Electronics > Television & Video > Televisions > LED & LCD TVs",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B001S0JZRU",
+              "product_id": "B001S0JZRU",
+              "doc_type": "product_description",
+              "seller_id": "sl_7d99911852fe440a",
+              "is_authoritative": true,
+              "brand_id": "br_7d99911852fe440a"
+            },
+            "distance": 0.9940170645713806
+          },
+          {
+            "id": "pd_electronics_B0B85ZC718",
+            "document": "Title: Movie Projector HD Outdoor Projector Native 1080P Bluetooth Projector 200\" Display 9500Lumens Compatible with TV Stick, Video Games, Phone, VGA, AV, TF, USB, HD\nFeatures: HOME THEATER PROJECTOR：2023 technology projector features higher color contrast, full HD 1080P supported, brighter and sharper Image. Up to 200-inches projection size, equipped built-in 10 Watts audio original fidelity stereo, show you unparalleled cinematic experience. A perfect movie night! | UNLIMITED ENJOYMENT: Projector fully enclosed display design to eliminate dust pollution, LCD diffuse reflection technology creates a softer image which is healthier compares to traditional television. Also Bluetooth function able to wireless docking headphones, enjoy your own entertainment quietly,accompany you with anytime anywhere. | 100% COLOUR WORLD: The new technology's LED bulbs simulate natural light, providing a balance of brightness and contrast. 200 ANSI - 9500 lux brightness,advanced LED light sources adopts the latest 4.0 LCD display.Whether you are playing video games or watching movies, show you an immersive experience. | MULTIMEDIA PORTABLE PROJECTOR: Simple HDMI connection for an unprecedented zero latency game combat sense. Multiple port selection with USB, AV, VGA, HDMI, TF Card. Compatible with TV Stick,PS4, PS5, NS, XBOX,Wii and Usb Flash Drive. | IDEAL CHRISTMAS GIFT: The projector with 3-month return guarantee and 3 years of technical service support. Asnish multimedia projector is definitely the best choice for holiday gifts. A home theater with powerful sound and large size screen for your family in this weekend !\nCategory Path: Electronics > Video Projectors",
+            "metadata": {
+              "product_id": "B0B85ZC718",
+              "is_authoritative": true,
+              "seller_id": "sl_7d9bb8d2addbb0be",
+              "brand_id": "br_7d9bb8d2addbb0be",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_id": "pd_electronics_B0B85ZC718",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.008514642715454
+          },
+          {
+            "id": "pd_electronics_B07FLNKCC4",
+            "document": "Title: TSL LTS CMIP9342W-28M 4MP H.265+ 2.8mm 100ft Matrix IR WDR MicroSD Slot Bullet IP Camera LTCMIP9342W-28M\nDescription: Camera Image Sensor1/3\" Progres s ive S can CMOS Min. Illumination0.018 Lux @ (F1.6, AGC ON), 0 Lux with IR Shutter Speed1/3 s to 1/100,000s Lens2.8mm: horizontal FOV:98°, vertical FOV: 55°, diagonal FOV: 114° Lens MountM12 Day & NightIR cut filter DNR3D DNR Wide Dynamic Range120dB Angle AdjustmentPan:0° ~ 360°, T ilt: 0° ~ 100°, Rotation: 0° ~ 360° Compression Standard Video Compression Main stream: H.26 5/H.264 Sub stream: H.265/H.26 4/MJPEG Third stream: H.26 5/H.264 H.264 TypeMain Profile / High Profile H.264 Zip+Support H.265Main Profile H.265+Support Video Bit Rate32 Kbps ~ 16 Mbps Image Max. Resolution2560 × 1440 Frame Rate 50Hz: 20 fps (3840 × 2160), 25 fps (2560 × 1920, 2560 × 1440, 1920 × 1080, 1280 × 720) 60Hz: 20 fps (3840 × 2160), 30 fps (2560 × 1920, 2560 × 1440, 1920 × 1080, 1280 × 720) Sub Stream50Hz: 25fps (640 × 480, 640 × 360, 320 × 240) 60Hz: 30fps (640 × 480, 640 × 360, 320 × 240) Third Stream50Hz: 25fps (1280×720, 640×360, 352×288) 60Hz: 30fps (1280×720, 640×360, 352×240) Behavioral AnalysisLine crossing detection, intrusion detection Face DetectionYes Interface Communication Interface1 RJ45 10M/100M Ethernet port ResetYes General Working Temperature /Humidity -22 °F ~ 140°F (-30 °C ~ 60 °C) Humidity 95% or less (non-condensing) Power SupplyDC12V ± 25%, PoE (802.3af) Power ConsumptionDC 12V, 0.6A, max. 7.5W IR RangeApprox. 165ft(50 meters) Weather Proof RatingsIP67 DimensionsΦ4.13″ × 11.80″ (Φ105 × 299.7 mm) Weight2.7lbs (1200 g)\nFeatures: 4MP, 2688x1520@30fps, 2.8mm, 0.018 Lux @ F1.6, Matrix IR 2.0, H.265, H.265+, H.264, H.264+ Ready, True WDR 120dB, IP67, MicroSD Slot, DC 12V, PoE, Junction Box Included | 4MP High Definition Up to 2688x1520@30fps 2.8mm Fixed Lens | 0.018 Lux @ F1.6 Matrix IR 2.0, IR Range up to 100 feet H.265, H.265+, H.264, H.264+ Ready | True WDR 120dB IP67 MicroSD Slot up to 128GB DC 12V, PoE Junction Box Included\nCategory Path: Electronics > Camera & Photo > Video Surveillance > Surveillance Cameras > Bullet Cameras",
+            "metadata": {
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_id": "pd_electronics_B07FLNKCC4",
+              "seller_id": "sl_dd674e8f151b8005",
+              "product_id": "B07FLNKCC4",
+              "category_code": "electronics",
+              "brand_id": "br_dd674e8f151b8005"
+            },
+            "distance": 1.027111291885376
+          },
+          {
+            "id": "pd_electronics_B01E2KJZO0",
+            "document": "Title: OAKLETREA 2000 Lumen Video Projector Compatible for iPhone and Android Phone,Directly Mirroring Smartphone Content via USB Cable,Portable LED Projector Support 1080P HDMI USB VGA AV for Movie,Games\nDescription: With OAKLETREA's amazing and classic video projector, you will own bigger,brighter and more colorful images. It is a Perfect Home Entertainment Device for you to watch movies, TV shows, football matches and happy videos, suitable for you to play video games and party activities with your family and friends. How to adjust screen focus? First,Adjust Keystone to make the image fit.Then rotate the focus ring slowly(right & left side). Meanwhile,look at the image carefully. When the image&text become the clearest, it's the best point for Lens to Focus. Specification: Function: Multimedia Portable Mini LED Projector Image system: TFT LCD Lamp:LED(above 30,000 Hours Life Span)  Special function: Keystone Correction 15 degrees  Native Resolution:800*480 Supported resolution:1920x1080P Aspect Ratio: 4:3/16:9 Brightness:2000 Lumens Contrast:1200:1  Focus: Manual Lens:F=125mm Image Size: 30 to Max 170 Inches Projection Distance:6.5 to 15.7 ft Projection Mode: Front Projection Operation Mode: Manual & Remote control Projection Source: AV in, HDMI, VGA, Micro-SD, USB OS Language: English, French, Russian, Deutsche, Spanish, Czech, etc.(23 Countries Languages)  Input: AC 100-240V 50/60Hz Output: 3.5mm Headphone  Speaker: 2.0W *1 Weight: 2.6 Pounds Size: 8.22*6.75*3.56 Inches Support File Formats Video encoding format:  3GP(H263,MPEG4)/AVI(XVID,DIVX,H264)/MKV(XVID,KIVX,H264)/FLV(FLV1)/MOV(H264)/MP4(MPEG4,AVC)/MPG(MPEG1)/VOB(MPEG2)/MPG(MPG-PS)/RMVB(RV40)  Video format: 3GP/AVI/MKV/MOV/MP4/MPG/VOB/RMVB  Audio fromat: MP3/WMA/WAV/ASF/OGG/AAC Image format: JPEG/PNG/BMP E-book: TXT Package Includes: 1x User Manual 1x Power Line 1x AV Cable 1x Remote Control 1x Multimedia Projector1x 3D 4K HDMI Cable\nFeatures: 【Easily Connecting and Perfect Mirroring Contents of Your iPhone or Android Phone】Most projectors in the market need another MHL cable or Wireless HDMI Dongle(DLNA) working together to realize mirroring function.However,this projector has Synchronous chip and you just connect your smartphone to this mini projector via general USB cable.And then you can immediately enjoy rich contents such as videos,movies,pictures,articles or games in a so big screen! Wow,it’s so wonderful and attractive! | 【Excellent Machine to Show and Play】With quality hardware and fluent software,this LED projector can project 30 to 170 inch screen size,which is very flexible for various site.With small size(L*W*H: 8.2*6.7*3.5 inches) ABS stylish shell,it’s very easy to take anywhere.With high quality LED bulbs and advanced optical system,it’s 30% brighter than other 4-inch lens projector.With high efficient copper alloy and fan cooling system,it’s much quieter. Wow,I want to buy and start enjoying happy time! | 【Reading Important Tips Before Buying】Can’t you wait to buy this projector now? But you should know these before buying.Compatible with iOS 8.0 or above ( Such as iPhone 5-7/plus 8 X, iPad Air, iPad Mini, iPad Pro.)and Android 4.4 and above with Miracast Function (Samsung S3~S6, Note 3-7). NOT works with Samsung S7/ S7 Edge. Due to the copyright protection (HDCP), public sharing of contents maybe prohibited by some video service providers (such as Netflix, Amazon video, HULU). | 【Richful Interfaces and More Applications】VGA/USB/AV/Micro SD/HDMI/Mirroring USB. The Home Theater Projector can connect to Blue-ray DVD/ PS3/PS4/ Xbox/Wii /TV box via HDMI input; Connect to PC via VGA; Hook up to headphone/ outer speakers via 3.5MM Audio jack; Insert U-disk/ hard disk device into USB slot; Connect traditional DVD via AV input.Connect to iPhone or Android smartphone via Special Mirroring USB Port to show contents in your smartphone timely.Let it have a break after 4-5 hours work | 【Do not recommend for PPT or business presentation in light places, ideal for home theater movies and video games, Recommend Using This Projector in Dark Surroundings!】【Industrial Warranty:1-Year Limited Parts and Labor, 180-Days on Lamp, Free 1st Year Exchange.Compliance with Amazon Return Policy】【Notice:No Return Accepted if Original Package is Damaged / Missing, Labeling on Item Box directly, or Missing Accessory】【365-Day Customer/Tech Support, Ready to Serve Our Respectful Customers Best!】\nCategory Path: Electronics > Video Projectors",
+            "metadata": {
+              "category_code": "electronics",
+              "product_id": "B01E2KJZO0",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "doc_id": "pd_electronics_B01E2KJZO0",
+              "seller_id": "sl_ac7d7832a805e556",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "brand_id": "br_ac7d7832a805e556"
+            },
+            "distance": 1.044157862663269
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 14457,
+    "output_tokens": 430,
+    "total_tokens": 14887,
+    "prompt_eval_count": 14457,
+    "eval_count": 430
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0045",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B00415SP2K",
+      "product_id": "B00415SP2K"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "The Pyle TV delivers high-definition, full-resolution imagery at a competitive price. This 15.6' widescreen flat-panel LCD TV is equipped with a 400:1 contrast ratio and NTSC auto color sys...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B00415SP2K",
+          "product_id": "B00415SP2K"
+        }
+      }
+    ]
+  }
+}

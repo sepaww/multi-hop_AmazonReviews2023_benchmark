@@ -1,0 +1,284 @@
+{
+  "run_id": "87813857-20ec-408f-9bb6-d173112f2cc2",
+  "started_at": "2026-03-18T15:44:56+00:00",
+  "finished_at": "2026-03-18T15:45:15+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Can you provide the doc_id and product_id for the product description titled 'Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)' in the home_kitchen category?",
+  "final_answer": "The product description titled **'Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)'** in the home_kitchen category has:\n\n- **doc_id**: `pd_home_kitchen_B0B84Q2RQ5`\n- **product_id**: `B0B84Q2RQ5`",
+  "reasoning_chunks": [
+    "The user is asking for doc_id and product_id for a specific product description in the home_kitchen category. The product title is 'Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)'.\n\nI need to use the chroma_amz_bench_product_descriptions_search function to search for this product description. I should use:\n- query_text: The full product title\n- category_code: home_kitchen (since they specified home_kitchen category)\n\nLet me make this search.",
+    "The first hit in the results matches the exact title requested: \"Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)\".\n\nFrom the metadata of this hit:\n- doc_id: \"pd_home_kitchen_B0B84Q2RQ5\"\n- product_id: \"B0B84Q2RQ5\"\n\nThis is the exact match for the requested product description."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for doc_id and product_id for a specific product description in the home_kitchen category. The product title is 'Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)'.\n\nI need to use the chroma_amz_bench_product_descriptions_search function to search for this product description. I should use:\n- query_text: The full product title\n- category_code: home_kitchen (since they specified home_kitchen category)\n\nLet me make this search."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)\",\"category_code\":\"home_kitchen\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first hit in the results matches the exact title requested: \"Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)\".\n\nFrom the metadata of this hit:\n- doc_id: \"pd_home_kitchen_B0B84Q2RQ5\"\n- product_id: \"B0B84Q2RQ5\"\n\nThis is the exact match for the requested product description."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description titled **'Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)'** in the home_kitchen category has:\n\n- **doc_id**: `pd_home_kitchen_B0B84Q2RQ5`\n- **product_id**: `B0B84Q2RQ5`"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)",
+        "category_code": "home_kitchen",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:45:05+00:00",
+      "finished_at": "2026-03-18T15:45:05+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B0B84Q2RQ5",
+            "document": "Title: Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7)\nFeatures: What you will get: 3 pieces, 4 pieces, 5 pieces, 6 pieces, 7 pieces, 8 pieces, 9 pieces and 10 pieces stockings in a package for you to choose from, sufficient for you to use in festival or daily life | Good material: the Christmas stockings are made of high quality acrylic fibres, strong and durable, double sides with pattern, you can use them for a long time | Available occassions: the knitted Christmas stockings can be hung on the fireplace, Christmas tree, window, mantel or any place you want to decorate. It can also be filled with chocolates, candies gift cards, etc | Size: Cuff to toe: 18 inch/ 46 cm in length; cuff width: 5.5 inch/ 14 cm; Heal to toe: 8.6 inch/ 22 cm in length. It has enough space for gifts putting, also the large size more good for hanging decoration | Christmas Decorations: the stockings also bring warmth to children and adults, especially families. Use them to enjoy the atmosphere of Christmas and add much great fun for this different festival\nCategory Path: Home & Kitchen > Seasonal Décor > Stockings & Holders > Stockings",
+            "metadata": {
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "doc_id": "pd_home_kitchen_B0B84Q2RQ5",
+              "brand_id": "br_737fb6ed6e3a9255",
+              "seller_id": "sl_737fb6ed6e3a9255",
+              "doc_type": "product_description",
+              "product_id": "B0B84Q2RQ5",
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.21936623752117157
+          },
+          {
+            "id": "pd_home_kitchen_B0BHNKHXPL",
+            "document": "Title: kioskbanks Personalized Christmas Stockings with Initals Custom Letter Stockings for Christmas Name Stockings Family Fireplace Hanging Xmas Tree Decoration\nDescription: Personalized Family Stockings for Christmas -Every One should have their own Christmas Stockings, this Christmas Stockings printed with names in special design. -Christmas Stockings can be customized with name within 3-9 characters by professional heat print. -Capital letters will be the first letter of the name. If you have other needs, please contact us. -Great Xmas stockings with a sturdy hanging loop for easy decorate your fireplaces, mantel, stair case, Christmas tree and so on. ❗Enter our store, many styles of Christmas sockings for you to choose!\nFeatures: 🎄🎄Christmas Decorations: By clicking \"Customize Now\", you can personalize your stockings by simply filling in a name you like. Capital letters will be the first letter of the name. If you have other needs, please contact us. | 🎅🎅Personlized Stockings: Christmas stockings with name are made of high-quality polyester fiber materials, durable and long-lasting to use. Personalized Christmas stocking with name/text, give your families a Christmas surprise. | 🎉🎉Customized Christmas Stockings: The cuff width is about 8\", from cuff to heel length is about 17\", from heel to toe length is about 12\"; enough space to store Christmas presents, candies, small gifts, gift cards, goodies and other stuffs. | 🦌🦌Family Christmas Decoration: Hang the customize Xmas stockings anywhere in your home to celebrate the coming Christmas, from the fireplace, the Christmas tree, the bed, etc. To create a cozy and festive atmosphere. Great addition to holiday decorations & seasons decor. | 🌟🌟Quality After-Sales Service: Customers First. We are committed to serving every customer, if you have any problems with Christmas stockings personalized, don't hesitate to contact us. We will reply within 24 hours.\nCategory Path: Home & Kitchen > Seasonal Décor > Stockings & Holders > Stockings",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "seller_id": "sl_c6a99e3205b09ade",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "product_id": "B0BHNKHXPL",
+              "doc_id": "pd_home_kitchen_B0BHNKHXPL",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.5955109596252441
+          },
+          {
+            "id": "pd_home_kitchen_B0B61RJ848",
+            "document": "Title: Chisander 20 Inches Grey with White Super Soft Plush Christmas Stockings Personalized Embroidered Monogrammed Xmas Stocking Hanging Ornaments for Family Holiday Xmas Party Decorations（Letter A）\nFeatures: High-Quality Material: Made of high quality super soft plush cuff with embroidered letter pattern. Soft and smooth feelings, durable and not easy to break down. All the details are incredible crafted, Perfect for filling with a range of gifts | Original Design: Unique monogram embroidered Christmas stockings, totally handmade stitching edge stocking. With some feelings of Christmas, symbolize blessings, innocence and romantic. Great decoration supplies to Christmas, bright up your Christmas holiday. | Christmas Decoration: Beautiful letter stockings for Christmas decorations, you can hang it up on fireplace, or ornament the Christmas tree. Let the whole house be filled with a happy atmosphere. Also suitable decoration for family parties, schools, classrooms, offices, restaurant and so on. | Christmas Gift：Christmas Stockings not only just a great holiday decoration can also is a fantastic Christmas gift for your family, friends, fill these personalized stockings with gifts, sweets and snacks, and they will so exciting to get this christmas stocking. | Christmas Stockings Service: If you have any dissatisfaction with our Christmas Stockings, please contact us at any time, we will offer you the best solution. Your satisfaction is our main concern. It's also the best choice as a gift for Christmas, Thanksgiving festivals.\nCategory Path: Home & Kitchen > Seasonal Décor > Stockings & Holders > Stockings",
+            "metadata": {
+              "product_id": "B0B61RJ848",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B0B61RJ848",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_0ab3703b1617214a",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.720000147819519
+          },
+          {
+            "id": "pd_home_kitchen_B07YGRZKVX",
+            "document": "Title: Christmas Stocking Holders, Sikuer Non-Slip Mantel Hook Hanger, Hang Grip Clips for Handbag, Purse and Christmas Decorations, 6 Pack\nDescription: Specification: Main Color: Silver Material: Zinc Alloy Hook length: 4 x 2.76 inches Maximum load: 9 Lbs Package included: 6 x Christmas Stocking Holders",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B07YGRZKVX",
+              "seller_id": "sl_bc3b7e0a86f7148b",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_bc3b7e0a86f7148b",
+              "product_id": "B07YGRZKVX"
+            },
+            "distance": 0.9323863387107849
+          },
+          {
+            "id": "pd_home_kitchen_B08PDMBHGY",
+            "document": "Title: Shan-S Christmas Pillows Cace Xmas Tree Santa Claus Reindeer Square Throw Pillows Covers Light Up Pillowcase with Battery Operated LED Christmas Lights for Christmas Decorations for Home Bedroom\nDescription: Christmas Cushion Throw Cover Pillow Case Cotton Home Sofa Xmas DecorFeatures:Distinct design, different patterns available,upgrade your home decor with these trending patterns;USAGE: home decor, wedding decor, party decor. Suitable for both daily life; Durable,Unique,makes a great gift idea to your friends/family;Hidden zipper is very convenient to open and close;Care instruction:hand wash separately in cold water, dry naturally.Technics:WovenStyle:ChristmasPattern:Printed Use:Chair,Decorative,Seat,CarShape:SquareSize: Approx.18\"x18\" (45CM x 45CM);Package: 1pc Cushion Cover OnlyMaterial: Peach skin Package Contents:1 X Pillowcase\nFeatures: Best Good Customer Service; We Will Give You a Pleasant and Satisfying Shopping Experience! | summer garden flag floral burlap seasonal home yard decorations, watercolor decorative outdoor flag ornaments black diy felt christmas snowman games set pcs detachable ornaments wall hanging xmas gifts for christmas decorations flip flop wall ornament slippers hanging decoration with beach design ocean decor for living room bedroom and dining room annual edition 2019 large christmas ornament clear christmas ball ornaments shatterproof christmas decorations tree balls small for holiday christmas tree ornaments dancing metal angels decor holiday ornament | 12 beautiful roses w/cute teddy bear & card for anniversary weddings birthdays day mother's day anniversary/birthday/wedding/valentine’s day mother’s day bath soap rose flower floral scented soap rose petals floral scented bath soap rose flower petals plant essential oil rose soap set guest soap shaped petals best gifts ideas for her women teens girls mom birthdays 18 pcs blue one dozen roses scented soap artificial floral flower bouquet | cute zoo with animals pillow cases cotton linen outdoor indoor square cushion covers for home sofa couch 18x18 inch colorful inspirational quotes saying outdoor throw pillow covers colorful decorative words letters cushion cases home decor for couch sofa office square decorative throw pillows case cushion covers shell cotton linen blend throw pillow covers st. patrick's day green clover get lucky spring new life 4 pack-linen cotton cushion | sofa,bedroom,chair,car seat,farmhouse throw pillow covers st. patrick's day green clover get lucky spring new life 4 pack-linen cotton cushion for sofa,bedroom,chair,car seat,farmhouse st. patrick pillow case irish green shamrock cushion cover, cotton linen sofa bed throw cushion cover decoration christmas throw pillow cover, 18 x 18 inch winter holiday rustic farmhouse linen cushion case for sofa couch set of 4 spring decorations decorative pillow covers | hello spring wreath bicycle butterfly cotton linen pillow cases for spring home farmhouse decor farmhouse christmas red black buffalo plaids throw pillow case have yourself a merry little christmas quotes deer snowflake xmas trees holiday decorative cushion cover cotton linen 18x18 inch christmas decorations pillow covers christmas tree snowflake snowman reindeer home decor polyester peach throw pillow case cushion cover 18\" x 18\" set of 4 xmas gifts 4 pieces pillow case | throw cushion cover cotton linen pillow decorations for christmas winter halloween thanksgiving autumn, 18 by 18 inch christmas pillow covers red black buffalo check plaids farmhouse decorative cotton linen throw pillow case cushion cover for sofa 18\" x 18\" christmas decorations set of 4 thanksgiving pillow covers fall harvest theme farmhouse decorative throw pillow covers for home couch sofa decorations christmas throw pillow cover 18 x 18 inch\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "seller_id": "sl_41b9c95a220108c0",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B08PDMBHGY",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "brand_id": "br_41b9c95a220108c0",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "product_id": "B08PDMBHGY"
+            },
+            "distance": 0.9683682322502136
+          },
+          {
+            "id": "pd_home_kitchen_B07WQWM3MC",
+            "document": "Title: LIVILAN Christmas Shower Curtain Set for Bathroom with 12 Hooks, Fabric Merry Xmas Baubles on Pine Tree Twig Print Holiday Bathroom Curtain, Brown, 72\" X 72\" Machine Washable\nFeatures: CHRISTMAS BATHROOM DECORATION- The colorful christmas baubles and ribbons on pine tree twig shower curtain for bathroom decoration is suitable for any type of bathroom furniture.Vivid color, clear images, durable and non-fading unique xmas shower curtain will brighten up your bathroom and bring a festive vibe. | PREMIUM QUALITY- 100% polyester shower liner serves healthy and long life use, applicable to home decoration. | REINFORCED TOP HEM - This shower curtain has reinforced top hem, which makes sure the curtain never falls when you are in the shower. | IN THE PACKAGE - You will receive : One shower curtain; 12 C-shaped hooks included. | QUALITY GUARANTEE: If you have any issue upon receiving the item, please contact us immediately. We will respond within 24 hours and make sure your issue is well taken care of.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "brand_id": "br_ee34eb3118352e67",
+              "product_id": "B07WQWM3MC",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_ee34eb3118352e67",
+              "doc_id": "pd_home_kitchen_B07WQWM3MC"
+            },
+            "distance": 0.9739811420440674
+          },
+          {
+            "id": "pd_home_kitchen_B09LYT5ZLY",
+            "document": "Title: 2022 Christmas Ornaments Clearance 2022 Ornaments for Christmas Tree Ceramic 3.54 inches, Funny Xmas Tree Office Decor Decorations Indoor Outdoor for Home Personalized Christmas Gifts for Women Men-03 Personalized Christmas Gifts for Women Men-03 Personalized Christmas Gifts for Women Men-03 Personalized Christmas Gifts for Women Men-03\nCategory Path: Home & Kitchen > Home Décor Products > Home Décor Accents > Hanging Ornaments",
+            "metadata": {
+              "brand_id": "br_b1f04144d151c2b7",
+              "category_code": "home_kitchen",
+              "product_id": "B09LYT5ZLY",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_b1f04144d151c2b7",
+              "doc_id": "pd_home_kitchen_B09LYT5ZLY",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.9811026453971863
+          },
+          {
+            "id": "pd_home_kitchen_B0773N24NP",
+            "document": "Title: Resinta 6 Pack Red Velvet Christmas Bow for Holiday Christmas Decoration or Home Décor, 10 Inch by 16 Inch (6)\nDescription: Specifications: Size: approx. 16\" in length, approx. 10\" in width Color: Red Material: activated-charcoal  Package includes: 6 x Red velvet bows\nFeatures: Christmas red velvet bow: The bright red color looks very festive, Christmas color fit for Christmas theme; Looks great with green. | Perfect festival decoration: Bow can be woven in a Christmas wreath, increase the beauty of the holly wreath, hang on the door or on the wall, also can hang on the Christmas tree to add more glory. | Size and material: Approx. 16\" in length, approx. 10\" in width. The front of bow is made of velvet fabric, soft and comfortable to touch; The backing is stiff and with gold twist tie, so the whole keeps a nice shape. | Decoration: dress up the Christmas fir garland on fence, banister, tree, Christmas wreaths, boughs, porch, window etc, appropriate size for decoration. | Package includes: Each package includes 6 pieces of red velvet bows. If there is any question for product quality or other problems, please feel free to contact us timely, the best service will be provided.\nCategory Path: Home & Kitchen > Seasonal Décor > Bows & Ribbons",
+            "metadata": {
+              "seller_id": "sl_eeed093f82807e8b",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "product_id": "B0773N24NP",
+              "doc_id": "pd_home_kitchen_B0773N24NP",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.001320719718933
+          },
+          {
+            "id": "pd_home_kitchen_B07GGGFW9D",
+            "document": "Title: 4-Pack Christmas Throw Pillowcase Decor Sofa Cushion Cover Car Tree 18\"x18\"\nDescription: ➤Note ➤ Shippment :Shipped via USPS,Takes 10-20 days for Shipping ◄ Please ignore Amazon Standard delivery ◄ ★｡◕‿◕｡ Wakeu Serve ★ Any question, please contact us, we will reply within 24 hours (^ _ ^)   ★｡◕‿◕｡ Package Content★: 4pc Christmas Thriller pillow, Christmas Square Pillow Cover Cushion Case Pillowcase Zipper Closure -----Size Details----- Size: 18\"x18\" (approx 45cm*45cm) ------------Features---------- - Ideal for Christmas / December 25 / Thanksgiving  - Pattern: Santa / snowman / happy Christmas tree / snowflake  -Fashionable and cute,comfortable to touch wear  - Dress your home with more uniqueness and cuteness  - Suitable for daily, festval, photgraphy,gift etc -----▲▲▲Notice-----\nFeatures: Zipper closure | Hand Wash Only | ➤Note ➤ Shippment :Shipped via USPS,Takes 10-20 days for Shipping ◄ Please ignore Amazon Standard delivery ◄ Cushion Covers :Suitable for all seasons: Spring Summer Autumn/Fall Winter | Pillowcase Material: Cotton Blend | Hidden Zippered Closure| Size: 18\"x18\" (approx 45cm*45cm) Square | A good choice for spring summer Decoration or Friend gift | Cushion Covers Perfect for your Home, Living Room, Office, Family, Bedroom, Bed, Sofe, Car, Seat, Bedroom Decoration. Apply kids children baby Adult Student Boy Girl Teenagers Home Decor. | Cushion case : Vintage Fashion Original Design,Colored Artsy. Bright colors. As popular as other color or pattern such as Purple Blue Red Beige Black White Pink Grey Green Brown Gold Silver Yellow,the model floral rectangular cat tropical\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B07GGGFW9D",
+              "product_id": "B07GGGFW9D",
+              "seller_id": "sl_914141a9631c424d",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:43:42+00:00"
+            },
+            "distance": 1.0260138511657715
+          },
+          {
+            "id": "pd_home_kitchen_B07DXG83F3",
+            "document": "Title: WorthTrust Santa Claus Shower Curtain, Merry Christmas Shower Curtain Dreamlike The Snow Man Waterproof Fabric Polyester Shower Curtain Bathroom Shower Curtain Decor 70\" x 70\"\nFeatures: Polyester\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Shower Curtains, Hooks & Liners > Shower Curtain Sets",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B07DXG83F3",
+              "product_id": "B07DXG83F3",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "seller_id": "sl_e0d39b36f5f78d06",
+              "created_at": "2026-02-16T14:44:38+00:00"
+            },
+            "distance": 1.030768632888794
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12431,
+    "output_tokens": 398,
+    "total_tokens": 12829,
+    "prompt_eval_count": 12431,
+    "eval_count": 398
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0034",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B0B84Q2RQ5",
+      "product_id": "B0B84Q2RQ5"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Christmas Stockings Double-Sided Xmas Stockings Knitted 18 Inches Large Fireplace Hanging Stockings for Christmas Decoration (Burgundy, 7) Features: What you will get: 3 pieces, 4 pi...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B0B84Q2RQ5",
+          "product_id": "B0B84Q2RQ5"
+        }
+      }
+    ]
+  }
+}

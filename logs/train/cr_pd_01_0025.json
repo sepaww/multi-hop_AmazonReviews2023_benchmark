@@ -1,0 +1,322 @@
+{
+  "run_id": "0598b68c-35d2-45dd-aa92-6d09bb2de5cb",
+  "started_at": "2026-03-18T15:41:38+00:00",
+  "finished_at": "2026-03-18T15:42:04+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product description in the electronics category mentions a Light-proof microfiber backdrop without included stands or lights?",
+  "final_answer": "The product description that mentions a **Light-proof microfiber backdrop without included stands or lights** is:\n\n**Product ID:** `B07XXVYW65`  \n**Title:** Kate 10x6.5ft Dark Wood Photo Backdrop for Photographers Horizontal Wooden Texture Floor Backgrounds for Studio Photo Props  \n**Description excerpt:**  \n> \"Package Note: Background Stands or Lights not included. Package List: 1x Microfiber Photography Backdrop(Folding). Features: 1. No reflection, **Light-proof** compared to vinyl or other materials... [Containing] 1x 10x6.5ft/3m(W) x 2m(H) **Microfiber Backdrop**(clips or backdrop stand kits are not included).\"\n\nThis product is in the **Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds** category.",
+  "reasoning_chunks": [
+    "The user is asking for a product description in the electronics category that mentions a \"Light-proof microfiber backdrop without included stands or lights\". I need to search for product descriptions in the electronics category that contain this specific text.\n\nI should use the chroma_amz_bench_product_descriptions_search function with:\n- category_code: I need to figure out what the electronics category code is. Looking at the available functions, I see sql_catalog_electronics_lookup which suggests there's an electronics category. However, I don't know the exact category_code value. Let me try searching with a keyword first to see if I can find relevant results.\n- keyword: \"Light-proof microfiber backdrop without included stands or lights\"\n\nActually, looking at the function parameters, I can use either query_text or keyword. Since the user is asking for a specific phrase, I should use keyword for a substring match. But I also need to filter by category_code for electronics.\n\nLet me first try to search with the keyword and see what comes up. I might need to figure out the category_code for electronics. Let me try the search first without specifying category_code to see what's available, or I could try to get some electronics catalog info first.\n\nActually, let me try the product descriptions search with the keyword first and see what results I get. If I need to filter by category, I'll need to know the category_code. Let me start with the keyword search.",
+    "The keyword search returned 0 hits. Let me try a semantic search with a query text that captures the essence of the product description.",
+    "The first hit (pd_electronics_B07XXVYW65) contains the exact phrase \"Light-proof compared to vinyl or other materials\" and also mentions \"Background Stands or Lights not included\" and \"clips or backdrop stand kits are not included\". This matches the query.\n\nLet me provide the answer with the product details."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for a product description in the electronics category that mentions a \"Light-proof microfiber backdrop without included stands or lights\". I need to search for product descriptions in the electronics category that contain this specific text.\n\nI should use the chroma_amz_bench_product_descriptions_search function with:\n- category_code: I need to figure out what the electronics category code is. Looking at the available functions, I see sql_catalog_electronics_lookup which suggests there's an electronics category. However, I don't know the exact category_code value. Let me try searching with a keyword first to see if I can find relevant results.\n- keyword: \"Light-proof microfiber backdrop without included stands or lights\"\n\nActually, looking at the function parameters, I can use either query_text or keyword. Since the user is asking for a specific phrase, I should use keyword for a substring match. But I also need to filter by category_code for electronics.\n\nLet me first try to search with the keyword and see what comes up. I might need to figure out the category_code for electronics. Let me try the search first without specifying category_code to see what's available, or I could try to get some electronics catalog info first.\n\nActually, let me try the product descriptions search with the keyword first and see what results I get. If I need to filter by category, I'll need to know the category_code. Let me start with the keyword search."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"keyword\":\"Light-proof microfiber backdrop without included stands or lights\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The keyword search returned 0 hits. Let me try a semantic search with a query text that captures the essence of the product description."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Light-proof microfiber backdrop without included stands or lights\"}"
+    },
+    {
+      "index": 5,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first hit (pd_electronics_B07XXVYW65) contains the exact phrase \"Light-proof compared to vinyl or other materials\" and also mentions \"Background Stands or Lights not included\" and \"clips or backdrop stand kits are not included\". This matches the query.\n\nLet me provide the answer with the product details."
+    },
+    {
+      "index": 6,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description that mentions a **Light-proof microfiber backdrop without included stands or lights** is:\n\n**Product ID:** `B07XXVYW65`  \n**Title:** Kate 10x6.5ft Dark Wood Photo Backdrop for Photographers Horizontal Wooden Texture Floor Backgrounds for Studio Photo Props  \n**Description excerpt:**  \n> \"Package Note: Background Stands or Lights not included. Package List: 1x Microfiber Photography Backdrop(Folding). Features: 1. No reflection, **Light-proof** compared to vinyl or other materials... [Containing] 1x 10x6.5ft/3m(W) x 2m(H) **Microfiber Backdrop**(clips or backdrop stand kits are not included).\"\n\nThis product is in the **Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds** category."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "keyword": "Light-proof microfiber backdrop without included stands or lights",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:41:50+00:00",
+      "finished_at": "2026-03-18T15:41:50+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "keyword_or_browse",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Light-proof microfiber backdrop without included stands or lights",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:41:53+00:00",
+      "finished_at": "2026-03-18T15:41:53+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B07XXVYW65",
+            "document": "Title: Kate 10x6.5ft Dark Wood Photo Backdrop for Photographers Horizontal Wooden Texture Floor Backgrounds for Studio Photo Props\nDescription: Package Note: Background Stands or Lights not included. Package List: 1x Microfiber Photography Backdrop(Folding). Features: 1. No reflection, Light-proof compared to vinyl or other materials.2. Digital printed, the pattern is realistic and vivid.3. Washable and ironable, no need to worry about cleaning.4. Reusable and durable, once purchase for using several times.5. Seamless, we make sure the integrity of products and no joint on any backdrops. About Shipping: 1. Shipping time: Usually 3-5 days.2. If you do not receive your package for a long time, please contact with us immediately.\nFeatures: [Containing] 1x 10x6.5ft/3m(W) x 2m(H) Microfiber Backdrop(clips or backdrop stand kits are not included). Exclusive custom service for size and pattern is available by contacting us. | [Material] Made in premium durable and machine-washable microfiber, which has a greater wrinkle resistance and preservation than vinyl. Once purchase for a long time use. | [Color] Each backdrop printed in advanced thermic transfer technology, a specialized printing skill that not only demonstrates completely the vivid color and clear details but avoids fading, helps you grab every single moment you want to reserve. | [Pocket] The pocket well hemmed on the top of backdrop makes it easier to hang itself by getting your backdrop stand bar through, without any other extra accessories such as backdrop clips. | [Application] Backdrops in multiple topics can be applied for most scenes you can imagine such as personal portrait photoshoot, wedding, birthday party, streaming etc..\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "doc_id": "pd_electronics_B07XXVYW65",
+              "product_id": "B07XXVYW65",
+              "is_authoritative": true,
+              "seller_id": "sl_44844b8aa9d746a5",
+              "brand_id": "br_44844b8aa9d746a5",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.6931682825088501
+          },
+          {
+            "id": "pd_electronics_B07L8YT6PG",
+            "document": "Title: ISSUNTEX 10X16 ft Background Muslin Backdrop, Photo Studio, Collapsible High Density Screen for Video Photography and Television-White\nFeatures: Size: 10X16ft (3X4.8M) Background, perfect for television, video production and digital photography | Soft fabric: High quality soft fabrics, effective wrinkle resistance | Non-gloss: Microfiber non reflective and non-gloss surface | Easy to instell: Rod pocket on each top edge allows to be draped or hung | Easy to care: Simply dust off the surface and it will be ready to use. Machine washable.\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "product_id": "B07L8YT6PG",
+              "seller_id": "sl_ecef631e03744481",
+              "doc_id": "pd_electronics_B07L8YT6PG",
+              "brand_id": "br_ecef631e03744481",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true,
+              "category_code": "electronics"
+            },
+            "distance": 0.8632360100746155
+          },
+          {
+            "id": "pd_electronics_B08LPNPFC4",
+            "document": "Title: Kate 10x15ft/3m(W) x4.5m(H) Large Black Backdrop Dark Texture Backgrounds Seamless Portrait Photography Backdrops Photography Studio Prop\nFeatures: Size:10x15ft/3x4.5m, items are sent by folding, and easy to carry (The backdrop can be customized). | Material: Microfiber. Compared with other materials, Microfiber is soft,easy to keep clean. | Feature: Non-reflective, shallow wrinkles, seamless,easy to fold and carry. | Be Suitable for: Children, Newborn, Baby, Wedding, Holiday party, Birthday Party, Family decoration. | There is a pocket at the top of our product for well hanging.\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "category_code": "electronics",
+              "seller_id": "sl_44844b8aa9d746a5",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_electronics_B08LPNPFC4",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "product_id": "B08LPNPFC4",
+              "brand_id": "br_44844b8aa9d746a5"
+            },
+            "distance": 0.9063190221786499
+          },
+          {
+            "id": "pd_electronics_B00DEXS4N0",
+            "document": "Title: Indoor Studio Photography Background Computer-printed Vinyl Seamless Backdrop 5X7FT CS16\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "brand_id": "br_b573cd1ab8ecbe1c",
+              "product_id": "B00DEXS4N0",
+              "doc_id": "pd_electronics_B00DEXS4N0",
+              "seller_id": "sl_b573cd1ab8ecbe1c"
+            },
+            "distance": 0.9389957189559937
+          },
+          {
+            "id": "pd_electronics_B092HNJNDW",
+            "document": "Title: WOEIEOW 5x7ft Gradual Blue Photo Backdrop, Abstract Portrait Photography Backdrops for Adult, Kids Headshot Photo Studio Props(Backdrop only)\nFeatures: 【Product Size】5(width)x7(height)ft/150(width)x 210(height)cm. No stand and top Pocket. | 【Product Materials】Photography Fabric. Compared with other materials, Moderate thickness photography fabric is soft and durable, No fade, can be washed by machine. | 【Key Points】High resolution,Non-reflective and Less wrinkles, easy to clean. | 【Product Apply】 Ideal for children, adult portrait photography, Family shoot, product photography, DIY photo booth, pet pictures, festivals or video shoot. | 【Tips】1.The size of photography backdrop is suitable for children or Bust photos for adult. 2.The photography will be shipped by fold, there will be a few creases, You can iron the back of the photography backdorp before use.\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "brand_id": "br_6f82af40871fdf3f",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_electronics_B092HNJNDW",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "seller_id": "sl_6f82af40871fdf3f",
+              "product_id": "B092HNJNDW"
+            },
+            "distance": 0.9533264636993408
+          },
+          {
+            "id": "pd_electronics_B08XQ8PS2J",
+            "document": "Title: 8x8ft Pink Rose Flower Theme Photography Backdrops 3D Pink Floral Newborn Kids Wedding Bridal Shower Photo Background Mother's Day Anniversary Ceremony Couple Photo Props Cake Table Banner\nDescription: Details 1. The item color as the picture shown. 2. Made of vinyl cloth. Which is lightweight, thin, easy to carry, durable and wrinkle . 3. May have some creases, but it can be removed. 4. Cannot be washed. 5. Can be folded, easy to place. 6. Non-reflective. 7. The package just have one piece of backdrop. How to remove wrinkles (1)Hang naturally for a few days, no problem. (2) Heat it with a steam iron on the back of item, if necessary, please iron the back surface with steam iron but not dry iron. Then it will be smooth again. Warm-tip Because of the difference between the monitor and the light, here is normal that a slight difference in the color. The picture is clear, realistic, stereo sense is strong. Applications range: It can be used at many situations, such as getting together occasion, weddings,work,graduation,Birthday, Party，home photography any big events or decorations etc. If you have any questions please contact us. We will reply you as soon as possible. Thanks!\nFeatures: ʚɞSize：8x8FT 2.4 m wide by 2.4 m tall,Item send by folded, easy to carry | ʚɞMaterial：the Vinyl Cloth，computer-printed，very clear , it can be folded and save room | ʚɞSituation: use for indoor shooting, Use this backdrop in studios, booths, during parties, home decoration,and product photography, as well as for video backdrops or displays. (depending on the background). | ʚɞType: using a series of high-tech digital production equipment carefully made digital pictures inkjet pictures.If necessary,please iron the back surface with steam iron but not dry iron | ʚɞCollapsible and Reused If you need a larger size or custom image please contact me.We will reply you as soon as possible. Thanks!\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "product_id": "B08XQ8PS2J",
+              "doc_id": "pd_electronics_B08XQ8PS2J",
+              "category_code": "electronics",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_403834dfaa8fcb9b",
+              "brand_id": "br_403834dfaa8fcb9b"
+            },
+            "distance": 1.0119892358779907
+          },
+          {
+            "id": "pd_electronics_B084MD3MBZ",
+            "document": "Title: AOFOTO 8x8ft Spring Scenery Photos Backdrop Countryside Garden Park Yellow Dandelion Meadow Flowers Blossom Background for Photography Florets Sweet Floral Grass Kid Baby Portrait Photo Studio Props\nDescription: Usage: Any professional or private photography of Newborn, Children, Baby, Kid, Infant, Toddler, Girl, Boy, Youngsters, Adult, Man, Woman, Lovers, Couples, Teenagers, Juvenile, Artistic Portrait, Party, Holiday, Activities, Work, Wedding, Getting Together Occasion, School Day, Clubs, Stage, Graduation, Nuptial, Festival, Prom, Celebration, Any Big Events or Interior Decoration Wallpaper etc. Perfect for television, video production and digital photography. Size: 8x8ft (2.5x2.5m), the width is 2.5 meters which is 8ft, the height is 2.5 meters which is 8ft. Material: Thin Vinyl & Seamless & Computer Painted (Not Washable) Colour: As picture shown, the picture is clear, realistic, stereo sense is strong Advantage:\nFeatures: Size: 8x8 ft ( 2.5x2.5 meters), the backdrop is ideal for both object and portrait shooting like toddler, kid, children, newborn, infant, girl, boy, adult, fashion youngsters, teenager, baby shower, wedding, home, event, party, bridal shower, school prom, holiday, club show, festival carnival, stage act drop, celebration, kitchen food photography, store scene arrangement, interior decoration, church christmas play, and product photography | Material: thin vinyl and seamless, light weight and it can be folded and portable; High resolution and quality, not easy fade (Please do not put it in the direct sunlight); Manufacturer Direct, and 10-18 Working Days to Arrive | Using a series of high-tech digital design and professional computer-printed, it makes the shooting effect more real and colorful. Different lighting will have different shooting effect, you can try to adjust the lights to make your photos better. Also perfect for television, video production and digital photography, as well as for video live backdrops or displays. | The digital photograpghy backgrounds will be sent by folded, if you received it and found there is a slight crease above, please do not worry, please use the iron to iron the back side, crease will be easily to get out. Easy to hang up straightly or naturally | The photo backdrops are glare free and roll out flat; They are great for studio photography. We support the shooting backgrounds customized as your request, please contact us by email. We have always been doing our best to provide you the best service and reliable products. And your suggestion will make us do better, let you more satisfied\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "is_authoritative": true,
+              "seller_id": "sl_c82b2d6aa65e4f28",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "doc_id": "pd_electronics_B084MD3MBZ",
+              "source": "amazon_2023/meta",
+              "product_id": "B084MD3MBZ",
+              "brand_id": "br_c82b2d6aa65e4f28"
+            },
+            "distance": 1.021791696548462
+          },
+          {
+            "id": "pd_electronics_B08TLRTWYR",
+            "document": "Title: Mocsicka Neon Birthday Backdrop Laser Glow in The Dark Party Decorations Photo Backdrops Let's Glow Bday Cake Table Photography Background (7x5ft)\nFeatures: ★【WHAT YOU’LL GET】 -7x5ft/84’’ Wide by 60’’ High Happy Birthday Backdrop | ★【ECO MATERIAL】 -This Let's Glow Banner is Made of Vinyl Fabric.No Chemical Smell and Harmless to Both Adults and Children.It’ll Give You A Soft Feeling When Touching | ★【VIBRANT COLOR & ORIGINAL DESIGN】 - Printed by Computer Result in High-resolution.Every Art Work Has Gone Through Hundred Times of Tests.Designed by Our Own Designers | ★【Neon Theme】 - This Neon Birthday Backdrop is Perfectly Used as Girl's Birthday Party Decorations or Cake Table Banner or Photo Studio Photography or Wall Decors or Candy Bar Decorations.It’ll Definitely Be a Hit for Your Special Event | ★【Why Choose Us?】 - Thousands of Ideas Provider,Beautiful Pictures Designer,Professional Backdrop Manufacturer,Your Reliable Business Partner\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "product_id": "B08TLRTWYR",
+              "doc_id": "pd_electronics_B08TLRTWYR",
+              "seller_id": "sl_7f06d420484fdde1",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_7f06d420484fdde1",
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "is_authoritative": true,
+              "doc_type": "product_description"
+            },
+            "distance": 1.0633578300476074
+          },
+          {
+            "id": "pd_electronics_B07QNK5QXW",
+            "document": "Title: Funnytree 8X8FT Durable Fabric Bokeh Backdrop Abstract Scale Glow Halo Spots (Not Glitter) Graduation Background Birthday Party Banner Wedding Portarit Photoshoot Picture Photo Studio Decoration\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "brand_id": "br_6ef0d181c9a588eb",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "is_authoritative": true,
+              "product_id": "B07QNK5QXW",
+              "seller_id": "sl_6ef0d181c9a588eb",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B07QNK5QXW"
+            },
+            "distance": 1.0799362659454346
+          },
+          {
+            "id": "pd_electronics_B079L3KXSN",
+            "document": "Title: Funnytree 10x10ft Wrinkle Free Soft Polyester Fabric Professional Photography Backdrop Cement Concrete Wall Vintage Old Color Grunge Background Portrait Photobooth Photo Studio Props\nCategory Path: Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Backgrounds",
+            "metadata": {
+              "seller_id": "sl_6ef0d181c9a588eb",
+              "category_code": "electronics",
+              "product_id": "B079L3KXSN",
+              "doc_id": "pd_electronics_B079L3KXSN",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true
+            },
+            "distance": 1.0924651622772217
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 15581,
+    "output_tokens": 678,
+    "total_tokens": 16259,
+    "prompt_eval_count": 15581,
+    "eval_count": 678
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0025",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B07XXVYW65",
+      "product_id": "B07XXVYW65"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Package Note: Background Stands or Lights not included. Package List: 1x Microfiber Photography Backdrop(Folding). Features: 1. No reflection, Light-proof compared to vinyl or other materia...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B07XXVYW65",
+          "product_id": "B07XXVYW65"
+        }
+      }
+    ]
+  }
+}

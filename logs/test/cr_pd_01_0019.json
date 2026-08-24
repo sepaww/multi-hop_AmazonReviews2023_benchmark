@@ -1,0 +1,671 @@
+{
+  "run_id": "554c9656-03ab-43d0-b872-745c1b23106d",
+  "started_at": "2026-03-19T18:29:34+00:00",
+  "finished_at": "2026-03-19T18:29:48+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the doc_id and product_id for the product described in the review quote about the Novoflex MFT/LER Adapter that allows the combining of Leica R lenses with the new Micro Four Thirds cameras?",
+  "final_answer": "Based on the product description search, I found the Novoflex MFT/LER Adapter. The doc_id is **pd_electronics_B01JMD8CE6** and the product_id is **B01JMD8CE6**.\n\nThe product description confirms: \"The Novoflex MFT/LER Adapter allows the combining of Leica R lenses with the new Micro Four Thirds cameras.\"",
+  "reasoning_chunks": [
+    "The user is asking for doc_id and product_id for a product described in a review quote about the Novoflex MFT/LER Adapter. This is a specific product that allows combining Leica R lenses with Micro Four Thirds cameras.\n\nI need to search for reviews that mention this product. Let me use the chroma_amz_bench_long_reviews_search function with a query text about the Novoflex MFT/LER Adapter.\n\nLet me search for reviews mentioning this adapter."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for doc_id and product_id for a product described in a review quote about the Novoflex MFT/LER Adapter. This is a specific product that allows combining Leica R lenses with Micro Four Thirds cameras.\n\nI need to search for reviews that mention this product. Let me use the chroma_amz_bench_long_reviews_search function with a query text about the Novoflex MFT/LER Adapter.\n\nLet me search for reviews mentioning this adapter."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Novoflex MFT/LER Adapter Leica R lenses Micro Four Thirds\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The semantic search didn't return the specific review about the Novoflex MFT/LER Adapter. Let me try a more specific keyword search."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Novoflex MFT/LER Adapter\",\"keyword\":\"Novoflex\"}[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"Leica R lenses Micro Four Thirds adapter\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "The semantic search is not finding the specific review about the Novoflex MFT/LER Adapter. Let me try searching with product descriptions or policy docs to find information about this adapter."
+    },
+    {
+      "index": 6,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Novoflex MFT/LER Adapter Leica R\"}"
+    },
+    {
+      "index": 7,
+      "kind": "text",
+      "node": "agent",
+      "content": "Based on the product description search, I found the Novoflex MFT/LER Adapter. The doc_id is **pd_electronics_B01JMD8CE6** and the product_id is **B01JMD8CE6**.\n\nThe product description confirms: \"The Novoflex MFT/LER Adapter allows the combining of Leica R lenses with the new Micro Four Thirds cameras.\""
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Novoflex MFT/LER Adapter Leica R lenses Micro Four Thirds",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:29:37+00:00",
+      "finished_at": "2026-03-19T18:29:37+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_a8ba3714f7cbe271",
+            "document": "Review Title: micro to type c adapter\nReview Text: I have a lot of micro's that I don't need any more - but are still perfectly good cables.  So I got these adapters.  Work great.  Having said that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "product_id": "B0B12PXQYM",
+              "is_authoritative": false,
+              "created_at": "2022-02-13T04:41:10+00:00",
+              "doc_id": "lr_a8ba3714f7cbe271",
+              "doc_type": "long_review",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "category_code": "electronics",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.1879909038543701
+          },
+          {
+            "id": "lr_c73f0788f58a179e",
+            "document": "Review Title: Didn’t work at all lenses loose/broken.\nReview Text: These didn’t work. Idk if they were damaged in shipping or what, but the lenses were loose or something. I could see half a lens with its edge in the frame and the rest was missing. It looked like it came loose or was broken.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "product_id": "B07N69T6TM",
+              "doc_type": "long_review",
+              "user_id": "AFKZENTNBQ7A7V7UXW5JJI6UGRYQ",
+              "doc_id": "lr_c73f0788f58a179e",
+              "category_code": "electronics",
+              "is_authoritative": false,
+              "created_at": "2020-06-20T18:42:29+00:00"
+            },
+            "distance": 1.265456199645996
+          },
+          {
+            "id": "lr_da8b0e4212b87c74",
+            "document": "Review Title: Smells like gasoline! Going back!\nReview Text: First & most offensive: they reek of gasoline so if you are sensitive/allergic to petroleum products like I am you will want to pass on these.  Second: the phone adapter is useless as-is. Mine was not drilled far enough to be able to tighten it into place for my iPhone 12 max. It just slipped & slid all over. Stupid me putting the adapter together first without picking up the binoculars to smell them bc I wasted 15 minutes trying to figure out how to put the adapter together bc it does not come with instructions!  I had to come back here to the website which was a total pain. Third: the tripod is also useless. I would not trust the iOS to hold my $1600 phone nor even a Mattel Barbie for that matter. It’s just inefficient for the job imo.  Third: in order to try to give an honest review I did don gloves & eyewear to check the binoculars out.  They seemed average except for mine seemed to be missing about 10% of the film costing in the lower edge of one of the lenses which would have ruined every video & photograph unplanned to take so for me these are a very huge hard pass.  I expect the accessories that come with the main product to be as good or better than the product I’m buying. Otherwise I would just buy the product as a stand alone.  Sadly, I found a decent pair of binoculars last year with a much better quality phone adapter & tripod, but they had a defect too.  Guess I’m going to have to pay more.  Ugh.",
+            "metadata": {
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "created_at": "2022-07-18T22:58:37+00:00",
+              "user_id": "AFKZENTNBQ7A7V7UXW5JJI6UGRYQ",
+              "doc_id": "lr_da8b0e4212b87c74",
+              "category_code": "electronics",
+              "doc_type": "long_review",
+              "product_id": "B083NRGZMM"
+            },
+            "distance": 1.3160820007324219
+          },
+          {
+            "id": "lr_b77b604523b8e5cc",
+            "document": "Review Title: This works great.\nReview Text: This adapter worked perfectly and items attached work well, too. I recommend this adapter.",
+            "metadata": {
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "user_id": "AHATA6X6MYTC3VNBFJ3WIYVK257A",
+              "source": "amazon_2023/reviews",
+              "category_code": "electronics",
+              "created_at": "2020-01-21T05:03:24+00:00",
+              "doc_id": "lr_b77b604523b8e5cc",
+              "product_id": "B086QKZHDY"
+            },
+            "distance": 1.3466073274612427
+          },
+          {
+            "id": "lr_541ae4ff350f0805",
+            "document": "Review Title: micro chip adapter\nReview Text: If you use SD chips in cameras, etc.. this adapter is useful to plug in chip and then the adapter into your USB port.",
+            "metadata": {
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_541ae4ff350f0805",
+              "product_id": "B0C71PTXVC",
+              "created_at": "2020-01-22T18:48:19+00:00",
+              "category_code": "electronics",
+              "is_authoritative": false,
+              "doc_type": "long_review"
+            },
+            "distance": 1.3598875999450684
+          },
+          {
+            "id": "lr_aba68cda120ade59",
+            "document": "Review Title: not what i was hoping for\nReview Text: my original review of this said i loved it but the more i use them the more i dont love them .. heavy and the keep slipping off my glasses  im probably returning them",
+            "metadata": {
+              "doc_id": "lr_aba68cda120ade59",
+              "doc_type": "long_review",
+              "user_id": "AHGAOIZVODNHYMNCBV4DECZH42UQ",
+              "created_at": "2018-07-29T17:08:48+00:00",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "category_code": "office_products",
+              "product_id": "B003U8MTOO"
+            },
+            "distance": 1.4009321928024292
+          },
+          {
+            "id": "lr_69e5665de091f5d2",
+            "document": "Review Title: Feels better than stock to me, and the sweat doesn't absorb into leather.\nReview Text: Positives:<br />1. Sweat cleans off easy, not hard to install and the included eye cover is functional. I find it works better with my frankenquest adapters at holding things in place than the stock foam. It bounces on my face less ands doesn't require as much tension.<br />2. This does seem to work better at keeping my face cool that just the silicone covers for the stock foam.<br />Negatives:<br />1. There is still a bit of light bleed out the sides, but it's not bad unless you are in a really bright room and you can only tell in dark scenes. I have seen other adapters including side cushions to repair this issue.<br />2. The nose piece doesn't stay on well, and when it does it presses hard and leaves a mark on my nose. It's still rubber so it's not painful, but there has to be a better solution. Maybe cut it lower or make it a bit more flexible. If you remove it there is a lot of open area in your lower vision.<br /><br />Overall I recommend it over a silicone cover for the stock foam, but it has a lot of downfalls so I am sure this isn't the best option for a new face plate.",
+            "metadata": {
+              "doc_id": "lr_69e5665de091f5d2",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "user_id": "AEVPPTMG43C6GWSR7I2UGRQN7WFQ",
+              "category_code": "electronics",
+              "is_authoritative": false,
+              "product_id": "B08TTVLTWT",
+              "created_at": "2021-02-16T23:14:09+00:00"
+            },
+            "distance": 1.4066861867904663
+          },
+          {
+            "id": "lr_78ddf6f270050bc3",
+            "document": "Review Title: Cheap!\nReview Text: These are extremely cheap glasses. The quality is horrible. Several of them are crooked and lopsided. I had these sent to me from Libbey directly becuase I had ordered another style and several of them broke due to poor design. I will never buy from this company again. The customer service was decent but what does it matter if the quality is not good.",
+            "metadata": {
+              "doc_id": "lr_78ddf6f270050bc3",
+              "product_id": "B0778KMLY9",
+              "user_id": "AFGNIWCBLQT2QIXXKIW7Q6VREZRQ",
+              "category_code": "home_kitchen",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "doc_type": "long_review",
+              "created_at": "2019-03-14T01:56:19+00:00"
+            },
+            "distance": 1.4317502975463867
+          },
+          {
+            "id": "lr_81cbaca6f5821d87",
+            "document": "Review Title: Great glasses for the sports enthusiast!\nReview Text: Got these as a Christmas gift for my brother (huge Giants fan relocated to Florida). He absolutely loves them and uses them all the time. Well made, great Giants logo, has been in and out of the dishwasher now many, many times and they look as good now as they did last December.",
+            "metadata": {
+              "created_at": "2015-07-09T19:29:18+00:00",
+              "category_code": "home_kitchen",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "product_id": "B001ATRFUS",
+              "user_id": "AFSKPY37N3C43SOI5IEXEK5JSIYA",
+              "doc_id": "lr_81cbaca6f5821d87"
+            },
+            "distance": 1.446167230606079
+          },
+          {
+            "id": "lr_37d32daaf36c7b63",
+            "document": "Review Title: Convenient\nReview Text: What a great idea!  My Nook has a micro port, and I had to get my glasses to see which way the connector went in.  Now I don’t even have to look.",
+            "metadata": {
+              "doc_id": "lr_37d32daaf36c7b63",
+              "is_authoritative": false,
+              "product_id": "B076QBXVML",
+              "source": "amazon_2023/reviews",
+              "category_code": "electronics",
+              "created_at": "2019-06-17T14:12:14+00:00",
+              "doc_type": "long_review",
+              "user_id": "AHZ6XMOLEWA67S3TX7IWEXXGWSOA"
+            },
+            "distance": 1.448612928390503
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Novoflex MFT/LER Adapter",
+        "keyword": "Novoflex",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:29:40+00:00",
+      "finished_at": "2026-03-19T18:29:40+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 0,
+        "truncated": false,
+        "hits": []
+      }
+    },
+    {
+      "step_index": 3,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Leica R lenses Micro Four Thirds adapter",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:29:41+00:00",
+      "finished_at": "2026-03-19T18:29:41+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_a8ba3714f7cbe271",
+            "document": "Review Title: micro to type c adapter\nReview Text: I have a lot of micro's that I don't need any more - but are still perfectly good cables.  So I got these adapters.  Work great.  Having said that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "product_id": "B0B12PXQYM",
+              "category_code": "electronics",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "doc_id": "lr_a8ba3714f7cbe271",
+              "created_at": "2022-02-13T04:41:10+00:00",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.073112964630127
+          },
+          {
+            "id": "lr_b77b604523b8e5cc",
+            "document": "Review Title: This works great.\nReview Text: This adapter worked perfectly and items attached work well, too. I recommend this adapter.",
+            "metadata": {
+              "doc_type": "long_review",
+              "user_id": "AHATA6X6MYTC3VNBFJ3WIYVK257A",
+              "category_code": "electronics",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_b77b604523b8e5cc",
+              "product_id": "B086QKZHDY",
+              "created_at": "2020-01-21T05:03:24+00:00"
+            },
+            "distance": 1.1794847249984741
+          },
+          {
+            "id": "lr_541ae4ff350f0805",
+            "document": "Review Title: micro chip adapter\nReview Text: If you use SD chips in cameras, etc.. this adapter is useful to plug in chip and then the adapter into your USB port.",
+            "metadata": {
+              "category_code": "electronics",
+              "doc_id": "lr_541ae4ff350f0805",
+              "created_at": "2020-01-22T18:48:19+00:00",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "product_id": "B0C71PTXVC",
+              "doc_type": "long_review"
+            },
+            "distance": 1.202725887298584
+          },
+          {
+            "id": "lr_da8b0e4212b87c74",
+            "document": "Review Title: Smells like gasoline! Going back!\nReview Text: First & most offensive: they reek of gasoline so if you are sensitive/allergic to petroleum products like I am you will want to pass on these.  Second: the phone adapter is useless as-is. Mine was not drilled far enough to be able to tighten it into place for my iPhone 12 max. It just slipped & slid all over. Stupid me putting the adapter together first without picking up the binoculars to smell them bc I wasted 15 minutes trying to figure out how to put the adapter together bc it does not come with instructions!  I had to come back here to the website which was a total pain. Third: the tripod is also useless. I would not trust the iOS to hold my $1600 phone nor even a Mattel Barbie for that matter. It’s just inefficient for the job imo.  Third: in order to try to give an honest review I did don gloves & eyewear to check the binoculars out.  They seemed average except for mine seemed to be missing about 10% of the film costing in the lower edge of one of the lenses which would have ruined every video & photograph unplanned to take so for me these are a very huge hard pass.  I expect the accessories that come with the main product to be as good or better than the product I’m buying. Otherwise I would just buy the product as a stand alone.  Sadly, I found a decent pair of binoculars last year with a much better quality phone adapter & tripod, but they had a defect too.  Guess I’m going to have to pay more.  Ugh.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "product_id": "B083NRGZMM",
+              "category_code": "electronics",
+              "doc_id": "lr_da8b0e4212b87c74",
+              "doc_type": "long_review",
+              "created_at": "2022-07-18T22:58:37+00:00",
+              "user_id": "AFKZENTNBQ7A7V7UXW5JJI6UGRYQ"
+            },
+            "distance": 1.224890112876892
+          },
+          {
+            "id": "lr_8c10af525eb3042e",
+            "document": "Review Title: Works well\nReview Text: This adapter works well, does what it's supposed to do. In some items it seems to fit a little loosely, but still works.  Most adapters I have fit loosely in some of my devices.  It is very small, which is fine if it fits well on your wire, then you can leave it there.  It would be nice if it had something attached to it with maybe a ring to hold it onto my wire.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "product_id": "B07YLQBC4B",
+              "user_id": "AHATA6X6MYTC3VNBFJ3WIYVK257A",
+              "created_at": "2019-03-22T14:31:17+00:00",
+              "category_code": "electronics",
+              "doc_id": "lr_8c10af525eb3042e",
+              "is_authoritative": false,
+              "doc_type": "long_review"
+            },
+            "distance": 1.291298747062683
+          },
+          {
+            "id": "lr_c73f0788f58a179e",
+            "document": "Review Title: Didn’t work at all lenses loose/broken.\nReview Text: These didn’t work. Idk if they were damaged in shipping or what, but the lenses were loose or something. I could see half a lens with its edge in the frame and the rest was missing. It looked like it came loose or was broken.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "category_code": "electronics",
+              "doc_type": "long_review",
+              "created_at": "2020-06-20T18:42:29+00:00",
+              "is_authoritative": false,
+              "doc_id": "lr_c73f0788f58a179e",
+              "product_id": "B07N69T6TM",
+              "user_id": "AFKZENTNBQ7A7V7UXW5JJI6UGRYQ"
+            },
+            "distance": 1.301323652267456
+          },
+          {
+            "id": "lr_b37c71204a1ae1f5",
+            "document": "Review Title: 4k adapter cable\nReview Text: Husband needed for his head phone charger - works just as it should.  I will update my review with any updates should new info seem useful.",
+            "metadata": {
+              "product_id": "B07JW7GT7H",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_b37c71204a1ae1f5",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "category_code": "electronics",
+              "created_at": "2022-01-05T22:04:38+00:00",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.3256831169128418
+          },
+          {
+            "id": "lr_37d32daaf36c7b63",
+            "document": "Review Title: Convenient\nReview Text: What a great idea!  My Nook has a micro port, and I had to get my glasses to see which way the connector went in.  Now I don’t even have to look.",
+            "metadata": {
+              "created_at": "2019-06-17T14:12:14+00:00",
+              "doc_id": "lr_37d32daaf36c7b63",
+              "user_id": "AHZ6XMOLEWA67S3TX7IWEXXGWSOA",
+              "source": "amazon_2023/reviews",
+              "doc_type": "long_review",
+              "category_code": "electronics",
+              "product_id": "B076QBXVML",
+              "is_authoritative": false
+            },
+            "distance": 1.3603976964950562
+          },
+          {
+            "id": "lr_52ed9b80a2237d8d",
+            "document": "Review Title: Maeline Micro USB charging cable\nReview Text: Best cables I've ever had fast charging, strong durable cables only bad thing wish they were longer, highly recommended.",
+            "metadata": {
+              "created_at": "2022-06-21T18:22:09+00:00",
+              "user_id": "AFSNGBROR4NUCU6UQCJBB4VEJOPA",
+              "source": "amazon_2023/reviews",
+              "product_id": "B07Q3BBNS8",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "category_code": "electronics",
+              "doc_id": "lr_52ed9b80a2237d8d"
+            },
+            "distance": 1.3660330772399902
+          },
+          {
+            "id": "lr_aba68cda120ade59",
+            "document": "Review Title: not what i was hoping for\nReview Text: my original review of this said i loved it but the more i use them the more i dont love them .. heavy and the keep slipping off my glasses  im probably returning them",
+            "metadata": {
+              "created_at": "2018-07-29T17:08:48+00:00",
+              "is_authoritative": false,
+              "user_id": "AHGAOIZVODNHYMNCBV4DECZH42UQ",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "product_id": "B003U8MTOO",
+              "category_code": "office_products",
+              "doc_id": "lr_aba68cda120ade59"
+            },
+            "distance": 1.3731123208999634
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 4,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Novoflex MFT/LER Adapter Leica R",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:29:44+00:00",
+      "finished_at": "2026-03-19T18:29:44+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B01JMD8CE6",
+            "document": "Title: Novoflex Adapter for Leica R Lenses to Micro Four Thirds Body (MFT/LER)\nDescription: The Novoflex MFT/LER Adapter allows the combining of Leica R lenses with the new Micro Four Thirds cameras. This adapter ensures a highly-precise correction of the flange focal length difference and enables focusing to infinity.\nFeatures: Lens Adapter Leica R lenses to Micro Four Thirds cameras | Adapter Leica R lenses to Micro Four Thirds cameras | Precision Made | Precision engineered to focus at infinity | Stop-down metering and automatic exposure using aperature priority is possible with most cameras | Fits these Micro Four Thirds bodies: Olympus Pen E-P1, E-P2, E-PL1, Panasonic DMC-G1, DMC-G2, DMC-G10, DMC-GH1 and DMC-GF1 | Novoflex: Known worldwide for its distinctive capacities, perfect functionality, timeless design and durability. | One Year Warranty Against Manufacturing Defects\nCategory Path: Electronics > Camera & Photo > Accessories > Lens Accessories > Adapters & Converters",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B01JMD8CE6",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_0029589b60aa29a4",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "seller_id": "sl_0029589b60aa29a4",
+              "doc_id": "pd_electronics_B01JMD8CE6"
+            },
+            "distance": 0.6217153668403625
+          },
+          {
+            "id": "pd_electronics_B001JI2GAE",
+            "document": "Title: HQRP Replacement AC Adapter/Charger Compatible with Sony Mavica MVC-FD85, MVC-FD87, MVC-FD90, MVC-FD95, MVC-FD97 Digital Camera with USA Cord & Euro Plug Adapter\nDescription: Compatible with Sony Mavica MVC-FD85, MVC-FD87, MVC-FD90, MVC-FD95, MVC-FD97 Digital Camera.\nFeatures: HQRP® Replacement AC Adapter with USA Cord & HQRP® Euro Plug Adapter; | Input: 100V-240V AC; Output: DC 8.4V 1.5A; | Safety Features: High Efficiency and Reliability; Automatic Overload cut-off; | Automatic Thermal cut-off; Short circuit and Over Voltage protection; Low Interference & Noise; | 1 Year warranty.\nCategory Path: Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B001JI2GAE",
+              "doc_type": "product_description",
+              "doc_id": "pd_electronics_B001JI2GAE",
+              "seller_id": "sl_8267cc6a0f72d66e",
+              "category_code": "electronics",
+              "brand_id": "br_8267cc6a0f72d66e",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:22+00:00"
+            },
+            "distance": 1.2037984132766724
+          },
+          {
+            "id": "pd_electronics_B096NCPQC2",
+            "document": "Title: Sony MDR-E9LPB Headphone\nDescription: Sony MDR-E9LP. Couplage auriculaire: Intraaural, Style de casque portable: écouteur, Puissance d'entrée maximale: 100 mW. Connectivité: Avec fil, Interface de l'appareil: 3,5 mm (1/8'), Longueur de câble: 1,2 m. Couleur: Black. Poids: 6 g MDR-E9LP headphones with 13.5mm driver unit and high power neodymium magnet which is capable of reproducing rich and powerful bass sound. - 13.5mm driver unit - 300 kJ/m3 neodymium magnet is used to reproduce powerful bass sound\nFeatures: Sony écouteurs E9 noirs\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Headphones & Earbuds > Earbud Headphones",
+            "metadata": {
+              "product_id": "B096NCPQC2",
+              "doc_id": "pd_electronics_B096NCPQC2",
+              "seller_id": "sl_ac5f84077ce93b6b",
+              "brand_id": "br_ac5f84077ce93b6b",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:42:38+00:00"
+            },
+            "distance": 1.231651782989502
+          },
+          {
+            "id": "pd_electronics_B07C655VGH",
+            "document": "Title: MPD Digital RG58U-SO239-SMA-FEMALE-10 RG-58 Jumper/Adapter for UHF Base and Mobile Antennas SMA Female to UHF SO-239 Female Connectors\nDescription: A United States defense standard, often called a military standard, \"MIL-STD\", \"MIL-SPEC\", or (informally) \"\", is used to help achieve standardization objectives by the U.S. Department of Defense. Our Coaxial cable meets applicable DoD requirements for Government use. Standardization is beneficial in achieving interoperability, ensuring products meet certain requirements, commonality, reliability, total cost of ownership, compatibility with logistics systems, and similar defense-related objectives [1]. Defense standards are also used by other non-defense government organizations, technical organizations, and industry. IMPORTANT DETAIL: This listing was created for US Made and Assembled MILSPEC Products. Amazon allows any seller with a \"comparable\" item to list it for sale, with the \"buy it now\" going to the lowest price. MPD Digital could import these items from China for much less and mark them up for sale here. We choose to buy US made Name Brand coaxial cable that is higher quality (and Much more expensive) and make our cables in the USA. Unfortunately we have received calls & feedback from buyers who are dissatisfied after purchasing the cheaper coax on our Amazon catalog listings. Only cable assemblies Made by Kimberly Distribution LLC / MPD Digital are warranted by MPD Digital.\nFeatures: Ultra Low-loss Double Shielded MILSPEC RG-58u Coaxial Cable exceeding all US, NATO and IDF MIL-C-17 Standards - NOT Made in China | Fits Wouxun, Baofeng, Quasheng, Linton etc. Handheld Two-Way Radios with sma \"center pin\" in radio. (NOT for most Yaesu, Icom, Vertex or Alinco) | Allows Base & Mobile Antennas to Connect to Hand-held Antenna Jack | The low loss transmission line can be used in almost any application where handling characteristics, improved shield and low loss is required\nCategory Path: Electronics > Computers & Accessories > Computer Accessories & Peripherals > Computer Cable Adapters > Gender Changers",
+            "metadata": {
+              "brand_id": "br_41b27331ee0f9b0b",
+              "seller_id": "sl_41b27331ee0f9b0b",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B07C655VGH",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "product_id": "B07C655VGH"
+            },
+            "distance": 1.2361444234848022
+          },
+          {
+            "id": "pd_electronics_B07N8F9143",
+            "document": "Title: JacobsParts DC Power Jack Adapter Plug Female Pigtails 5.5mm x 2.1mm 30cm/12in for LED Strip Light, CCTV Security Camera, DVR (2-Pack)\nDescription: Add a female barrel jack to to your device or project. These pigtails have moulded 5.5x2.1mm jacks with black PVC covering the wire. The end is pre-stripped and tinned and is ready to be soldered, connected with terminals, or connected with wire nuts.\nFeatures: Connectors: 5.5x2.1mm Female Barrel, bare wires | Length: 30cm / 12 inches (excluding connector) | Polarity: Center positive, Red (+) / Black (-)\nCategory Path: Electronics > Security & Surveillance > Accessories > Surveillance Camera Cables",
+            "metadata": {
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B07N8F9143",
+              "brand_id": "br_732e65c093ffc49b",
+              "seller_id": "sl_732e65c093ffc49b",
+              "doc_type": "product_description",
+              "product_id": "B07N8F9143",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:54+00:00"
+            },
+            "distance": 1.2445826530456543
+          },
+          {
+            "id": "pd_electronics_B0BPMGTV36",
+            "document": "Title: PHIXERO SATA to USB 3.0 Adapter for 2.5\" SSD/HDD with Protective Case, SATA to USB 5Gbps Support UASP for Samsung/Seagate/WD/SanDisk, USB to SATA Adapter Compatible with PC/Laptop/HD TV/PS5/PS4/Xbox\nFeatures: [Silicone Protective Case] Come with a 2.5” hard drive protective case, which is made of high-resilience silicone, which has the effect of shock absorption and anti-skid. Sata adapter + Protective Case = PSSD | [5Gbps Transfer Speed] This SATA to USB 3.0 adapter supports UASP, which increases the transfer speed by 70%. It also reduces CPU utilization, data latency and latency. | [Work for 2.5\" SSD/HDD] This SATA to USB adapter supports 5V voltage input and output. It can work stably with 2.5 inch hard drives, and is compatible with various brands of hard drives such as Samsung/Seagate/WD/SanDisk. | [Plug and Play] When using this USB to SATA Adapter, there is no need to install any programs; connect the hard drive to USB device, and then start working immediately. Note: Please connect directly with PS5/PS4/Xbox, not through a hub. | [Stable Transmission] This hard drive to usb adapter adopts upgraded intelligent chip technology to ensure smooth and stable transmission process. | [Universal compatibility] USB 3.0 to SATA Ⅲ Adapter, backward compatible with USB 2.0/1.0, SATA Ⅰ/Ⅱ. Compatible with MAC OS/Windows/Linux/android systems. Compatible with PS3/PS4/PS5/XBOX/Ninja V/PC/TV/Tablet/MAC/camera/Mobile Phone with OTG.\nCategory Path: Electronics > Computers & Accessories > Computer Accessories & Peripherals > Cables & Accessories > Cables & Interconnects > SATA Cables",
+            "metadata": {
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "product_id": "B0BPMGTV36",
+              "is_authoritative": true,
+              "seller_id": "sl_2055779a755c5294",
+              "brand_id": "br_2055779a755c5294",
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B0BPMGTV36",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.2474298477172852
+          },
+          {
+            "id": "pd_electronics_B00FVJPZ50",
+            "document": "Title: EiioX HDMI Male to Female 90 Degree Right Angle Adaptor\nCategory Path: Electronics > Home Audio > Home Audio Accessories > Connectors & Adapters",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_ee98a96b59fc3c56",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "product_id": "B00FVJPZ50",
+              "doc_id": "pd_electronics_B00FVJPZ50",
+              "is_authoritative": true
+            },
+            "distance": 1.2693772315979004
+          },
+          {
+            "id": "pd_electronics_B073ZVQD3R",
+            "document": "Title: Newmowa AGR2 Attachment Grip for Sony AGR2 Attachment Grip and Sony DSC-RX100 DSC-RX100M2 DSC-RX100M3 DSC-RX100M4 DSC-RX100M5 Digital Camera\nFeatures: CUSTOM DESIGN:Special ergonomics design and perfect fit Sony RX100 V (RX100M5)/ RX100 IV (RX100M4)/ RX100 III (RX100M3)/ RX100 II (RX100M2)/ RX100 | MATERIAL:Made of high quality environmentally friendly durable ABS and TPR | SMALL and LIHGTWEIGHT | INSTALLATION:Clean the area with alcohol swab and attach the handgrip with 3M adhesive | PACKAGE: 1PCS handgrip\nCategory Path: Electronics > Camera & Photo > Accessories > Digital Camera Accessories > Battery Grips",
+            "metadata": {
+              "category_code": "electronics",
+              "product_id": "B073ZVQD3R",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_id": "pd_electronics_B073ZVQD3R",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_b7e96f275b48cfed"
+            },
+            "distance": 1.2719080448150635
+          },
+          {
+            "id": "pd_electronics_B00UZY3XRS",
+            "document": "Title: SMA Plug Hex Crimp 3pc RG58A, 10-Pack\nDescription: Commercial grade SMA series connector SMA Plug Hex Crimp 3pc RG58A\nFeatures: Hex Crimp | SMA Series Connector | Plug Hex Crimp 3pc\nCategory Path: Electronics > Home Audio > Home Audio Accessories > Distribution",
+            "metadata": {
+              "doc_id": "pd_electronics_B00UZY3XRS",
+              "product_id": "B00UZY3XRS",
+              "seller_id": "sl_fa5a6f3b53402856",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "doc_type": "product_description",
+              "category_code": "electronics"
+            },
+            "distance": 1.2886931896209717
+          },
+          {
+            "id": "pd_electronics_B015IGOK9M",
+            "document": "Title: UGREEN Displayport to DVI Cable DP Male to DVI (24+1) Male Adapter 3FT\nCategory Path: Electronics > Computers & Accessories > Computer Accessories & Peripherals > Cables & Accessories",
+            "metadata": {
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B015IGOK9M",
+              "created_at": "2026-02-16T14:42:38+00:00",
+              "is_authoritative": true,
+              "brand_id": "br_c11ede71187f92bd",
+              "seller_id": "sl_c11ede71187f92bd",
+              "doc_type": "product_description",
+              "product_id": "B015IGOK9M",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.3056504726409912
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 40340,
+    "output_tokens": 447,
+    "total_tokens": 40787,
+    "prompt_eval_count": 40340,
+    "eval_count": 447
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0019",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B01JMD8CE6",
+      "product_id": "B01JMD8CE6"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "The Novoflex MFT/LER Adapter allows the combining of Leica R lenses with the new Micro Four Thirds cameras. This adapter ensures a highly-precise correction of the flange focal length diffe...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B01JMD8CE6",
+          "product_id": "B01JMD8CE6"
+        }
+      }
+    ]
+  }
+}

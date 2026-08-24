@@ -1,0 +1,287 @@
+{
+  "run_id": "92f1704e-15ef-4617-8cb2-1a472b4aac69",
+  "started_at": "2026-03-18T15:45:43+00:00",
+  "finished_at": "2026-03-18T15:46:06+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the product ID and description for the quilt that combines traditional damask and paisley patterns into a modern 100% cotton design with a geometric reverse?",
+  "final_answer": "**Product ID:** `B082CQ4P46`\n\n**Description:**  \nTitle: Lush Decor, Full Queen, Navy Aubree Quilt Paisley Damask Print Pattern Reversible 3 Piece Lightweight Bedding Blanket Bedspread Set  \nDescription: We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern for those who are looking for a more contemporary look.\n\n**Features:**  \n- 100% Cotton  \n- Soft, 100% cotton quilt with a polyester filling - lightweight bedding ideal for summer and spring or layering  \n- Lush Décor Aubree quilt is the ideal, traditional bedding set for a show stopping bedroom decor  \n- Paisley and damask print create a delicate design for a mix of contemporary and modern bedding style  \n- 3 piece full queen quilt set includes a reversible quilt (92 x 88 inches) and two reversible shams (20 x 26 inches) with a diamond pattern on the back  \n- Both quilt and shams are easy to care for and safe to machine wash cold and tumble dry",
+  "reasoning_chunks": [
+    "The user is asking for a product ID and description for a specific quilt with particular characteristics:\n- Traditional damask and paisley patterns\n- Modern 100% cotton design\n- Geometric reverse\n\nThis sounds like a product description search. I should use the chroma_amz_bench_product_descriptions_search function with a query text that captures these key features.\n\nLet me construct a semantic query that includes:\n- damask\n- paisley\n- cotton\n- geometric reverse\n- quilt\n\nI'll search for this in the product descriptions database.",
+    "The first result matches the description perfectly: \"Lush Decor, Full Queen, Navy Aubree Quilt Paisley Damask Print Pattern Reversible 3 Piece Lightweight Bedding Blanket Bedspread Set\" with product_id \"B082CQ4P46\". The description states: \"We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern for those who are looking for a more contemporary look.\"\n\nThis matches the user's query exactly. Let me provide the product ID and description."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for a product ID and description for a specific quilt with particular characteristics:\n- Traditional damask and paisley patterns\n- Modern 100% cotton design\n- Geometric reverse\n\nThis sounds like a product description search. I should use the chroma_amz_bench_product_descriptions_search function with a query text that captures these key features.\n\nLet me construct a semantic query that includes:\n- damask\n- paisley\n- cotton\n- geometric reverse\n- quilt\n\nI'll search for this in the product descriptions database."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"quilt damask paisley cotton geometric reverse\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first result matches the description perfectly: \"Lush Decor, Full Queen, Navy Aubree Quilt Paisley Damask Print Pattern Reversible 3 Piece Lightweight Bedding Blanket Bedspread Set\" with product_id \"B082CQ4P46\". The description states: \"We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern for those who are looking for a more contemporary look.\"\n\nThis matches the user's query exactly. Let me provide the product ID and description."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "**Product ID:** `B082CQ4P46`\n\n**Description:**  \nTitle: Lush Decor, Full Queen, Navy Aubree Quilt Paisley Damask Print Pattern Reversible 3 Piece Lightweight Bedding Blanket Bedspread Set  \nDescription: We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern for those who are looking for a more contemporary look.\n\n**Features:**  \n- 100% Cotton  \n- Soft, 100% cotton quilt with a polyester filling - lightweight bedding ideal for summer and spring or layering  \n- Lush Décor Aubree quilt is the ideal, traditional bedding set for a show stopping bedroom decor  \n- Paisley and damask print create a delicate design for a mix of contemporary and modern bedding style  \n- 3 piece full queen quilt set includes a reversible quilt (92 x 88 inches) and two reversible shams (20 x 26 inches) with a diamond pattern on the back  \n- Both quilt and shams are easy to care for and safe to machine wash cold and tumble dry"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "quilt damask paisley cotton geometric reverse",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:45:49+00:00",
+      "finished_at": "2026-03-18T15:45:49+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B082CQ4P46",
+            "document": "Title: Lush Decor, Full Queen, Navy Aubree Quilt Paisley Damask Print Pattern Reversible 3 Piece Lightweight Bedding Blanket Bedspread Set\nDescription: We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern for those who are looking for a more contemporary look.\nFeatures: 100% Cotton | Soft, 100% cotton quilt with a polyester filling - lightweight bedding ideal for summer and spring or layering. | Lush Décor Aubree quilt is the ideal, traditional bedding set for a show stopping bedroom decor. | Paisley and damask print create a delicate design for a mix of contemporary and modern bedding style. | 3 piece full queen quilt set includes a reversible quilt (92 x 88 inches) and two reversible shams (20 x 26 inches) with a diamond pattern on the back. | Both quilt and shams are easy to care for and safe to machine wash cold and tumble dry.\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B082CQ4P46",
+              "doc_type": "product_description",
+              "seller_id": "sl_e6ff733d023dc502",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "is_authoritative": true,
+              "brand_id": "br_e6ff733d023dc502",
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta",
+              "product_id": "B082CQ4P46"
+            },
+            "distance": 0.7248375415802002
+          },
+          {
+            "id": "pd_home_kitchen_B0C5JLNFGM",
+            "document": "Title: Boho Floral Fitted Sheet for Bedroom,Bright Blossom Bed Sheet Set,Botanical Bedding Set 4 Piece Colorful Flower (1 Fitted Sheet,1 Flat Sheet,2 Pillowcases),Watercolor Queen Size\nDescription: Welcome to Our Store! We have been listening to the opinions of our customers from the reviews, so we developed a new bed sheet set and added flat/Top sheets to meet the needs of more people.Our bedroom decor Sheet look with the Vivid Stylish and Elegant Print Bedding Set. Specifications:  Size: Queen  Set Includes:  2pc Decorative Pillowcases (20” x 30”)  1pc Fitted Sheet (60”x 80” x 16\") , 1PC Flat Sheet 102*90\" Materials: Luxuriously brushed microfiber fabric, synthetic Fabric and Design:  Silky soft brushed microfiber cotton-feel material  Fashion forward inspired 3d print patterned technique Features:  Luxuriously soft feel for a great night sleep with less tossing and turning  Just the right fill to keep you warm in the winter and comfortable in the summer  Built to last with premium fabrics and expert stitching Care Instructions Dry clean preferred. Machine washable, use front loader machine (or top loader without agitator) to avoid tearing, use cold water on gentle cycle, tumble dry low. We promise that we will always devote ourselves to the best customer service in the future, and we provide 100% satisfactory refund service within 30 days!\nFeatures: 💙 SIZE:Queen Size:1 x Fitted Sheet 60*80*16\" + 1 x Flat Sheet 102*90\"+ 2 x Pillowcases 20x30\".A perfect gift for new year's day,valentine's day,the lovers' day,easter sunday,mother's day,father's day,memorial day,halloween,eve of all saints day,all soul's day,veterans day,thanksgiving day,christmas day,retirement gift,wedding anniversary,golden wedding,silver wedding,graduation ceremony,adult ceremony anniversary celebrate,coming-of-age ceremony,school supplies,birthday gift. | ❤️ FABRIC: Our fabrics are made of microfiber hotel luxury high-quality material,and weaved by complicated post-grinding process,ultra soft,breathable and comfortable,which is more thick and soft than other ordinary microfiber. | ❤️ Morden Design&Great Gift:This luxury Aesthetic Sheet Set not only perfect for your own bedroom, guestroom,livingroom,camping,RV,sofa cover but also a great birthday Christmas New Year Gift Idea for boys girls women men teens child boyfriend girlfriend adults. | ❤️ Useful and practical: This sheet set just has 16\" Deep Pockets,no corner straps,is easy to match with your bed mattress.vivid sheets used environmentally friendly Reactive Printing and dyeing process,clear pattern,our fabulous selection of vibrant colors won’t fade after washing and are a beautiful,the colors are warm,rich and vibrant elegant way to update your bedroom. | ❤️ Guarantee:Our specialized in Home Textile and we are contribute to provide the best customer service and product.Our fashion patterns design sheet set collection will create a serene sleeping experience,leaving you feeling refreshed and rejuvenated.If you have any questions,please feel free to contact us,we will help you solve all problems,as long as you contact us.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "brand_id": "br_e97c771385d8585d",
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_e97c771385d8585d",
+              "product_id": "B0C5JLNFGM",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B0C5JLNFGM",
+              "created_at": "2026-02-16T14:43:42+00:00"
+            },
+            "distance": 1.0208638906478882
+          },
+          {
+            "id": "pd_home_kitchen_B07J6TFHSD",
+            "document": "Title: Tache Queen Patchwork Quilt - Ivy - Lightweight Floral Turquoise Blue Aqua Patchwork Queen Size Quilts for Bed Reversible Quilted Coverlet Quilt Queen Size\nFeatures: Cover: 100% Polyester, Filling:50% Cotton,50% Polyester | Soft, light weight and still warm quilts for queen size bed - The quilt set includes a quilted coverlet and two pillow shams, perfect for a queen size quilts for bed | This patchwork quilts queen size coverlet weighs less than most bedding sets. It's light weight makes it a very convenient and affordable alternative to more heavy quilts and comforters sets. Use as a thin spring and summer quilt or layer as a decorative bedspread. | Features a beautiful print patchwork design, with floral and damask geometric Pattern / Floral Reverse Side in shades of Turquoise blue, gold and black, and white | Washing Instructions Dry Clean or Machine Wash Cold Do Not Tumble Dry Use Mild Detergent Do Not Bleach Do Not Iron | Available Sizes King : 106 x 98 Inch, Two Pillow Sham 20 x 36 Inch Queen: 94 x 94 Inch, Two Pillow Shams 20 x 30 Inch\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "product_id": "B07J6TFHSD",
+              "seller_id": "sl_b78280e89228bafc",
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B07J6TFHSD",
+              "brand_id": "br_b78280e89228bafc"
+            },
+            "distance": 1.0358916521072388
+          },
+          {
+            "id": "pd_home_kitchen_B09RL6CQ8L",
+            "document": "Title: SUPERIOR Jacquard Matelasse Fleur De Lis 100% Cotton Medallion 3-Piece Bedspread Set - Twin, Silver\nDescription: Affordable Luxury Linens Superior is excited to expand its elegant line of luxury cotton bedspreads. Dive into a warm and comfortable tranquility with Superior's new woven Matelassé Oversized Medallion solid bedspread. Well-made and finely spun with soft but sturdy 100% cotton, this textured monochrome design gives a whole new look to a classic medallion pattern for the ultimate in luxurious comfort on your bed. The tailored, double-woven, solid color matelassé bedspread has an eye-catching regal medallion pattern with floral imagery and lattice motifs that boasts sophisticated style and old-world charm.  This oversized medallion bedspread will drape over the edge of your bed as it has enough width and length for a beautiful drop on all sides. The extra generous size drapes all the way to the floor and eliminates the need for a bed skirt. The gorgeous medallion pattern will look stunning on your bed, giving a classic finishing touch to your bedding ensemble.  This all-season bedspread is perfect for summer as can be used as a light blanket. Made with highest quality soft premium cotton, this bedspread is durable and feels cozy and warm. The classic stitch pattern pairs easily with your existing décor and is sure to add a new decorative element to your bedroom. This bedding is available in a wide range of beautiful, colorfast and machine washable solids: black, deep sea teal, garnet red, ivory, linen, mandarin orange, navy blue, peach, sage, grey, and white. Heritage We have been manufacturing fine linens for over 40 years. We make everything from sheets, duvets, pillowcases, and bedskirts, to towels and bath robes, to comforters and mattress toppers, and even area rugs. Our wide range of colors, patterns, and price points ensures that every one of our customers will be able to find something they'll love. We are experts in manufacturing high quality textiles and pride ourselves on only producing the finest products.\nFeatures: Cotton | 100% Cotton jacquard Matelasse with 330 GSM weight for a comfortable and cozy feel | Super soft fabric in assorted colors. Durable with extra strong binding on corners to avoid fraying. | Brighten your bedroom with the soft, beautiful medallion pattern and savor the cool, fresh colors of this bedspread for years to come | Twin dimensions: one bedspread: 81 inches wide x 110 inches long. One pillow sham: 20 inches wide x 26 inches long | Machine wash in cold water; delicate cycle, with like colors and mild detergent. Tumble dry on low heat\nCategory Path: Home & Kitchen > Bedding > Bedspreads, Coverlets & Sets",
+            "metadata": {
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B09RL6CQ8L",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_063dcf21f72d017b",
+              "seller_id": "sl_063dcf21f72d017b",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "product_id": "B09RL6CQ8L"
+            },
+            "distance": 1.0394574403762817
+          },
+          {
+            "id": "pd_home_kitchen_B0BHXDMKZ3",
+            "document": "Title: MaiuFun Cotton Bedspread Quilt Sets King Size (96x108 Inch), Retro Red Classical Striped Bohemian Floral Patchwork Patterns, 3-Piece Bedding Coverlet for All Season (1 Quilt + 2 Pillow Shams)\nDescription: MaiuFun Cotton Bedspread Quilt Sets ensuring both good function and comfort, bringing more comfortable and convenient experience. About Product -- Fabric: 100% Cotton, Filled: 100% Cotton Fiber, features soft, cozy, breathable, with good heat preservation, washable and durable, no fading, no shrinkage. -- Craftsmanship: Uniform and fine stitching lines to ensure that it can be washed multiple times without running cotton or deformed, can be directly machine washed. -- Various Colors: Pretty Striped or Floral Patchwork Printed Patterns, choose anyone to meet your beauty expectations.\nFeatures: 【Comfort】Material of both sides: 100% Cotton, Filled: 100% Cotton Fiber, features soft, cozy, breathable, with good heat preservation, washable and durable, no fading, no shrinkage. Uniform and fine stitching lines to ensure that it can be washed multiple times without running cotton or deformed, can be directly machine washed. | 【Unique Design】Retro Striped or Floral Patchwork Printed Patterns. Adopt the new generation of active printing and dyeing technology, environmental protection and comfort, good breathability, perfect for your decoration and home use. | 【Package Included】Quilt Sets King Size: 1X Quilt (96 *108 Inch) + 2 X Matched Pillowcases (20 *36 Inch) | 【Occasions】Used for decoration or warmth. Bedspreads can be used as your primary bedding option in warmer climates or seasons, also great as an extra layer on a comforter or duvet in cold climates or seasons. And the beautiful patterns can increase the vividness of the room. | 【Easy Care】Machine wash separately in cold water. Do not bleach.\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_2381acfaf390377b",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "doc_id": "pd_home_kitchen_B0BHXDMKZ3",
+              "seller_id": "sl_2381acfaf390377b",
+              "is_authoritative": true,
+              "product_id": "B0BHXDMKZ3",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.0494025945663452
+          },
+          {
+            "id": "pd_home_kitchen_B0859KTPQR",
+            "document": "Title: C&F Home Kasbah Paisley Traditional Floral Teal Green Brown Reversible Machine Washable Full/Queen Bedspread Coverlet Full/Queen Green\nDescription: Inspired by Moroccan design, The Kasbah Collection features a moody paisley in a rich, dramatic colorway full of turquoise, chocolate brown and gold.\nFeatures: Relax in the comfort of home with this charming quilt from C&F Home. Crafted of cotton and reversible . Machine washable for easy care. | Lightweight and Breathable for Use in Any Season | Reverses to coordinating green geometric pattern | Luxury Oversized at 90\" x 92\". Prewashed and Pre-shrunk\nCategory Path: Home & Kitchen > Home Décor Products > Window Treatments",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B0859KTPQR",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "product_id": "B0859KTPQR",
+              "seller_id": "sl_221ff7a063dc40af",
+              "brand_id": "br_221ff7a063dc40af",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.0523687601089478
+          },
+          {
+            "id": "pd_home_kitchen_B00GDBLPJK",
+            "document": "Title: Royal Luxury 100% Cotton Flannel Sheet Set, Queen, Burgundy\nDescription: Enjoy the comfort of this Soft and Cozy Flannel Sheet Set, Flannel fabrics are noted for their fuzzy softness, warmth, and durability, and they can be dyed or printed. Thought to have been popularized in Wales in the 17th century, flannel was an all-wool fabric made of woolen or worsted yarns, with a brushed surface and a soft napped finish obscuring its weave. Flannel may be plain woven or twill woven and, today, most flannel fabrics are made of cotton fibers or synthetic rayon fibers that are slightly napped on both sides to resemble the old woolen or worsted yarn weaves. A wide range of flannel weights and textures is available. The fabric weight and quality of the napping affect the warmth and softness of the fabric. Many people prefer flannel bedding during the cold, winter months, but some flannel weights are appropriate in breathability and comfort all year long.\nFeatures: 100% Cotton Soft and Cozy Flannel Sheet Set | Queen Set, 1 Flat Sheet 90” X 102” inch, 1 Fitted Sheet 60” X 80” inch, 2 Pillowcases 20” x 30” inch | Perfect to sleep on cold winter nights | Deep Pocket Sheets for oversized Mattresses | Fully elasticized fitted sheet fits mattress up to 18\" deep\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "doc_id": "pd_home_kitchen_B00GDBLPJK",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "product_id": "B00GDBLPJK",
+              "seller_id": "sl_ad5918d6a4c2a103"
+            },
+            "distance": 1.0586217641830444
+          },
+          {
+            "id": "pd_home_kitchen_B093FYND2X",
+            "document": "Title: THRIVING Indian Mandala Psychedelic Peacock Boho Tapestry for Bedroom Cotton Tapestry Hippie Hippy Wall Hanging Bohemian Room Dorm Decor Bedspread Picnic Sheet Yoga Mat Table Cover Beach Throws\nDescription: Peacock Mandala Cotton Tapestry are The Perfect Home Decor Piece to Create a Bright, Unique (and extra comfy) Space, This Beautiful Mandala Tapestry is Made by Best Quality Cotton Fabric and is Super Soft to The Touch.. You can Place Them in Bed Room, Living Room or Even use Them for Decoration in Your House.The Tapestries Which We Make Are Completely Screen Printed In The Traditional Indian Method And Takes Around A Week To Complete. We NEVER Take The Short Root To Produce Them In Large Numbers In A Very Short Span of Time, Instead of That We Make Sure That We Take all The Time in This World, to Make a Beautiful Product, Even if We Have to Make our Customers Wait for Some Time. Our Tapestries are Printed, Not Quilted or Woven. They are Hippie Indian Tapestries, Thin as Sheet. Good, Tight Power loom Construction With Hemmed edges. Twin Tapestry Size 85 x 55 Inch ( 216 x 139 Cm ) 100% Cotton Fabric\nFeatures: Imported | Fabric :- 100% Cotton | Product Size: Length 85 Inch Width 55 Inch ( 216 x 139 cm) | Red Peacock Feather Mandala Design Hand Screen Printed Twin Tapestry/Wall Hanging | Note: - Package Includes 1 Pcs Tapestry/Wall Hanging Only | Wash Care: - Gentle Hand Wash Separately In Cold Water, Dry In Shade Only | Usage :- Almost any for Home Decor Purpose like- Makes a Great Wall Hanging , Tapestry , Bedsheet, Beach Throw , Sofa Couch, Living Room, Bedrooms, Home Decor, Wall Art, Picnic, Garden, Balcony, Tent, Caravan, Meditation Area, Yoga Mat, Curtain, Room Divider, Perfect gift for Christmas, New Year, Business, Father Day, Mother Day, Sister, Frinds, Some One Etc\nCategory Path: Home & Kitchen > Home Décor Products > Tapestries",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B093FYND2X",
+              "seller_id": "sl_5087a2743271567b",
+              "is_authoritative": true,
+              "brand_id": "br_5087a2743271567b",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "product_id": "B093FYND2X"
+            },
+            "distance": 1.060783863067627
+          },
+          {
+            "id": "pd_home_kitchen_B099N7F83J",
+            "document": "Title: sofani Chervon Stripe Stitched Quilt Bedspreads Set Full/Queen Size(White, 90\"x96\") - Super Soft Lightweight Microfiber Coverlet for Queen Bed - 3 Pieces(Includes 1 Quilt, 2 Shams)\nFeatures: PREMIUM FINE QUALITY: Our quilted bedspreads set was made from 100% Microfiber. Compare other offers, 100GSM pre-washed brushed fabric and 130GSM filling make the quilts more soft and durable; Otherwise it brings more breathable and lightweight feeling than a regular cotton quilt and provides you an unique soft, comfortable and luxurious feeling that help you sleep better. | SIZES & MEASUREMENTS: The quilt set includes one quilt( 90\" x 96\"), two shams( 20\" x 26\") which would fit queen/full size bed. Note: If you want to have the quilt hanging down to both sides of the bed or have an effect shown in the picture, we recommend that you buy a larger quilt or have it on a lower height mattress. | MULTI-PURPOSE USAGE: Perfect quilt coverlet for your bedroom, guest room or vacation room. This quilt suitable for summer, spring, autumn/fall season use. In the winter, you could add a comforter or blanket underneath. It is also easy to move freely with this coverlet when you have night sweats or toss and turn a lot. | EASY CARE: Machine wash separately on gentle cycle with cold water before first use - No shrinkage, No color fading and No unravelling after every washing. Caution: tumble dry at low temperature, steam if needed, DO NOT iron. | WHAT YOU CAN GET: Package includes Sofani 3 pieces white queen size quilt set(1 Quilt & 2 Shams). We offer 30-days return and replacement service & life-time free customer service. If you not satisfied with our products, please contact us immediately with no hesitate.\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "seller_id": "sl_86bee704482323de",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "brand_id": "br_86bee704482323de",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B099N7F83J",
+              "category_code": "home_kitchen",
+              "product_id": "B099N7F83J"
+            },
+            "distance": 1.0619388818740845
+          },
+          {
+            "id": "pd_home_kitchen_B07V6W5V67",
+            "document": "Title: NEWLAKE Quilt Bedspread Sets-European Floral Pattern Reversible Coverlet Set,Queen Size",
+            "metadata": {
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B07V6W5V67",
+              "product_id": "B07V6W5V67",
+              "seller_id": "sl_9b2b95ce9e86aed2",
+              "brand_id": "br_9b2b95ce9e86aed2"
+            },
+            "distance": 1.07720148563385
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 13086,
+    "output_tokens": 543,
+    "total_tokens": 13629,
+    "prompt_eval_count": 13086,
+    "eval_count": 543
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0036",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B082CQ4P46",
+      "product_id": "B082CQ4P46"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "We took very traditional damask and paisley patterns and combined them into one beautiful and interesting 100% cotton quilt with a modern feel. The reverse side features a geometric pattern...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B082CQ4P46",
+          "product_id": "B082CQ4P46"
+        }
+      }
+    ]
+  }
+}

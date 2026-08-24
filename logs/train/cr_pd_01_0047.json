@@ -1,0 +1,287 @@
+{
+  "run_id": "5f4e6985-78ed-45af-8526-aaddbd3b3c52",
+  "started_at": "2026-03-18T15:50:37+00:00",
+  "finished_at": "2026-03-18T15:50:57+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product description matches the quote about the Down Alternative Pillow being luxurious and hypo-allergenic with a micro fiber cover that mimics real down?",
+  "final_answer": "The product description that matches the quote is:\n\n**Product:** Lavish Home Ultra-Soft Down Alternative Pillow-King Size, (Pack of 1), White  \n**Product ID:** B0B18ZD6H2  \n**Description:** \"Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down feathers, keeping you comfortable through every season. Designed for softness and support, this pillow is sure to give you sweet dreams.\"\n\nThis description explicitly mentions the Down Alternative Pillow being luxurious and hypo-allergenic with a micro fiber cover that mimics real down feathers.",
+  "reasoning_chunks": [
+    "The user is asking about a product description that mentions a \"Down Alternative Pillow\" with specific characteristics:\n- Luxurious\n- Hypo-allergenic\n- Micro fiber cover\n- Mimics real down\n\nI need to search for product descriptions that match this query. I should use the chroma_amz_bench_product_descriptions_search function with a query text that captures these key features.\n\nLet me construct a semantic query that includes these keywords: \"Down Alternative Pillow\", \"luxurious\", \"hypo-allergenic\", \"micro fiber cover\", \"mimics real down\"",
+    "The first hit (id: pd_home_kitchen_B0B18ZD6H2) matches the quote exactly:\n\n\"Title: Lavish Home Ultra-Soft Down Alternative Pillow-King Size, (Pack of 1), White\nDescription: Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down feathers, keeping you comfortable through every season. Designed for softness and support, this pillow is sure to give you sweet dreams.\"\n\nThis matches the quote about the Down Alternative Pillow being luxurious and hypo-allergenic with a micro fiber cover that mimics real down.\n\nI should return the product description that matches the quote."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about a product description that mentions a \"Down Alternative Pillow\" with specific characteristics:\n- Luxurious\n- Hypo-allergenic\n- Micro fiber cover\n- Mimics real down\n\nI need to search for product descriptions that match this query. I should use the chroma_amz_bench_product_descriptions_search function with a query text that captures these key features.\n\nLet me construct a semantic query that includes these keywords: \"Down Alternative Pillow\", \"luxurious\", \"hypo-allergenic\", \"micro fiber cover\", \"mimics real down\""
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Down Alternative Pillow luxurious hypo-allergenic micro fiber cover mimics real down\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The first hit (id: pd_home_kitchen_B0B18ZD6H2) matches the quote exactly:\n\n\"Title: Lavish Home Ultra-Soft Down Alternative Pillow-King Size, (Pack of 1), White\nDescription: Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down feathers, keeping you comfortable through every season. Designed for softness and support, this pillow is sure to give you sweet dreams.\"\n\nThis matches the quote about the Down Alternative Pillow being luxurious and hypo-allergenic with a micro fiber cover that mimics real down.\n\nI should return the product description that matches the quote."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description that matches the quote is:\n\n**Product:** Lavish Home Ultra-Soft Down Alternative Pillow-King Size, (Pack of 1), White  \n**Product ID:** B0B18ZD6H2  \n**Description:** \"Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down feathers, keeping you comfortable through every season. Designed for softness and support, this pillow is sure to give you sweet dreams.\"\n\nThis description explicitly mentions the Down Alternative Pillow being luxurious and hypo-allergenic with a micro fiber cover that mimics real down feathers."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Down Alternative Pillow luxurious hypo-allergenic micro fiber cover mimics real down",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:50:43+00:00",
+      "finished_at": "2026-03-18T15:50:43+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B0B18ZD6H2",
+            "document": "Title: Lavish Home Ultra-Soft Down Alternative Pillow-King Size, (Pack of 1), White\nDescription: Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down feathers, keeping you comfortable through every season. Designed for softness and support, this pillow is sure to give you sweet dreams.\nFeatures: 100% Polyester | Imported | Down Alternative Comforter, Size: King | Cover Material: Brushed Micro Fiber 210 Thread Count | Down Alternative: Polyester Fiber Fill | Total Fill Weight: 34 ounces | Dimensions: 20 Inch x 36 Inch\nCategory Path: Home & Kitchen > Bedding > Bed Pillows & Positioners > Bed Pillows",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "product_id": "B0B18ZD6H2",
+              "doc_id": "pd_home_kitchen_B0B18ZD6H2",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_type": "product_description",
+              "seller_id": "sl_ca75fdf5b5c3e426",
+              "category_code": "home_kitchen",
+              "brand_id": "br_ca75fdf5b5c3e426"
+            },
+            "distance": 0.4442398250102997
+          },
+          {
+            "id": "pd_home_kitchen_B09Z3GCSVX",
+            "document": "Title: ART DEMO Reversible Down Alternative Quilted Comforter, Hypoallergenic & Lightweight for Spring, Duvet Insert with Corner Tabs, Twin Size, Black/Grey\nDescription: ABOUT ART DEMO: ART DEMO is born to Craftmanship and Quality. As a leading brand of Home Collection, ART DEMO is committed to providing our customer with best design and service. Its team has over 20 years of experience in manufacturing & developing home decoration which brings experts and artistic knowledge in this industry. ULTRA COMFORT: Our plush microfiberfill Down Alternative Comforter provides you with a heavenly sleeping experience by providing the perfect amount of warmth. Snuggle with this soft, fluffy fiber-filled cloud shaped comforter to indulge in a blissful sleep. HOW TO PREP: This comforter comes compress packed. For optimal use, prep as follow:1. Open the carton package.2. Remove the plastic wrap.3. Fluff the comforter and flatten creases.\nFeatures: Polyester | Ultra soft material brings you a superior comfy and cozy sleeping experience. | Exquisite for all seasons, this comforter provides both great breathability and warmth. | Machines Washable. Save you tons of time and energy! Just toss it in the wash on a permanent press cycle on warm water with like colors. | 4 sewn corner tabs mean you can easily add a duvet cover to this comforter and secure it in place. | Twin size 64 x 88 inch Down alternative lightweight comforter with 250 gsm microfiber material fills.\nCategory Path: Home & Kitchen > Bedding > Duvets & Down Comforters",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_ed7607006008c687",
+              "doc_id": "pd_home_kitchen_B09Z3GCSVX",
+              "product_id": "B09Z3GCSVX",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_ed7607006008c687"
+            },
+            "distance": 0.6582539081573486
+          },
+          {
+            "id": "pd_home_kitchen_B00TDDH5H6",
+            "document": "Title: SleepJoy Memory Foam Pillow, Standard, Beige\nDescription: The Sleep Joy Memory Foam Pillow is made of soft, conforming, high-density memory foam that cradles the head and neck for superior comfort. Allover ventilation and open cell construction allows for greater airflow, which creates a cooler, more hygienic sleeping environment.\nFeatures: 100% Polyester | Made in the USA and Imported | The Sleep Joy Memory Foam Pillow is soft and conforming to provide comfort and relieve pressure points | Memory foam made in the USA with pride and quality craftsmanship, covers made in China | Nano-Tex Coolest Comfort outer cover breathes and wicks away moisture, while inner cover protects and increases the lifespan of the pillow | Allover ventilation and open-cell construction allow for high airflow and moisture control for a cooler, more hygienic sleeping environment | Enhanced with plant-based ingredients for a lower impact on the environment; hypoallergenic\nCategory Path: Home & Kitchen > Bedding > Bed Pillows & Positioners > Bed Pillows",
+            "metadata": {
+              "product_id": "B00TDDH5H6",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_738c393183aee1a0",
+              "doc_id": "pd_home_kitchen_B00TDDH5H6",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.8855993151664734
+          },
+          {
+            "id": "pd_home_kitchen_B08XJLKRJM",
+            "document": "Title: Cozysilk Silk Pillowcase for Orthopedic Sleeping Pillow, Pure Mulberry Silk Pillow Cover for Ergonomic Cervical Pillow, Pillow Case for Contour Memory Foam Pillow (Beige, 21'' × 13'' × 3.9''/2.4'')\nFeatures: Size: 21'' × 13'' × 3.9''/2.4'' (Higher end - 3.9 inches, lower end - 2.4 inches). Hidden zipper closure at the backside is artistic, better fit, and prevents slipping out. Also, you won't feel it. | Minimizes Sleep Crease & Say Goodbye to Bed Head - Cozysilk's exceptionally smooth and cool-to-cheek pure mulberry silk pillowcase allows your skin and hair to glide along the pillow, so the face rests comfortably without placing pressure on creased skin. Unlike cotton, which draws moisture away from your skin and hair, pure silk keeps the hydration of your skin intact, and gives you softer skin and smoother hair over time. | Asthma & Allergy Relief - Cozysilk's mulberry silk is a natural fiber, and its hypoallergenic quality helps to eliminate allergies and asthma, which could be caused by cotton and other synthetic fibers. Odor resistant, proven by the Oeko-Tex certification, which insures that the fabric was constructed without any use of harmful chemicals. | High Quality Craftsmanship & Design - Pure mulberry silk on both side keeps your skin and hair healthy. Perfect gift idea for her and special occasions like Thanksgiving, Christmas or anniversaries. | Easy Care & Durable - Our luxury silk pillow cases can be tossed right into the washing machine without the fear of fading or shrinkage. Machine washed on a gentle cycle in cold water with silk-friendly detergent and air dry.\nCategory Path: Home & Kitchen > Bedding > Bed Pillows & Positioners > Bed Pillows",
+            "metadata": {
+              "product_id": "B08XJLKRJM",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "doc_id": "pd_home_kitchen_B08XJLKRJM",
+              "is_authoritative": true,
+              "brand_id": "br_5b033b4cc61c108d",
+              "seller_id": "sl_5b033b4cc61c108d",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.8872827291488647
+          },
+          {
+            "id": "pd_home_kitchen_B0C5KC2M3R",
+            "document": "Title: Mellanni King Pillow Cases 4 Pack - Iconic Collection Pillowcases - Hotel Luxury, Extra Soft, Cooling Pillow Covers - Envelope Closure - Wrinkle, Fade, Stain Resistant (4 PC King Size 20\"x40\", Black)\nFeatures: Good Housekeeping Best Bedding Award Winner - Tried, tested, & named \"Buttery Budget Buy\" in 2022, Mellanni's Iconic Collection offers unbelievable soft bedding at an affordable price. Treat your hair and skin to the luxurious comfort of our most popular Pillowcases King Size 20\" x 40\". | Temperature Regulating - Moisture-wicking, breathable, & silky to the touch. Mellanni double-brushed microfiber is cozy or cooling, depending on the season. Our lightweight envelope pillowcases are ideal for all sleepers, including those with sensitive skin. | Easy Care Technology - Signature Mellanni Weave is quick drying and more durable than cotton. Stain, shrink, fade, wrinkle, & pill-resistant. Easy to spot clean and machine washable, they're the perfect pillowcases for busy households with kids, pets, and more. | Unparalleled Quality & Construction - Oeko-Tex certified & environmentally friendly. Envelope closure keeps the pillow tucked into case and hidden from view, providing complete protection for your pillow with no inconvenient zippers. Easy on and off. | Mellanni Lifetime Promise - If you are not satisfied with your purchase for any reason at any time, you can return it, no questions asked. We pride ourselves on providing the absolute best customer service in the industry. Buy now with confidence.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Pillowcases",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "product_id": "B0C5KC2M3R",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B0C5KC2M3R",
+              "seller_id": "sl_32f9a44591d5417c",
+              "brand_id": "br_32f9a44591d5417c"
+            },
+            "distance": 0.9072269201278687
+          },
+          {
+            "id": "pd_home_kitchen_B07X5P647F",
+            "document": "Title: Heritage Club Kids and Teen Solid Cloud Fill Comforter Alternative Microfiber – Ultra Soft – Hypoallergenic – All Season Breathable 3 Piece Set, Full, Pink\nDescription: Oh so cozy! The Heritage Club Cloud Fill Comforter Set is sure to be an eye-popping playful addition to your back to child or teen’s décor! Made from durable and ultra-soft microfiber, this comforter set provides a cool, and soft touch for a perfect night’s sleep. The long lasting, vibrant colors of Cloud Fill Comforter Set will provide a pop of color you cannot beat! The simple pleated stitching adds a designer touch, while also keeping the comforter fill in place. This lightweight and wrinkle resistant set is machine washable and worry free. The comforter is perfect for all-season slumber. Keep cool in the spring and summer, and curl up in the fall and winter! The soft pastel work with traditional, contemporary, modern, and glam styles. Bundle up with this ultra-plush set today! Twin and Twin XL sets include a comforter and single sham. Our Full set features a comforter and 2 standard shams.\nFeatures: 100% Polyester | ULTRA SOFT AND COZY – Our ultra-soft and fluffy microfiber alternative comforter is everything you need for a dreamy night’s sleep. With a luxuriously soft and lightweight fill, it is truly an season bedding collection. Enjoy the airy feel of the comforter in the summer, and curl up into warmth in the colder months. | DURABLE CONSTRUCTION – Crafted with care, we create our comforters with box and channel stitching to ensure the fill does not shift while you slumber. The comforter set is fade resistant, wrinkle resistant and crafted from durable microfiber. The easy-care microfiber is machine washable. Just pop it in on gentle cycle with cold water and air dry or tumble dry on low. The bright colors will last through multiple washes! | WHAT IS INSIDE – Twin XL set includes 1 Comforter (66\" x 90\") and 1 sham (20\" x 26\") | Number of pieces: 3\nCategory Path: Home & Kitchen > Bedding > Kids' Bedding > Comforters & Sets > Comforter Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07X5P647F",
+              "product_id": "B07X5P647F",
+              "brand_id": "br_d5938afd6c5c8ed6",
+              "doc_type": "product_description",
+              "seller_id": "sl_d5938afd6c5c8ed6",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:43:26+00:00"
+            },
+            "distance": 0.9254136681556702
+          },
+          {
+            "id": "pd_home_kitchen_B07XY3PBW1",
+            "document": "Title: Mellanni Full Fitted Sheet Only - Iconic Collection Bedding Sheets - Soft & Cooling Sheets with up to 16 inch Deep Pocket - All Around Elastic - Wrinkle, Fade, Stain Resistant - 1 PC (Full, Spa Blue)\nDescription: Fitted Sheet - Super Silky Soft - Highest Quality 100% Brushed Microfiber BeddingWrinkle, Fade, Stain Resistant - Deep Pocket Luxury Fitted SheetBest For Bedroom, Guest Room, Childrens Room, RV, Vacation Home, Bed in a Bag Addition Mellanni Fine Linens wraps you in elegance, luxury and comfort. Indulge in silky soft, 100% brushed microfiber carefully crafted in every detail Here’s What A Few Of Our Raving Fans Are Saying“Softest Sheets Ever!” “Best sheets I've ever slept on” “Best customer service on Amazon, Period” “Beats any other product” Microfiber sheets are breathable, keep moisture away. Comes in Twin, Twin XL, Full, Queen, King and California King.Perfect for adults, kids, toddler, teen girls and boys. These luxuries fitted sheet stay fresh, cool during hot nights and warm in cold nights - leaving you and your family rested and ready for a new day. Extremely soft and comfortable! Mellanni Lifetime Promise - Mellanni is a different kind of company that prides itself on providing the absolute best customer service in the industry. If you are not satisfied with your purchase at any point and for any reason, you can return it with no questions asked. That's the Mellanni Promise (in fact, you don't even have to send back the product)\nFeatures: Good Housekeeping Best Bedding Award Winner - Tried, tested, & named \"Buttery Budget Buy\" in 2022, Mellanni's Iconic Collection offers unbelievable soft bedding at an affordable price. Enhance your bed with the luxurious comfort of our most popular Fitted Sheet Full Size 54\" x 75\". | Temperature Regulating - Moisture-wicking, breathable, & silky to the touch. Mellanni double-brushed microfiber is cozy or cooling, depending on the season. Our lightweight fitted sheet is ideal for all sleepers, including those with sensitive skin. | Easy Care Technology - Signature Mellanni Weave is quick drying and more durable than cotton. Stain, shrink, fade, wrinkle, & pill-resistant. Easy to spot clean and machine washable, it's the perfect fitted sheet for busy households with kids, pets, and more. | Unparalleled Quality & Construction - Oeko-Tex certified & environmentally friendly. Our fitted sheets feature deep pockets that fit mattresses up to 16\" deep. All-around, sewn-in elastic for easy on & off, with a snug fit to stay in place while you sleep. | Mellanni Lifetime Promise - If you are not satisfied with your purchase for any reason at any time, you can return it, no questions asked. We pride ourselves on providing the absolute best customer service in the industry. Buy now with confidence.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Fitted Sheets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07XY3PBW1",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "brand_id": "br_32f9a44591d5417c",
+              "doc_type": "product_description",
+              "seller_id": "sl_32f9a44591d5417c",
+              "category_code": "home_kitchen",
+              "product_id": "B07XY3PBW1"
+            },
+            "distance": 0.9337195158004761
+          },
+          {
+            "id": "pd_home_kitchen_B0893C3QRM",
+            "document": "Title: Kiuree Farmhouse Decorative Throw Pillow Covers 18x18 inch Cute Faux Stripe Leather Accent Pillow for Couch Boho Modern Decor Pillow (Coffee)\nDescription: Kiuree is a creative brand in home decor industry to make your life more colorful. Classic bold stripe in black and white become a dramatic neutral, making it easy to mix and match with solids and prints. Clean, structured lines add a touch of simplicity to your outdoor style with these farmhouse pillow covers. The trendy design makes it a cute and classic accent to any type of decor – from contemporary to rustic to farmhouse. Feature: ★Material：90% cotton+10% faux leather ★Double-Side Stripe Design ★Double Stitched and Serged in all hems ★Cotton yarn-dyed fabric, not printed stripe. ★Invisible zipper Please Note ★Only Pillow Cover, Not including pillow insert ★Washing tip: Wash it with cold water and let it air dry ★The color may vary slightly because of different screens display ★May have 1-2 cm deviation because of handmade Reasonable price Add finishing touch to any room with these high end quality pillow covers and easily establish the minimal and fashion feel while you don't need breaking the bank account\nFeatures: Material & Package: Medium Weight Cotton with Faux Leather Accent, 18x18 inch couch pillows for living room. (Please note: Only Pillow Cover, no filler) | Minimalist & Class: Brighten the your home with this Leather Striped Pillow Cover. Brown leather in bold hues form the central band – make a cute style for this stripe throw pillow cover. | Mix & Match: Classic bold stripe in black and white become a dramatic neutral, making it easy to mix and match with solids and prints. Clean, structured lines add a touch of simplicity to your outdoor style with these farmhouse pillow covers. The trendy design makes it a cute and classic accent to any type of decor – from contemporary to rustic to farmhouse. | High Crafted : Our cushion pillow case made with double stitching to avoid fraying and ripping. And the zipper is strengthened. It will be more durable. Each pillow cover made with premium quality, handcrafted with premium polyester fabrics that resist weather and fading in sunlight. 100% safe materials, Please feel free to purchase | Modern Home Decor: This boho throw pillow is top quality scandinavian home decor for your sweet home. Can be used in your living room or in the bedroom. brings a designer touch to your home decoration. The perfect collaboration of decorative throw covers for living rooms, bedrooms, nurseries, or even commercial use in hotels, lobbies, spas, or doctor’s offices, indoor & outdoor, etc. Leather throw pillow will last you many fun occasions and seasons to come.\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B0893C3QRM",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "product_id": "B0893C3QRM",
+              "seller_id": "sl_735d55df2638ab16",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "brand_id": "br_735d55df2638ab16",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description"
+            },
+            "distance": 0.9368873834609985
+          },
+          {
+            "id": "pd_home_kitchen_B06WWC8KMR",
+            "document": "Title: 100% Silk Pillowcase Queen Size Pillow Case Cover with Hidden Zipper pattern9\nDescription: Townssilks 16mm silk pillowcases with natural white polyester satin backside are cheap enough for buyers even compared with polyester pillowcase. Backside is not for sleeping,so we figure out this kind of pillowcase to meet buyers expectation.Silk Care:We will put one card of washing guide in the each pillowcase we sold.You could follow that.\nFeatures: Silk | 100% pure mulberry silk both sides,zipper closure. | competitive price with good quality. | Silk benifts:anti aging,good for skin,hypoallergenic,hair protection. | SIZE-20 x 30 inches (51 cm x 76 cm), fits most QUEEN size pillows.Hidden zipper closure at the side to prevent slipping. | Silk care: Machine-washable in lukewarm water on most gentle cycle available. Hang to Dry. Cool Iron. Do Not Bleach. Can Also Be Dry Cleaned.\nCategory Path: Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers > Throw Pillow Covers",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B06WWC8KMR",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "seller_id": "sl_af6d55234396d2ee",
+              "is_authoritative": true,
+              "brand_id": "br_af6d55234396d2ee",
+              "doc_type": "product_description",
+              "product_id": "B06WWC8KMR"
+            },
+            "distance": 0.9393179416656494
+          },
+          {
+            "id": "pd_home_kitchen_B0B4B8V6MQ",
+            "document": "Title: BHT Premium Microfiber Bed Sheet Set - Super Soft 1800 Thread Count Lightweight & Cooling Luxury Sheets with 16” Deep Pockets (Classic Blue, King)\nFeatures: SOFT & COOL: The extra-soft, lightweight microfiber keeps you cool by allowing air to circulate and move freely through the fabric while you rest. | SET INCLUDES: 1 Fitted Sheet (78 in x 80 in + 14in), 1 Flat Sheet (105 in x 102 in), and 2 Pillow Covers (20 in x 30 in). | COMFORTABLE & DURABLE: Made with excellent workmanship using the premium quality, 1800 thread count microfiber which is fade-, shrink- and wrinkle-resistant. | EASY CARE: Machine wash in cold water with similar colors. Tumble dry low. Do not bleach. | NO-HASSLE RETURNS: If you are not 100% satisfied with our products, feel free to return them. Or you can contact us via Amazon to give us an opportunity to make it right. | GOOD TO KNOW: Actual product’s color or shade may be slightly different than what you see on your screen because images may be impacted by your screen settings, display calibration or ambient lighting.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta",
+              "product_id": "B0B4B8V6MQ",
+              "doc_id": "pd_home_kitchen_B0B4B8V6MQ",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_266dd6450e729e0f",
+              "seller_id": "sl_266dd6450e729e0f"
+            },
+            "distance": 0.9540523290634155
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 13097,
+    "output_tokens": 478,
+    "total_tokens": 13575,
+    "prompt_eval_count": 13097,
+    "eval_count": 478
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0047",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B0B18ZD6H2",
+      "product_id": "B0B18ZD6H2"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Luxurious and hypo-allergenic, the Down Alternative Pillow will give you a comfortable nights sleep. The micro fiber cover is soft to the touch and the fiber fill works just like real down...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B0B18ZD6H2",
+          "product_id": "B0B18ZD6H2"
+        }
+      }
+    ]
+  }
+}

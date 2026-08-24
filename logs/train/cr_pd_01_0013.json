@@ -1,0 +1,288 @@
+{
+  "run_id": "eab29be3-f7c2-4f9b-b4a4-31c6341a1df1",
+  "started_at": "2026-03-18T15:37:13+00:00",
+  "finished_at": "2026-03-18T15:37:39+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the product ID and doc ID for the Fireproof Filing Box with Handle described in the office products category?",
+  "final_answer": "The product ID and doc ID for the Fireproof Filing Box with Handle in the office products category are:\n\n- **Product ID**: `B09W34PR4Z`\n- **Doc ID**: `pd_office_products_B09W34PR4Z`\n\nThis product is titled \"Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office\" and is categorized under Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes.",
+  "reasoning_chunks": [
+    "The user is asking for the product ID and doc ID for a \"Fireproof Filing Box with Handle\" in the office products category. I need to search for this product in the office products catalog.\n\nLooking at the available tools, I can see there's a `sql_catalog_office_products_lookup` function that can search office products catalog attributes. This function takes parameters like product_id, category_code, category_path, category_rank, title_in_category, and created_at.\n\nHowever, I don't have the product_id or other specific filters. The user is asking me to find a specific product by its name \"Fireproof Filing Box with Handle\". \n\nLooking at the function parameters, I see `title_in_category` which might be the product title. But I don't have a direct way to search by title. Let me check if there are other search functions.\n\nI also see `chroma_amz_bench_product_descriptions_search` which is for semantic/metadata retrieval over long-form product description documents. This might be more appropriate for finding a product by its description/name.\n\nLet me try using the semantic search function first to find the product description for \"Fireproof Filing Box with Handle\" in the office products category.\n\nActually, looking more carefully at the tools:\n- `sql_catalog_office_products_lookup` - for catalog attributes (category_path, category_rank, title_in_category)\n- `chroma_amz_bench_product_descriptions_search` - for semantic/metadata retrieval over long-form product description documents\n\nThe user is asking for product ID and doc ID. The doc ID would likely come from the product descriptions search, and the product ID would come from the catalog lookup.\n\nLet me start with the semantic search for product descriptions to find the Fireproof Filing Box with Handle. I'll use the office products category if possible, but I'm not sure what the category_code would be for office products.\n\nActually, let me try the semantic search first without specifying a category_code to see if I can find the product.",
+    "The search returned a product description for \"Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office\" which matches the description of a \"Fireproof Filing Box with Handle\" in the office products category.\n\nFrom the metadata of the first hit:\n- product_id: \"B09W34PR4Z\"\n- doc_id: \"pd_office_products_B09W34PR4Z\"\n\nThis appears to be the correct product. Let me provide this answer."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for the product ID and doc ID for a \"Fireproof Filing Box with Handle\" in the office products category. I need to search for this product in the office products catalog.\n\nLooking at the available tools, I can see there's a `sql_catalog_office_products_lookup` function that can search office products catalog attributes. This function takes parameters like product_id, category_code, category_path, category_rank, title_in_category, and created_at.\n\nHowever, I don't have the product_id or other specific filters. The user is asking me to find a specific product by its name \"Fireproof Filing Box with Handle\". \n\nLooking at the function parameters, I see `title_in_category` which might be the product title. But I don't have a direct way to search by title. Let me check if there are other search functions.\n\nI also see `chroma_amz_bench_product_descriptions_search` which is for semantic/metadata retrieval over long-form product description documents. This might be more appropriate for finding a product by its description/name.\n\nLet me try using the semantic search function first to find the product description for \"Fireproof Filing Box with Handle\" in the office products category.\n\nActually, looking more carefully at the tools:\n- `sql_catalog_office_products_lookup` - for catalog attributes (category_path, category_rank, title_in_category)\n- `chroma_amz_bench_product_descriptions_search` - for semantic/metadata retrieval over long-form product description documents\n\nThe user is asking for product ID and doc ID. The doc ID would likely come from the product descriptions search, and the product ID would come from the catalog lookup.\n\nLet me start with the semantic search for product descriptions to find the Fireproof Filing Box with Handle. I'll use the office products category if possible, but I'm not sure what the category_code would be for office products.\n\nActually, let me try the semantic search first without specifying a category_code to see if I can find the product."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Fireproof Filing Box with Handle\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The search returned a product description for \"Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office\" which matches the description of a \"Fireproof Filing Box with Handle\" in the office products category.\n\nFrom the metadata of the first hit:\n- product_id: \"B09W34PR4Z\"\n- doc_id: \"pd_office_products_B09W34PR4Z\"\n\nThis appears to be the correct product. Let me provide this answer."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product ID and doc ID for the Fireproof Filing Box with Handle in the office products category are:\n\n- **Product ID**: `B09W34PR4Z`\n- **Doc ID**: `pd_office_products_B09W34PR4Z`\n\nThis product is titled \"Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office\" and is categorized under Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Fireproof Filing Box with Handle",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:37:29+00:00",
+      "finished_at": "2026-03-18T15:37:29+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B09W34PR4Z",
+            "document": "Title: Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office\nFeatures: Fireproof & Water-resistant - The fireproof lock box is made of Silicone rubber fiberglass cloth, which can withstand flames up to 2000°F and has good water resistance. It is an ideal solution to protect your important credentials and files from fire and theft. | Ensure Safety - We adopt the same security scheme as the suitcase and protect your important documents from theft through a code lock and double zippers. The password lock manual is placed in the file box. In addition, we send an electronic file instruction to each buyer, please pay attention to checking the mailbox! | Large Capacity - The size of the file box is 15.55\" x 12.2\" x 10\", which can easily store legal/letter size or other types of files. Four mesh pockets on the side can hold cables, U disk, keys, mice, and other small items. It will be a good helper to protect your valuable documents. Folders not included | Reflective Strip & Transparent Card Slot - The reflective strip on the front of the box allows you to quickly find it at night. The transparent card slot can be used to put labels, which is convenient for you to better screen and classify documents. | Portable & Foldable - Two soft rubber handles on the side have a comfortable feel and make it easy to transfer file boxes around your home or office. The space-saving foldable design allows you to store it freely when not in use.\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "category_code": "office_products",
+              "product_id": "B09W34PR4Z",
+              "is_authoritative": true,
+              "brand_id": "br_c3cb98293e0182be",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_type": "product_description",
+              "seller_id": "sl_c3cb98293e0182be",
+              "doc_id": "pd_office_products_B09W34PR4Z"
+            },
+            "distance": 0.7348747253417969
+          },
+          {
+            "id": "pd_office_products_B00FUASB5Q",
+            "document": "Title: Sterilite 18719004 Portable File Box4\nDescription: 18719004 Features: -File box. -Portable. -Designed for letter sized hanging file folders. -Comes with carrying handle for easy transport. -Handle folds flush when not in use. Box Material: -Plastic. Item: -File Boxes. Color: -Black. Count:. Dimensions: Overall Product Weight: -2.75 lbs. Overall Depth - Front to Back: -15\". Overall Width - Side to Side: -10.88\". Overall Height - Top to Bottom: -11.5\".\nFeatures: File box ,pack of 1 | Portable | Carrying handle for easy transport | Handle folds flush when not in use | Designed for letter sized hanging file folders\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "doc_id": "pd_office_products_B00FUASB5Q",
+              "seller_id": "sl_c970b763a2570f5a",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "brand_id": "br_c970b763a2570f5a",
+              "product_id": "B00FUASB5Q",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true
+            },
+            "distance": 1.0778788328170776
+          },
+          {
+            "id": "pd_office_products_B0921DBXF8",
+            "document": "Title: New-Height 3-inch Wide,110 Yards, Heavy Duty 2.0 mil Packaging Tape, Yellow Color, 4 Rolls, Ultra Strong, Designed for Packing, Shipping and Mailing, Guaranteed to Stay Sealed, 3 Inch Core\nFeatures: Guaranteed to Stay Sealed (If your box does not stay sealed, We will refund the purchase price of this tape. Proof of purchase required. | Provides excellent holding power for heavy-duty packaging and shipping | Strong seal on all box types, including harder-to-stick-to 100% recycled boxes | Strong, durable solvent-free hot melt adhesive seals and protects | Release coating makes unwind easy. Resists slivering, splitting and tearing.\nCategory Path: Office Products > Office & School Supplies > Envelopes, Mailers & Shipping Supplies > Packing Materials > Packing Tape",
+            "metadata": {
+              "product_id": "B0921DBXF8",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "seller_id": "sl_cc2440f7386c60d5",
+              "doc_id": "pd_office_products_B0921DBXF8",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "brand_id": "br_cc2440f7386c60d5"
+            },
+            "distance": 1.12349271774292
+          },
+          {
+            "id": "pd_office_products_B09RTM1TG2",
+            "document": "Title: Secure Seal - 8x6x4 Pack of 50 Corrugated Cardboard Packing Shipping Mailing Moving Carton Boxes\nDescription: Quality standard strength industrial Corrugated Boxes. ;Manufactured from 200#/ECT-32 kraft corrugated. ;Corrugated boxes are recyclable. Corrugated cardboard that provides maximum protection during shipment and ensures your products arrive safely to your customers.\nFeatures: 50 Boxes of 8x6x4 / 200# 32 ECT | Sizing: Listed in Length x Width x Height format in Inches that are interior dimensions of the usable box space. | Superior Quality and Design: All our shipping boxes are sturdy enough for packing, shipping and storing small items and lightweight fragile items. Proudly made and manufactured in the USA | Practical Easy Use: Easy set up makes for a simple and organized moving, packing, or shipping. All shipping box are shipped flattened for easy storage, and they are easy to fold and assemble with tape of your choice. | Secure Seal Packaging: Secure Seal delivers you a stronger, lightweight box that folds together fast and stands up to everything you need it to. We provide a huge variety of boxes with wholesale savings.\nCategory Path: Office Products > Office & School Supplies > Envelopes, Mailers & Shipping Supplies > Mailers > Box Mailers",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B09RTM1TG2",
+              "category_code": "office_products",
+              "seller_id": "sl_aafe69071de430c7",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_type": "product_description",
+              "product_id": "B09RTM1TG2",
+              "brand_id": "br_aafe69071de430c7",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1475446224212646
+          },
+          {
+            "id": "pd_office_products_B0721H5ZKZ",
+            "document": "Title: KODAMAA Stylish Leatherette Paper Storage Box with 6 Inside Pockets for Office File, Jewelry, CD, Bill, Photo Organizing (Silvery)\nDescription: Kodamaa stylish storage box keeps your jewelry and photos tidy and organized 1.Super leatherette paper material, waterproof, easy to clean, and completely odorless. Keeps your desk, bookcase look tidy and organized. 2.The quality is superior, reasonable price, will create a happy experience for you. 3.Provide you with an organized and relaxed environment. Material Type: Leatherette Paper(outside), Art Paper(inside) Color: Black, Red, Orange, Silvery, Purple Box Size: 8.66” L x 6.3\" W x 2.48\" H\nFeatures: EXQUISITE BOXES FOR PRECIOUS ITEMS: Create the perfect storage box for your memories，home jewelry decoration，business use and storing important papers or documents. | ORDERLY CLASSIFICATION: The six multi-purpose inside storage pockets make your precious items organized and securely. Specially designed to sort out your photos, bills, CDs at your fingertips. Perfect for Thanksgiving Day and Christmas Day gift packing. | ELEGASUPERIOR DURABILITY: Super-durable leatherette paper material provides waterproof and tear-resistant performance. NT APPEARANCE: It is in five different beautiful and elegant colors and can easily be personalized. The boxes are also ornaments on your dresser and office desk. | SUPERIOR DURABILITY: Super-durable leatherette paper material provides waterproof and tear-resistant performance. | 100% NO RISK MONEY-BACK GUARANTEE: If you are not satisfied with the purchase for any reason, we will provide perfect after-sale service to you.\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "seller_id": "sl_9b398b397691fd34",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "product_id": "B0721H5ZKZ",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "brand_id": "br_9b398b397691fd34",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B0721H5ZKZ",
+              "category_code": "office_products"
+            },
+            "distance": 1.1562737226486206
+          },
+          {
+            "id": "pd_home_kitchen_B07PKRMY8M",
+            "document": "Title: Alpine Industries Wooden Bamboo Rectangular Tissue Box Cover - Eco Friendly Pull Holder/Dispenser - Decorative Organizer for Bathroom, Office Desk & Car (Espresso)\nFeatures: HIGH-QUALITY CONSTRUCTION. The Alpine Industries Tissue Box Cover is made using high-quality bamboo to provide long-term durability and use. Although lighter than oak, bamboo is harder than maple and won’t easily crack or splinter. | ECO-FRIENDLY BAMBOO. A natural alternative to wood, bamboo is a sustainable material that is resistant to moisture. Furthermore, it doesn’t contain any chemicals. | ATTRACTIVE DESIGN. An ideal solution for hiding unsightly tissue boxes, the Alpine Cover will add a natural, modern addition to any interior setting. It’s superbly crafted in dark, rich espresso or natural wood grain finishes to suit your taste. | EASY TO REFILL. When the box of tissues are empty and you need to restock, it couldn’t be easier. The Tissue Box Cover is outfitted with a slide-out bottom, allowing you to easily open it up, replace with a new box of tissues, and close it back up again. | PERFECT SIZE. Measuring 4.5\" H x 10.5\" W x 6\" D in size, the Bamboo Tissue Box Cover features a rectangular shape which accommodates all popular tissue boxes and can be conveniently placed in any room in your home of office.\nCategory Path: Home & Kitchen > Bath > Bathroom Accessories > Holders & Dispensers > Tissue Holders",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "brand_id": "br_879a85534cf3b93a",
+              "seller_id": "sl_879a85534cf3b93a",
+              "product_id": "B07PKRMY8M",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B07PKRMY8M"
+            },
+            "distance": 1.1621030569076538
+          },
+          {
+            "id": "pd_office_products_B003TLNHOS",
+            "document": "Title: cargo Naturals Dual File Box, Red Spice, 10-3/4 by 15-1/2 by 12-1/2-Inch\nDescription: Cargo Naturals, the authentic home and office organization collection, includes a broad range of filing and storage products in five signature colors. Practical and Stylish. Organize easily and neatly. Strong and durable riveted fiberboard construction. Metal trim accents also add stability. 100-percent paw fiberboard and recyclable.\nFeatures: Stylish, sturdy, stackable. Store neatly & easily. | Letter or legal hanging file, or big storage box. | Durable and protective acid free fiberboard. | Decorative metal trim and corners add stability. | Metal trimmed handles for portability.\nCategory Path: Office Products > Office & School Supplies > Office Storage Supplies > Storage File Boxes",
+            "metadata": {
+              "seller_id": "sl_e0d6ae5cf2a2d0c1",
+              "doc_id": "pd_office_products_B003TLNHOS",
+              "product_id": "B003TLNHOS",
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "brand_id": "br_e0d6ae5cf2a2d0c1",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.179795265197754
+          },
+          {
+            "id": "pd_office_products_B077BTTK6K",
+            "document": "Title: Boxes Fast Shipping Boxes Double Wall 12\"L x 12\"W x 6\"H, 15-Pack | Corrugated Cardboard Box for Packing, Moving and Storage\nDescription: 12 x 12 x 6\" Double Wall Boxes. Twice the protection of a standard carton. Boxes are manufactured from heavy-duty 275# D.W. /ECT-48 kraft corrugated. Heavy-duty construction provides greater protection and stacking strength. Corrugated boxes are reusable and recyclable. Cartons are sold in bundle quantities and ship flat to save on storage space and shipping. Proudly made in the USA\nFeatures: Heavy Duty Shipping Boxes - Holds up to 65 lbs (pounds), 32 lb (pound) edge crush tested, certified and tested to meet all single wall box storage, mailing, and freight requirements | Perfect Shipping Supplies - Designed to fit clothing, books, household, kitchen, garage, basement, office supplies and other personal items for moving, shipping, storage, or small business packaging | 15 Pack Bulk Box Value Bundle - Manufactured from Boxes Fast and brand new | Extra Large, Large, Medium and Small Size Boxes - Made of unprinted cardboard, single-layer corrugated boxes are lightweight and sturdy, perfect for house files, business file and personal household items | 100% Recyclable and Reusable - Simple materials, excellent performance; Made in the USA\nCategory Path: Office Products > Office & School Supplies > Envelopes, Mailers & Shipping Supplies > Mailers > Box Mailers",
+            "metadata": {
+              "product_id": "B077BTTK6K",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_id": "pd_office_products_B077BTTK6K",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_a2bba595b95167bd",
+              "doc_type": "product_description",
+              "brand_id": "br_a2bba595b95167bd"
+            },
+            "distance": 1.1897252798080444
+          },
+          {
+            "id": "pd_office_products_B0035NQ8IC",
+            "document": "Title: Universal Self-Adhesive File Folder Labels\nDescription: Print from a laser printer for a professional-looking filing system. Apply quickly and easily. Permanent adhesive keeps labels in place. Use for labeling and color-coding files. Label Size - text: 9/16 x 3 7/16 Label Color(s): White Border Color(s): N/A Design: N/A.Unit of Measure : Pack\nFeatures: Sold as 248/Pack. | Apply quickly and easily. | Permanent adhesive keeps labels in place. | Use for labeling and color-coding files.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > File Folder Labels",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B0035NQ8IC",
+              "seller_id": "sl_da5f51a102d85541",
+              "brand_id": "br_da5f51a102d85541",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "product_id": "B0035NQ8IC"
+            },
+            "distance": 1.1958346366882324
+          },
+          {
+            "id": "pd_office_products_B003H8Y9MM",
+            "document": "Title: Avery 11137 Laser/Inkjet Hanging File Folder Inserts, 1/3 Tab, 3 1/2, White, 100/Pack\nDescription: Label your hanging file folders with these tab inserts. The white background makes text jump out, resulting in clearly readable labels for your files. Customize these inserts by hand or with your printer using free templates from Avery Design & Print. The tabs are also designed for use with a typewriter. The side-by-side design allows for printing on both sides. Finding the right hanging file folder will be so easy, it'll make your filing cabinet seem like an oasis of organization.\nFeatures: Sold as 100/PK. | Create titles instantly for your hanging file folder from your computer. Side-by-side folding design allows printing on both sides of the insert, making it easier to identify and retrieve important information. | Easy to customize with free templates from Avery Design & Print. | Handwrite or print inserts.\nCategory Path: Office Products > Office & School Supplies > Filing Products > Folders > Hanging Folders & Interior Folders",
+            "metadata": {
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "seller_id": "sl_a17cc5331ec70891",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "product_id": "B003H8Y9MM",
+              "doc_id": "pd_office_products_B003H8Y9MM",
+              "brand_id": "br_a17cc5331ec70891"
+            },
+            "distance": 1.2192281484603882
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 11895,
+    "output_tokens": 702,
+    "total_tokens": 12597,
+    "prompt_eval_count": 11895,
+    "eval_count": 702
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0013",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "office_products",
+    "expected_answer": {
+      "doc_id": "pd_office_products_B09W34PR4Z",
+      "product_id": "B09W34PR4Z"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Grarg File Box with Lock, Fireproof Filing Box Document Storage Organizer for Hanging Letter/Legal File Folder, Portable File Cabinet with Handle for Home Office Features: Fireproof...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B09W34PR4Z",
+          "product_id": "B09W34PR4Z"
+        }
+      }
+    ]
+  }
+}

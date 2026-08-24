@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/evaluation_manifest_v3.schema.json",
+  "benchmark_version": "v3",
+  "description": "Portable train/test/OOD evaluation interface; OOD has no agent logs.",
+  "provenance": "Frozen authoritative final-v3 interface; integrity is anchored by the SHA-256 entries below.",
+  "in_domain_unassigned_instance_ids": [
+    "cr_pd_mh2_01_0008",
+    "cr_pd_mh3_01_0002",
+    "cr_pd_mh3_01_0005",
+    "cr_pd_mh4_01_0002",
+    "cr_pd_mh4_01_0008",
+    "cr_pd_mh4_01_0009",
+    "cr_pd_mh4_01_0012",
+    "cr_pd_mh5_01_0004",
+    "cr_pd_mh5_01_0005",
+    "cr_pd_mh5_01_0012",
+    "mh2_03_0003",
+    "mh2_03_0005",
+    "mh2_05_0006",
+    "mh3_02_0006",
+    "mh3_02_0007",
+    "mh3_02_0008",
+    "mh3_03_0010",
+    "mh4_02_0001",
+    "mh4_02_0005",
+    "mh4_02_0008",
+    "sa_07_0006"
+  ],
+  "in_domain_unassigned_records": 21,
+  "layout_version": 2,
+  "log_layout": {
+    "test": "logs/test/{instance_id}.json",
+    "test_ood": null,
+    "train": "logs/train/{instance_id}.json"
+  },
+  "split_counts": {
+    "test": 130,
+    "test_ood": 200,
+    "train": 334
+  },
+  "split_files": [
+    {
+      "path": "data/evaluation/train_v3.jsonl",
+      "records": 334,
+      "sha256": "c75ecf4bfef1891f376834299607d8f2b3a971d6e3670262aede7012292ceffa"
+    },
+    {
+      "path": "data/evaluation/test_v3.jsonl",
+      "records": 130,
+      "sha256": "52162d9676d1499c8334da30a00fc37c5421c6583b9c120cddda0b5e6af66bfd"
+    },
+    {
+      "path": "data/evaluation/test_ood_v3.jsonl",
+      "records": 200,
+      "sha256": "270d0fad102965c489f2020a197776a1d77fcd7c2dffef13876955eb125a95f6"
+    }
+  ],
+  "task_files": [
+    {
+      "path": "data/tasks/in_domain/sql_chains_v3.jsonl",
+      "records": 300,
+      "sha256": "3911761937262676517acaadd55e21742f3e954895fdd81226e2f4302e0cc5f3"
+    },
+    {
+      "path": "data/tasks/in_domain/review_sql_hybrid_v3.jsonl",
+      "records": 45,
+      "sha256": "9063576425bded5dcbedf550868c9c7e7f06c4513d3eb78d5df002c79b037666"
+    },
+    {
+      "path": "data/tasks/in_domain/product_description_search_v3.jsonl",
+      "records": 45,
+      "sha256": "a4847715a2203eb1e9d53e9a8dca0d2dbf27632bda7aa5c9fb590c7ef1b81ccf"
+    },
+    {
+      "path": "data/tasks/in_domain/product_description_sql_hybrid_v3.jsonl",
+      "records": 47,
+      "sha256": "02b40349cf0952237874af02ca1025b687ee7de91e3758bdc292e37ee94f02ce"
+    },
+    {
+      "path": "data/tasks/in_domain/review_search_v3.jsonl",
+      "records": 48,
+      "sha256": "beed2aa878b99182af31134f5e32d7ced05ac0bbec3e133ee0a35ebc529951ee"
+    },
+    {
+      "path": "data/tasks/out_of_domain/ood200_v3.jsonl",
+      "records": 200,
+      "sha256": "06eca2703434eb0fc570e56c05d8f9d940e0140dddad971e46990745a45eccc5"
+    }
+  ],
+  "task_records_total": 685
+}

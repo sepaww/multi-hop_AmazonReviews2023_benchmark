@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/benchmark_task_v3.schema.json",
+  "title": "Final v3 benchmark task",
+  "type": "object",
+  "required": ["instance_id", "template_id", "title", "group", "hop_count", "category_code", "start_inputs", "logic_chain", "final_answer", "tables_used", "question", "question_variant"],
+  "properties": {
+    "instance_id": {"type": "string", "minLength": 1},
+    "template_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "group": {"type": "string", "minLength": 1},
+    "hop_count": {"type": "integer", "minimum": 0},
+    "category_code": {"type": ["string", "null"]},
+    "start_inputs": {"type": "object"},
+    "logic_chain": {"type": "array", "minItems": 1},
+    "final_answer": {"type": "object"},
+    "tables_used": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "question": {"type": "string", "minLength": 1},
+    "question_variant": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/evaluation_record_v3.schema.json",
+  "title": "Portable final-v3 benchmark evaluation record",
+  "type": "object",
+  "required": [
+    "benchmark_version",
+    "schema_version",
+    "split",
+    "instance_id",
+    "template_id",
+    "group",
+    "hop_count",
+    "question",
+    "question_variant",
+    "expected_answer",
+    "expected_sources",
+    "expected_tool_names",
+    "source_task",
+    "source_log",
+    "source_log_sha256"
+  ],
+  "properties": {
+    "benchmark_version": {"const": "v3"},
+    "schema_version": {"type": "integer", "minimum": 1},
+    "split": {"enum": ["train", "test", "test_ood"]},
+    "instance_id": {"type": "string", "minLength": 1},
+    "template_id": {"type": "string", "minLength": 1},
+    "group": {"type": "string", "minLength": 1},
+    "hop_count": {"type": "integer", "minimum": 0},
+    "category_code": {"type": ["string", "null"]},
+    "question": {"type": "string", "minLength": 1},
+    "question_variant": {"type": "string", "minLength": 1},
+    "expected_answer": {"type": "object"},
+    "expected_sources": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "expected_tool_names": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "source_task": {"type": "string", "pattern": "^data/tasks/.+_v3\\.jsonl$"},
+    "source_log": {"type": ["string", "null"]},
+    "source_log_sha256": {
+      "anyOf": [
+        {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "additionalProperties": true
+}

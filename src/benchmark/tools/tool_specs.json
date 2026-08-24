@@ -1,0 +1,3356 @@
+{
+  "schema_version": "2.0",
+  "tools": [
+    {
+      "tool_name": "chroma_amz_bench_faq_general_search",
+      "expert_name": "ChromaAmzBenchFaqGeneralTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_faq_general",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over FAQ support documents."
+    },
+    {
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "expert_name": "ChromaAmzBenchLongReviewsTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_long_reviews",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over oversized review texts from all categories; complements category-specific structured SQL review tables."
+    },
+    {
+      "tool_name": "chroma_amz_bench_marketing_blurbs_search",
+      "expert_name": "ChromaAmzBenchMarketingBlurbsTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_marketing_blurbs",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over short marketing copy snippets."
+    },
+    {
+      "tool_name": "chroma_amz_bench_policy_docs_search",
+      "expert_name": "ChromaAmzBenchPolicyDocsTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_policy_docs",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over policy-style documents (returns, shipping, warranty)."
+    },
+    {
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "expert_name": "ChromaAmzBenchProductDescriptionsTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_product_descriptions",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over long-form product description documents across categories."
+    },
+    {
+      "tool_name": "chroma_amz_bench_promo_blog_posts_search",
+      "expert_name": "ChromaAmzBenchPromoBlogPostsTool",
+      "backend": "chroma",
+      "category_code": null,
+      "source_name": "amz_bench_promo_blog_posts",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query_text": {
+            "type": "string",
+            "description": "Semantic query text."
+          },
+          "keyword": {
+            "type": "string",
+            "description": "Optional keyword substring match in document text."
+          },
+          "metadata_filters": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Optional exact-match metadata filters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "doc_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_id'."
+          },
+          "category_code": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'category_code'."
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'product_id'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'brand_id'."
+          },
+          "seller_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'seller_id'."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'user_id'."
+          },
+          "doc_type": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'doc_type'."
+          },
+          "is_authoritative": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'is_authoritative'."
+          },
+          "source": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'source'."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ],
+            "description": "Optional top-level metadata filter for 'created_at'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "query_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_docs": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "collection",
+          "mode",
+          "total_docs",
+          "hits"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Semantic/metadata retrieval over promotional blog-style long-form documents."
+    },
+    {
+      "tool_name": "sql_brands_lookup",
+      "expert_name": "SqlBrandsTool",
+      "backend": "sql",
+      "category_code": null,
+      "source_name": "brands",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'brand_id'."
+          },
+          "brand_name": {
+            "type": "string",
+            "description": "Exact-match filter for column 'brand_name'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "brand_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'brand_id'."
+              },
+              "brand_name": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'brand_name'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "brand_id",
+                "brand_name",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "brand_id",
+                    "brand_name",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Brand entity lookup (brand_id, brand_name)."
+    },
+    {
+      "tool_name": "sql_catalog_electronics_lookup",
+      "expert_name": "SqlCatalogElectronicsTool",
+      "backend": "sql",
+      "category_code": "electronics",
+      "source_name": "catalog_electronics",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "category_code": {
+            "type": "string",
+            "description": "Exact-match filter for column 'category_code'."
+          },
+          "category_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_path'."
+          },
+          "category_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_rank'."
+          },
+          "title_in_category": {
+            "type": "string",
+            "description": "Exact-match filter for column 'title_in_category'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "category_code": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_code'."
+              },
+              "category_path": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_path'."
+              },
+              "title_in_category": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'title_in_category'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "product_id",
+                "category_code",
+                "category_path",
+                "category_rank",
+                "title_in_category",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "product_id",
+                    "category_code",
+                    "category_path",
+                    "category_rank",
+                    "title_in_category",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Electronics catalog attributes (category_path, category_rank, title_in_category)."
+    },
+    {
+      "tool_name": "sql_catalog_home_kitchen_lookup",
+      "expert_name": "SqlCatalogHomeKitchenTool",
+      "backend": "sql",
+      "category_code": "home_kitchen",
+      "source_name": "catalog_home_kitchen",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "category_code": {
+            "type": "string",
+            "description": "Exact-match filter for column 'category_code'."
+          },
+          "category_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_path'."
+          },
+          "category_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_rank'."
+          },
+          "title_in_category": {
+            "type": "string",
+            "description": "Exact-match filter for column 'title_in_category'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "category_code": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_code'."
+              },
+              "category_path": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_path'."
+              },
+              "title_in_category": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'title_in_category'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "product_id",
+                "category_code",
+                "category_path",
+                "category_rank",
+                "title_in_category",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "product_id",
+                    "category_code",
+                    "category_path",
+                    "category_rank",
+                    "title_in_category",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Home & Kitchen catalog attributes (category_path, category_rank, title_in_category)."
+    },
+    {
+      "tool_name": "sql_catalog_office_products_lookup",
+      "expert_name": "SqlCatalogOfficeProductsTool",
+      "backend": "sql",
+      "category_code": "office_products",
+      "source_name": "catalog_office_products",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "category_code": {
+            "type": "string",
+            "description": "Exact-match filter for column 'category_code'."
+          },
+          "category_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_path'."
+          },
+          "category_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'category_rank'."
+          },
+          "title_in_category": {
+            "type": "string",
+            "description": "Exact-match filter for column 'title_in_category'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "category_code": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_code'."
+              },
+              "category_path": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'category_path'."
+              },
+              "title_in_category": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'title_in_category'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "product_id",
+                "category_code",
+                "category_path",
+                "category_rank",
+                "title_in_category",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "product_id",
+                    "category_code",
+                    "category_path",
+                    "category_rank",
+                    "title_in_category",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Office Products catalog attributes (category_path, category_rank, title_in_category)."
+    },
+    {
+      "tool_name": "sql_offers_electronics_lookup",
+      "expert_name": "SqlOffersElectronicsTool",
+      "backend": "sql",
+      "category_code": "electronics",
+      "source_name": "offers_electronics",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'offer_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'seller_id'."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Exact-match filter for column 'currency'."
+          },
+          "price": {
+            "type": "number",
+            "description": "Exact-match filter for column 'price'."
+          },
+          "captured_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'captured_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "offer_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'offer_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "seller_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'seller_id'."
+              },
+              "currency": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'currency'."
+              },
+              "captured_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'captured_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "offer_id",
+                "product_id",
+                "seller_id",
+                "currency",
+                "price",
+                "captured_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "offer_id",
+                    "product_id",
+                    "seller_id",
+                    "currency",
+                    "price",
+                    "captured_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Electronics offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at)."
+    },
+    {
+      "tool_name": "sql_offers_home_kitchen_lookup",
+      "expert_name": "SqlOffersHomeKitchenTool",
+      "backend": "sql",
+      "category_code": "home_kitchen",
+      "source_name": "offers_home_kitchen",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'offer_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'seller_id'."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Exact-match filter for column 'currency'."
+          },
+          "price": {
+            "type": "number",
+            "description": "Exact-match filter for column 'price'."
+          },
+          "captured_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'captured_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "offer_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'offer_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "seller_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'seller_id'."
+              },
+              "currency": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'currency'."
+              },
+              "captured_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'captured_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "offer_id",
+                "product_id",
+                "seller_id",
+                "currency",
+                "price",
+                "captured_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "offer_id",
+                    "product_id",
+                    "seller_id",
+                    "currency",
+                    "price",
+                    "captured_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Home & Kitchen offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at)."
+    },
+    {
+      "tool_name": "sql_offers_office_products_lookup",
+      "expert_name": "SqlOffersOfficeProductsTool",
+      "backend": "sql",
+      "category_code": "office_products",
+      "source_name": "offers_office_products",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'offer_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "seller_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'seller_id'."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Exact-match filter for column 'currency'."
+          },
+          "price": {
+            "type": "number",
+            "description": "Exact-match filter for column 'price'."
+          },
+          "captured_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'captured_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "offer_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'offer_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "seller_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'seller_id'."
+              },
+              "currency": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'currency'."
+              },
+              "captured_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'captured_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "offer_id",
+                "product_id",
+                "seller_id",
+                "currency",
+                "price",
+                "captured_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "offer_id",
+                    "product_id",
+                    "seller_id",
+                    "currency",
+                    "price",
+                    "captured_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Office Products offer snapshots (offer_id, product_id, seller_id, price, currency, captured_at)."
+    },
+    {
+      "tool_name": "sql_product_aliases_lookup",
+      "expert_name": "SqlProductAliasesTool",
+      "backend": "sql",
+      "category_code": null,
+      "source_name": "product_aliases",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "alias_id": {
+            "type": "integer",
+            "description": "Exact-match filter for column 'alias_id'."
+          },
+          "entity_type": {
+            "type": "string",
+            "description": "Exact-match filter for column 'entity_type'."
+          },
+          "entity_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'entity_id'."
+          },
+          "alias": {
+            "type": "string",
+            "description": "Exact-match filter for column 'alias'."
+          },
+          "normalized_alias": {
+            "type": "string",
+            "description": "Exact-match filter for column 'normalized_alias'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "entity_type": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'entity_type'."
+              },
+              "entity_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'entity_id'."
+              },
+              "alias": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'alias'."
+              },
+              "normalized_alias": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'normalized_alias'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alias_id",
+                "entity_type",
+                "entity_id",
+                "alias",
+                "normalized_alias"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "alias_id",
+                    "entity_type",
+                    "entity_id",
+                    "alias",
+                    "normalized_alias"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Alternative alias mapping to canonical product/brand/seller entities."
+    },
+    {
+      "tool_name": "sql_product_master_lookup",
+      "expert_name": "SqlProductMasterTool",
+      "backend": "sql",
+      "category_code": null,
+      "source_name": "product_master",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "canonical_name": {
+            "type": "string",
+            "description": "Exact-match filter for column 'canonical_name'."
+          },
+          "brand_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'brand_id'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "canonical_name": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'canonical_name'."
+              },
+              "brand_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'brand_id'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "product_id",
+                "canonical_name",
+                "brand_id",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "product_id",
+                    "canonical_name",
+                    "brand_id",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Canonical product registry (product_id, canonical_name, brand_id)."
+    },
+    {
+      "tool_name": "sql_reviews_electronics_lookup",
+      "expert_name": "SqlReviewsElectronicsTool",
+      "backend": "sql",
+      "category_code": "electronics",
+      "source_name": "reviews_electronics",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'review_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'user_id'."
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Exact-match filter for column 'rating'."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'summary'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "review_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'review_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "user_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'user_id'."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'summary'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "review_id",
+                "product_id",
+                "user_id",
+                "rating",
+                "summary",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "review_id",
+                    "product_id",
+                    "user_id",
+                    "rating",
+                    "summary",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Structured Electronics reviews (review_id, product_id, user_id, rating, summary, timestamps)."
+    },
+    {
+      "tool_name": "sql_reviews_home_kitchen_lookup",
+      "expert_name": "SqlReviewsHomeKitchenTool",
+      "backend": "sql",
+      "category_code": "home_kitchen",
+      "source_name": "reviews_home_kitchen",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'review_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'user_id'."
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Exact-match filter for column 'rating'."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'summary'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "review_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'review_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "user_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'user_id'."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'summary'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "review_id",
+                "product_id",
+                "user_id",
+                "rating",
+                "summary",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "review_id",
+                    "product_id",
+                    "user_id",
+                    "rating",
+                    "summary",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Structured Home & Kitchen reviews (review_id, product_id, user_id, rating, summary, timestamps)."
+    },
+    {
+      "tool_name": "sql_reviews_office_products_lookup",
+      "expert_name": "SqlReviewsOfficeProductsTool",
+      "backend": "sql",
+      "category_code": "office_products",
+      "source_name": "reviews_office_products",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'review_id'."
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'product_id'."
+          },
+          "user_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'user_id'."
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Exact-match filter for column 'rating'."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'summary'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "review_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'review_id'."
+              },
+              "product_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'product_id'."
+              },
+              "user_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'user_id'."
+              },
+              "summary": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'summary'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "review_id",
+                "product_id",
+                "user_id",
+                "rating",
+                "summary",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "review_id",
+                    "product_id",
+                    "user_id",
+                    "rating",
+                    "summary",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Structured Office Products reviews (review_id, product_id, user_id, rating, summary, timestamps)."
+    },
+    {
+      "tool_name": "sql_sellers_lookup",
+      "expert_name": "SqlSellersTool",
+      "backend": "sql",
+      "category_code": null,
+      "source_name": "sellers",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "seller_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'seller_id'."
+          },
+          "seller_name": {
+            "type": "string",
+            "description": "Exact-match filter for column 'seller_name'."
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'region'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "seller_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'seller_id'."
+              },
+              "seller_name": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'seller_name'."
+              },
+              "region": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'region'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "seller_id",
+                "seller_name",
+                "region",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "seller_id",
+                    "seller_name",
+                    "region",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "Seller entity lookup (seller_id, seller_name, region)."
+    },
+    {
+      "tool_name": "sql_users_lookup",
+      "expert_name": "SqlUsersTool",
+      "backend": "sql",
+      "category_code": null,
+      "source_name": "users",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "Exact-match filter for column 'user_id'."
+          },
+          "user_handle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'user_handle'."
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact-match filter for column 'region'."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Exact-match filter for column 'created_at'."
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'user_id'."
+              },
+              "user_handle": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'user_handle'."
+              },
+              "region": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'region'."
+              },
+              "created_at": {
+                "type": "string",
+                "description": "Case-insensitive substring filter for 'created_at'."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional text contains filters for string columns."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "user_id",
+                "user_handle",
+                "region",
+                "created_at"
+              ]
+            },
+            "description": "Optional subset of columns to return."
+          },
+          "order_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "enum": [
+                    "user_id",
+                    "user_handle",
+                    "region",
+                    "created_at"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "column"
+              ]
+            },
+            "description": "Optional sort order specification."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "selected_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "total_rows": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "table",
+          "total_rows",
+          "rows"
+        ],
+        "additionalProperties": true
+      },
+      "description": "User entity lookup (user_id, user_handle, region, created_at)."
+    }
+  ]
+}

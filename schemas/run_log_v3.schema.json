@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/run_log_v3.schema.json",
+  "title": "Final v3 benchmark agent run",
+  "type": "object",
+  "required": ["run_id", "started_at", "finished_at", "setting", "model", "question", "final_answer", "tool_call_chain", "expected"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "started_at": {"type": "string", "minLength": 1},
+    "finished_at": {"type": "string", "minLength": 1},
+    "setting": {"type": "string", "minLength": 1},
+    "model": {"type": "object"},
+    "question": {"type": "string", "minLength": 1},
+    "tool_call_chain": {"type": "array"},
+    "expected": {"type": "object"}
+  },
+  "additionalProperties": true
+}

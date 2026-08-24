@@ -1,0 +1,1311 @@
+{
+  "run_id": "89a6f854-919b-438f-8d67-41a2162c0f7a",
+  "started_at": "2026-03-19T18:05:41+00:00",
+  "finished_at": "2026-03-19T18:06:10+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the lowest price, currency, and seller name for OfficeSmartLabels products in the office_products category?",
+  "final_answer": "I've searched extensively across product descriptions, reviews, and policy documents for \"OfficeSmartLabels\" in the office_products category, but I haven't found any product with that exact name. The semantic searches are returning various label-related products but none specifically named \"OfficeSmartLabels\".\n\nSince I cannot find a product specifically named \"OfficeSmartLabels\" in the office_products category, I cannot provide the lowest price, currency, and seller name for such a product. The product may not exist in the database, or it may be named differently.\n\nCould you please clarify if you're looking for a specific product with a different name, or if you'd like me to search for a different product in the office_products category?",
+  "reasoning_chunks": [
+    "The user is asking for the lowest price, currency, and seller name for OfficeSmartLabels products in the office_products category.\n\nTo answer this, I need to:\n1. First find the product_id for OfficeSmartLabels in the office_products category\n2. Then look up the offers for that product to find the lowest price, currency, and seller_id\n3. Finally look up the seller_name for that seller_id\n\nLet me start by looking up the product in the office_products catalog. I'll use sql_catalog_office_products_lookup with the title_in_category filter for \"OfficeSmartLabels\"."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for the lowest price, currency, and seller name for OfficeSmartLabels products in the office_products category.\n\nTo answer this, I need to:\n1. First find the product_id for OfficeSmartLabels in the office_products category\n2. Then look up the offers for that product to find the lowest price, currency, and seller_id\n3. Finally look up the seller_name for that seller_id\n\nLet me start by looking up the product in the office_products catalog. I'll use sql_catalog_office_products_lookup with the title_in_category filter for \"OfficeSmartLabels\"."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=sql_catalog_office_products_lookup args={\"title_in_category\":\"OfficeSmartLabels\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "No products with the exact title \"OfficeSmartLabels\" were found in the office_products catalog. Let me try a semantic search for reviews or descriptions that might mention \"OfficeSmartLabels\" to identify the correct product."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"OfficeSmartLabels\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "The semantic search didn't find any products specifically named \"OfficeSmartLabels\". Let me try searching product descriptions for \"OfficeSmartLabels\" to see if there's a product with that name."
+    },
+    {
+      "index": 6,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"OfficeSmartLabels\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 7,
+      "kind": "text",
+      "node": "agent",
+      "content": "I don't see any product specifically named \"OfficeSmartLabels\" in the search results. Let me try a different approach - searching for \"SmartLabels\" or similar terms in the product descriptions."
+    },
+    {
+      "index": 8,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"SmartLabels\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 9,
+      "kind": "text",
+      "node": "agent",
+      "content": "I still haven't found a product specifically named \"OfficeSmartLabels\". Let me try searching for \"OfficeSmart\" or \"Smart\" in the product descriptions to see if there's a product with that name."
+    },
+    {
+      "index": 10,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"OfficeSmart\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 11,
+      "kind": "text",
+      "node": "agent",
+      "content": "I still haven't found a product specifically named \"OfficeSmartLabels\". Let me try a different approach - searching for \"OfficeSmartLabels\" in the long reviews to see if there's any mention of it."
+    },
+    {
+      "index": 12,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_long_reviews_search args={\"query_text\":\"OfficeSmartLabels\"}"
+    },
+    {
+      "index": 13,
+      "kind": "text",
+      "node": "agent",
+      "content": "I've searched extensively for \"OfficeSmartLabels\" in both product descriptions and reviews, but I haven't found any product with that exact name in the office_products category. The semantic searches are returning various label-related products but none specifically named \"OfficeSmartLabels\".\n\nLet me try one more approach - searching for \"OfficeSmartLabels\" in the policy documents to see if there's any mention of it."
+    },
+    {
+      "index": 14,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_policy_docs_search args={\"query_text\":\"OfficeSmartLabels\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 15,
+      "kind": "text",
+      "node": "agent",
+      "content": "I've searched extensively across product descriptions, reviews, and policy documents for \"OfficeSmartLabels\" in the office_products category, but I haven't found any product with that exact name. The semantic searches are returning various label-related products but none specifically named \"OfficeSmartLabels\".\n\nSince I cannot find a product specifically named \"OfficeSmartLabels\" in the office_products category, I cannot provide the lowest price, currency, and seller name for such a product. The product may not exist in the database, or it may be named differently.\n\nCould you please clarify if you're looking for a specific product with a different name, or if you'd like me to search for a different product in the office_products category?"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "sql_catalog_office_products_lookup",
+      "source_name": "catalog_office_products",
+      "backend": "sql",
+      "arguments": {
+        "title_in_category": "OfficeSmartLabels",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:05:44+00:00",
+      "finished_at": "2026-03-19T18:05:44+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "catalog_office_products",
+        "matched_rows": 0,
+        "returned_rows": 0,
+        "truncated": false,
+        "rows": []
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "OfficeSmartLabels",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:05:46+00:00",
+      "finished_at": "2026-03-19T18:05:46+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_0f7c6b0a2c25e682",
+            "document": "Review Title: Great for Home Office\nReview Text: This set of file folders and hanging folders is great for the home office. At first I was puzzled because it doesn't come with those clear plastic tabs for labeling. Then after reading other reviews, I figured out that you should crease the bottom and then that allows the file folders to peek up over the edge so you can see the label on it. That made sense. And I hated those little clear plastic tabs, so I was good with this. The file folders aren't anything special. They're the manila color, with a thickness comparable to other standard file folders. The hanging folders are fine. This set allowed me to organize some stuff for my husband's business.",
+            "metadata": {
+              "doc_id": "lr_0f7c6b0a2c25e682",
+              "category_code": "office_products",
+              "created_at": "2020-02-25T01:55:41+00:00",
+              "doc_type": "long_review",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "product_id": "B082CMYXH5"
+            },
+            "distance": 1.135969638824463
+          },
+          {
+            "id": "lr_74101c500c7c220d",
+            "document": "Review Title: Avery address labels\nReview Text: My 83 year old Mom requested these.  She likes to print her own labels.  I do recommend you look at measurements, draw on a piece of paper the dimensions so you can see the size. These are in my opinion the perfect return label size, but everyone likes something different.  She has an apple inkjet printer and she reports they work.  Having said all of that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "product_id": "B0B6QRHB36",
+              "source": "amazon_2023/reviews",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "doc_type": "long_review",
+              "created_at": "2021-06-17T19:52:17+00:00",
+              "is_authoritative": false,
+              "doc_id": "lr_74101c500c7c220d",
+              "category_code": "office_products"
+            },
+            "distance": 1.1787400245666504
+          },
+          {
+            "id": "lr_77e86cb5fab08710",
+            "document": "Review Title: Avery address labels\nReview Text: Purchased these at the request of my Mom.  She likes to print her own labels.  These work perfectly with her apple printer. Having said all of that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "is_authoritative": false,
+              "doc_id": "lr_77e86cb5fab08710",
+              "created_at": "2021-06-17T19:50:21+00:00",
+              "source": "amazon_2023/reviews",
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "product_id": "B0B6QRY1ZB"
+            },
+            "distance": 1.189806580543518
+          },
+          {
+            "id": "lr_07ed2ea22f33dbf6",
+            "document": "Review Title: Updated Label Maker\nReview Text: My husband has had a Brother label maker for years. There are so many things I like about this updated version. First of all, the shape is better. The old one was wider and a little bigger. It was definitely a 2 handed gadget. This one is more of a one handed unit. I like that it has the wrist strap, though it is a bit bulky to wear around your wrist for very long. Most of the controls or buttons are the same, but this one has features that the other doesn't. This one can make cable flags and tags. This is awesome! My husband plans to label all of his computer and accessory cables. The only thing I don't like about it is that it requires batteries and doesn't include them. So many items have a battery inside and you just have to charge it with a USB cable (which you could label!). Traditional batteries is so yesterday. Plus, it requires 6 batteries so it exhausted all of my AAA size ones. Other than that, I am very pleased and happy with this label maker.",
+            "metadata": {
+              "created_at": "2021-07-27T00:52:42+00:00",
+              "doc_type": "long_review",
+              "source": "amazon_2023/reviews",
+              "product_id": "B08G1YLR3C",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "is_authoritative": false,
+              "doc_id": "lr_07ed2ea22f33dbf6",
+              "category_code": "office_products"
+            },
+            "distance": 1.19528067111969
+          },
+          {
+            "id": "lr_e0494fe79247d54a",
+            "document": "Review Title: Fantastic !\nReview Text: With the labels, comes an activation code to use their design service for free.  You can add photos, text, all sorts of options.  Also keeps your finished designs for you to reuse.  You can print your own or they will print for you.  I printed my own saving me money. So for the cost of the blank labels, I am able to print a  professional looking label.  Easy, Easy to use.  Hundreds of templates to go with whatever label, paper or cards you choose.<br />  Great Produce, you won't be disappointed.",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/reviews",
+              "product_id": "B0773VVK86",
+              "created_at": "2020-04-25T15:24:08+00:00",
+              "doc_type": "long_review",
+              "doc_id": "lr_e0494fe79247d54a",
+              "user_id": "AH6PLOGWYIVIWLJTY756BHNFD4YA",
+              "is_authoritative": false
+            },
+            "distance": 1.2039589881896973
+          },
+          {
+            "id": "lr_d0c7c7be99c61c0e",
+            "document": "Review Title: It Works!\nReview Text: My daughter lives away at college. She sells a lot of her old clothes on Poshmark. She doesn't have a printer in her apartment, so she has to trek over to the office if she wants to print anything such as labels. It's not always convenient to do so. Now she can print labels from her room! She has a Mac. We followed the steps for setting it up and it wasn't working. Basically it wasn't recognizing the printer and it wasn't showing up as available. My husband emailed customer support and they finally got it working. She ended up having to download an app to her iPhone and prints from her phone. She's thrilled that it is working! The shipping labels come out nicely. She is pleased.",
+            "metadata": {
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_d0c7c7be99c61c0e",
+              "created_at": "2021-12-14T23:16:54+00:00",
+              "source": "amazon_2023/reviews",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "category_code": "office_products",
+              "product_id": "B09H6VL75C"
+            },
+            "distance": 1.2125152349472046
+          },
+          {
+            "id": "lr_5a037b90ee66c678",
+            "document": "Review Title: Avery Labels Are Always Good\nReview Text: I was worried that these labels might peel off in my printer and jam it up.  They stayed affixed firmly to the backing sheet and yet were not hard to peel off for use.  Note these are RETURN address labels, so they are quite small.  If you have more than a 3 line address, the printing can get very tiny.  At least you get a lot per page and per package.<br /><br />Avery always has templates for all their labels and they are easy to get to, but they always seem to want your name and e-mail address before they will let you get to the template.  I would imagine they want to send you advertising.<br /><br />Avery is the best quality and I would encourage you to always buy them, even if they are slightly more expensive.  The bargain brands just don't always work as well.  I have had Avery labels on the shelf for years that still work well.  Some of the bargain brands can dry up and come loose sooner.  Avery apparently knows labels very well and the label business.",
+            "metadata": {
+              "created_at": "2011-02-10T21:32:52+00:00",
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "doc_id": "lr_5a037b90ee66c678",
+              "is_authoritative": false,
+              "user_id": "AFAIJYOUO3NAWLBDIKTQSC3DASWA",
+              "product_id": "B0B6QS85VW",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.214986801147461
+          },
+          {
+            "id": "lr_192d8a2612f5e057",
+            "document": "Review Title: Labels\nReview Text: This is definitely a good value. You get a lot of labels for a good price. The labels are decent. I didn't have any problems with printing on them. The adhesion seems good. I did find them to be a little difficult to peel off the sheets. Other than that, no problems. This will probably last me a long while.",
+            "metadata": {
+              "product_id": "B0BRQ1VL2Y",
+              "created_at": "2022-10-31T00:23:13+00:00",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "doc_id": "lr_192d8a2612f5e057",
+              "source": "amazon_2023/reviews",
+              "category_code": "office_products",
+              "is_authoritative": false,
+              "doc_type": "long_review"
+            },
+            "distance": 1.2155406475067139
+          },
+          {
+            "id": "lr_315c96adfc5b04b1",
+            "document": "Review Title: Worked Well!\nReview Text: My husband recently became a small business owner. This was his first time having to distribute W-2's. The forms worked well with QuickBooks Pro. There are 2 forms per sheet and they are perforated. They tear apart easily after being folded/creased. They are labeled clearly so you know which copy is which. He only has 5 employees, including himself, so he had plenty of extras just in case. Envelopes are included. It was a pretty easy process from start to finish and ordering these was more convenient than going to the store.",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "created_at": "2020-01-18T01:31:08+00:00",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "doc_id": "lr_315c96adfc5b04b1",
+              "product_id": "B076Z74LKR",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.2316265106201172
+          },
+          {
+            "id": "lr_e13f2bd2e6a132e2",
+            "document": "Review Title: Avery marking tags\nReview Text: Taking part in the annual neighborhood garage sale and these work perfectly for things that cant have stickers for whatever reason.  They are large enough to put a price on and perhaps a name or something.  I would recommend them.",
+            "metadata": {
+              "category_code": "office_products",
+              "created_at": "2017-01-15T19:52:16+00:00",
+              "product_id": "B0B6QSLDZ1",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "is_authoritative": false,
+              "doc_type": "long_review",
+              "doc_id": "lr_e13f2bd2e6a132e2",
+              "source": "amazon_2023/reviews"
+            },
+            "distance": 1.2365810871124268
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 3,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "OfficeSmartLabels",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:05:50+00:00",
+      "finished_at": "2026-03-19T18:05:50+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B07HFK7X75",
+            "document": "Title: StoreSMART - Peel & Stick 1\" x 4\" Shelf Tag/Label Holders - 25-Pack - Open Long Side - SPCSTB2432L-25\nFeatures: Your standard 1/2\" x 4\" or 7/8\" x 4\" label slips in front from the top | Label not included | This label holder is designed for quick and easy changes anywhere. | Made with an 8 gauge vinyl, crystal clear front and peel & stick back. | Bar code scanner compatible.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Label Holders",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "category_code": "office_products",
+              "seller_id": "sl_2f13f8b4d502bd28",
+              "brand_id": "br_2f13f8b4d502bd28",
+              "is_authoritative": true,
+              "product_id": "B07HFK7X75",
+              "doc_id": "pd_office_products_B07HFK7X75"
+            },
+            "distance": 0.9527096748352051
+          },
+          {
+            "id": "pd_office_products_B07GFVW9RZ",
+            "document": "Title: 2 x 3 Clear Gloss Rectangle Labels - Pack of 1,000 Transparent Glossy Labels, 100 Sheets - Inkjet Printer - Online Labels\nFeatures: BLANK 3\" x 2\" CLEAR GLOSS RECTANGLE LABELS - printable rectangular labels, 10 labels per sheet - inkjet compatible | MATERIAL QUALITIES - transparent glossy label stickers with a permanent adhesive virtually disappear for a no-label look, smudge-proof - sticks to metal, plastic, glass, tin, paper, cardboard etc | INCLUDED IN ORDER - 100 sheets of labels + ships in protective case, doubles as storage container + free activation to design software with every purchase | COMMON USES - perfect for labeling wax melts, jars, candles, product labeling, crafts and bath and body products - also great for shipping and mailing | INCLUDES ACTIVATION CODE FOR DESIGN SOFTWARE - every purchase includes activation code for Maestro Label Designer - code is located on packing slip\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "category_code": "office_products",
+              "brand_id": "br_e062771b5a245a07",
+              "doc_id": "pd_office_products_B07GFVW9RZ",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_e062771b5a245a07",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "product_id": "B07GFVW9RZ"
+            },
+            "distance": 0.9983577728271484
+          },
+          {
+            "id": "pd_office_products_B0BFXX2V21",
+            "document": "Title: DYMO Label Maker, LetraTag 100H Handheld Label Maker, Easy-to-Use, 13 Character LCD Screen, Great for Home & Office Organization\nDescription: Small, sleek and super portable, the handheld Letra Tag 100H is the ideal label maker for your home. It prints on a variety of colored labels, plus adds popular features like multiple font styles, underlining, bolding, text sizing and more. Its graphical display lets you see font effects on screen, so you know exactly what you’re printing each and every time. Each order comes with 3 bonus label tapes. Product features include: 9 label memory, 2 line printing, date stamp, auto-off power saver.\nFeatures: PORTABLE LABEL MAKER: Compact and lightweight for portability, making it easy to label just about anything, anywhere | PRINTS CUSTOM LABELS: Choose from 5 font sizes, 7 print styles and 8 box styles | PREVIEW TEXT EFFECTS: See font effects on screen before you print with a graphical display. ABC style keyboard allows for quick creation of labels | SAVE POWER: Auto off functionality when not in use | BONUS PACK INCLUDES: 1 LT paper label (1/2 inches) black on white cassette, 1 LT plastic label (1/2 inches) black on white cassette and 1 LT plastic label (1/2 inches) black on clear cassette\nCategory Path: Office Products > Office Electronics > Other Office Equipment > Label Makers",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B0BFXX2V21",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "product_id": "B0BFXX2V21",
+              "brand_id": "br_82cd48d1330bb808",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_82cd48d1330bb808"
+            },
+            "distance": 1.0120798349380493
+          },
+          {
+            "id": "pd_office_products_B00F63EYUI",
+            "document": "Title: Office Depot White Inkjet/Laser Return Address Labels, 2/3in. x 1 3/4in., Pack Of 1,500, 505-O004-0015\nDescription: Jam and smudge resistant Save time - no need to write out individual labels! Great for mailings, shipping and organizing.\nFeatures: Office Depot inkjet/laser return address labels make getting the job done easier and are great for home or office use. | Save time - no need to write out individual labels! | Templates are blank and compatible with word processing software programs. If template is not available, adjust the margins to fit the size. Office Depot labels are the same size as various Avery labels. The corresponding Avery product number is printed on the front of the package. | Great for mailings, shipping and organizing.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Address Labels",
+            "metadata": {
+              "doc_type": "product_description",
+              "brand_id": "br_84801bc0ed5f8fcc",
+              "seller_id": "sl_84801bc0ed5f8fcc",
+              "source": "amazon_2023/meta",
+              "product_id": "B00F63EYUI",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B00F63EYUI"
+            },
+            "distance": 1.01935613155365
+          },
+          {
+            "id": "pd_office_products_B0096XY1ZW",
+            "document": "Title: labels - 25 pcs.\nDescription: Avery - Labels - transparent - A4 (8.25 in x 11.7 in) - 25 pcs. 30 )\nFeatures: Sold as 750 EA | 1 x 2-5/8 Label | 00072782086602\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B0096XY1ZW",
+              "seller_id": "sl_a17cc5331ec70891",
+              "brand_id": "br_a17cc5331ec70891",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "product_id": "B0096XY1ZW",
+              "category_code": "office_products"
+            },
+            "distance": 1.0393847227096558
+          },
+          {
+            "id": "pd_office_products_B0B6QQY7ZT",
+            "document": "Title: Avery Shipping Address Labels, Laser & Inkjet Printers, 2,500 Labels, 2x4 Labels, Permanent Adhesive (95945), White\nDescription: Create professional-looking labels quickly. Bright white labels for sharper print quality are perfect for creating labels for shipping and organizing. 250 sheet boxes; ideal for large labeling projects. Easy to customize. 8-1/2 x 11 Sheet - 10 labels per sheet. Label size: 2 inch X 4 inch.\nFeatures: No more jams or smudges with Avery shipping labels. White labels optimized for laser & inkjet printers. | Bulk label pack ideal for large volume shipping and mailing jobs. | Great for bulk shipping and mailing, organizing boxes, bin labels, classroom organization & stickers, filing & organizing, and bottle labels.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers",
+            "metadata": {
+              "product_id": "B0B6QQY7ZT",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "brand_id": "br_a17cc5331ec70891",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_a17cc5331ec70891",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_id": "pd_office_products_B0B6QQY7ZT"
+            },
+            "distance": 1.0474328994750977
+          },
+          {
+            "id": "pd_office_products_B01J6MXVJO",
+            "document": "Title: Elegant Embossed Monogram Stationery Ensemble - 1390\nDescription: Something elegant for every occasion. A complete wardrobe of embossed stationery. Sizes: Sheets: 5 3/4\" x 7 3/4\" Notes: 5\" x 3 1/2\" Enclosure Cards: 2 3/4\" x 3 3/4\" Paper Colors: White or Ivory Type Style: Script Monogram Set includes 50 notes, 50 sheets, 50 enclosure cards, and 150 matching plain envelopes Optional printed envelopes available Optional lined envelopes available PLEASE NOTE: Personalization and liners are not available on enclosure cards.\nFeatures: 50 - Sheets: 5 3/4\" x 7 3/4\", 50 Matching Envelopes | 50 - Notes: 5\" x 3 1/2\", 50 Matching Envelopes | 50 - Enclosure Cards: 2 3/4\" x 3 3/4\", 50 Matching Envelopes | Paper Colors: White or Ivory, Type Style: Script Monogram | Monograms need to be entered First Name Initial, Last Name Initial, Middle Name Initial on the customize screen\nCategory Path: Office Products > Office & School Supplies > Paper > Business Paper Products > Stationery",
+            "metadata": {
+              "category_code": "office_products",
+              "product_id": "B01J6MXVJO",
+              "doc_type": "product_description",
+              "seller_id": "sl_8f007a0ded12ea71",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "brand_id": "br_8f007a0ded12ea71",
+              "doc_id": "pd_office_products_B01J6MXVJO",
+              "is_authoritative": true
+            },
+            "distance": 1.0557445287704468
+          },
+          {
+            "id": "pd_office_products_B01COQTA5I",
+            "document": "Title: PPAPPAPPIYO Blue Paper Business Cards (100) Paper Blue01- Blank\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Business Cards",
+            "metadata": {
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B01COQTA5I",
+              "category_code": "office_products",
+              "seller_id": "sl_3b21789462f198f1",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "product_id": "B01COQTA5I"
+            },
+            "distance": 1.0953850746154785
+          },
+          {
+            "id": "pd_office_products_B00CR6F172",
+            "document": "Title: HOUSELABELS 3\" x 2\" Large Barcode Labels on 1\" Core Compatible with Zebra and Rollo Printers, 3 Rolls / 750 Labels per Roll\nDescription: Product performs as well as the original brand AND at a fraction of the cost. It is 100% compatible with the listed printers and, when properly used, avoids time-consuming printer issues such as jamming and misfeeds. These labels have been produced using premium paper which is extra smooth resulting in professional printing. Labels are scratch-, smudge-, grease- and water-resistant. Labels will perform under a broad range of temperatures. If this label has permanent adhesive, it will stick on virtually any flat surface and is long lasting. If this label has removable adhesive, it can be peeled off surfaces / retail products leaving no residue.\nFeatures: These white multipurpose labels can be used for a number of applications: primarily for address labels, barcodes, product identification, pricing tags, file folders and much more | 100 % compatible with Datamax, Intermec, SATO, Fargo and ZebraEltron thermal desktop printers as well as any direct thermal label printer with a transmissive label sensor. | Bright white, premium direct thermal label with a strong, long-lasting adhesive for any flat surface | Crystal clear printing; fade-resistant; water-smudge-scratch-grease resistant; BPA free | Rolls placed in a poly bag to protect from sunlight and dirt\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > All-Purpose Labels",
+            "metadata": {
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "seller_id": "sl_fc12d966be575b23",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B00CR6F172",
+              "category_code": "office_products",
+              "brand_id": "br_fc12d966be575b23",
+              "is_authoritative": true,
+              "product_id": "B00CR6F172",
+              "doc_type": "product_description"
+            },
+            "distance": 1.1030575037002563
+          },
+          {
+            "id": "pd_office_products_B07D8GM51Y",
+            "document": "Title: 1.1 x 3.5 Labels for DYMO Printers - 350 Labels Per Roll, 4 Rolls Totaling 1,400 Labels - Same As DYMO 30252 - Online Labels\nFeatures: BLANK 1-1/10\" x 3-1/2\" DYMO LABELS - printable roll labels with 1\" core size, compatible with direct thermal DYMO printers - 350 labels per roll | MATERIAL QUALITIES - smooth, bright white paper facesheet with an all-temperature permanent adhesive - sticks to metal, plastic, cardboard etc | INCLUDED IN ORDER - 4 rolls + ships in protective, plastic wrapping + free activation to design software with every purchase | COMMON USES - ideal for on-demand printing applications such as shipping, mailing, addressing, and inventory labeling - also great for warehouse use | INCLUDES ACTIVATION CODE FOR DESIGN SOFTWARE - every purchase includes activation code for Maestro Label Designer - code is located on packing slip | *Please note: these labels are not compatible with Brother, DYMO LabelWriter 550, DYMO LabelWriter 550 Turbo, or DYMO LabelWriter 5XL printers.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "doc_id": "pd_office_products_B07D8GM51Y",
+              "product_id": "B07D8GM51Y",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_e062771b5a245a07",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "seller_id": "sl_e062771b5a245a07"
+            },
+            "distance": 1.1173779964447021
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 4,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "SmartLabels",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:05:53+00:00",
+      "finished_at": "2026-03-19T18:05:53+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B00CR6F172",
+            "document": "Title: HOUSELABELS 3\" x 2\" Large Barcode Labels on 1\" Core Compatible with Zebra and Rollo Printers, 3 Rolls / 750 Labels per Roll\nDescription: Product performs as well as the original brand AND at a fraction of the cost. It is 100% compatible with the listed printers and, when properly used, avoids time-consuming printer issues such as jamming and misfeeds. These labels have been produced using premium paper which is extra smooth resulting in professional printing. Labels are scratch-, smudge-, grease- and water-resistant. Labels will perform under a broad range of temperatures. If this label has permanent adhesive, it will stick on virtually any flat surface and is long lasting. If this label has removable adhesive, it can be peeled off surfaces / retail products leaving no residue.\nFeatures: These white multipurpose labels can be used for a number of applications: primarily for address labels, barcodes, product identification, pricing tags, file folders and much more | 100 % compatible with Datamax, Intermec, SATO, Fargo and ZebraEltron thermal desktop printers as well as any direct thermal label printer with a transmissive label sensor. | Bright white, premium direct thermal label with a strong, long-lasting adhesive for any flat surface | Crystal clear printing; fade-resistant; water-smudge-scratch-grease resistant; BPA free | Rolls placed in a poly bag to protect from sunlight and dirt\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > All-Purpose Labels",
+            "metadata": {
+              "brand_id": "br_fc12d966be575b23",
+              "seller_id": "sl_fc12d966be575b23",
+              "product_id": "B00CR6F172",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B00CR6F172",
+              "category_code": "office_products"
+            },
+            "distance": 1.0719916820526123
+          },
+          {
+            "id": "pd_office_products_B0BFXX2V21",
+            "document": "Title: DYMO Label Maker, LetraTag 100H Handheld Label Maker, Easy-to-Use, 13 Character LCD Screen, Great for Home & Office Organization\nDescription: Small, sleek and super portable, the handheld Letra Tag 100H is the ideal label maker for your home. It prints on a variety of colored labels, plus adds popular features like multiple font styles, underlining, bolding, text sizing and more. Its graphical display lets you see font effects on screen, so you know exactly what you’re printing each and every time. Each order comes with 3 bonus label tapes. Product features include: 9 label memory, 2 line printing, date stamp, auto-off power saver.\nFeatures: PORTABLE LABEL MAKER: Compact and lightweight for portability, making it easy to label just about anything, anywhere | PRINTS CUSTOM LABELS: Choose from 5 font sizes, 7 print styles and 8 box styles | PREVIEW TEXT EFFECTS: See font effects on screen before you print with a graphical display. ABC style keyboard allows for quick creation of labels | SAVE POWER: Auto off functionality when not in use | BONUS PACK INCLUDES: 1 LT paper label (1/2 inches) black on white cassette, 1 LT plastic label (1/2 inches) black on white cassette and 1 LT plastic label (1/2 inches) black on clear cassette\nCategory Path: Office Products > Office Electronics > Other Office Equipment > Label Makers",
+            "metadata": {
+              "doc_id": "pd_office_products_B0BFXX2V21",
+              "brand_id": "br_82cd48d1330bb808",
+              "category_code": "office_products",
+              "seller_id": "sl_82cd48d1330bb808",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "product_id": "B0BFXX2V21",
+              "created_at": "2026-02-16T14:45:07+00:00"
+            },
+            "distance": 1.074359655380249
+          },
+          {
+            "id": "pd_office_products_B00AO0DS8M",
+            "document": "Title: Dymo LabelWriter 310\nDescription: Automatically captures addresses from popular applications for instant address labels with no retyping. Prints Code 39, Code 128, Codabar, UPC-A/E, EAN-8/13/128, ITF-14 and Interleaved 2 of 5 bar codes. LW 310 Connects to USB port. Easy to share over a network. Works with Windows 98, 2000, Me, XP and MAC OS X. Can be used with MAC OS 8.6, 9, and 9.1 with version 5.03 of our DLS software. LW310 Package contents: Printer, power adapter, USB cable, roll of labels, Windows/Mac software on CD, printed Quick Start Guide.\nFeatures: the LW310 Eliminates the hassle of printing labels with a desktop or network printer. | Direct thermal print technology eliminates ribbons, toner and ink cartridges. | Prints labels up to 1-1/2\" (40 mm) wide. 1-1/2\" width ensures that even 5 and 6 line addresses fit comfortably on labels. | 300dpi resolution for laser sharp labels - 2x the resolution of any other label printer brand. | Prints standard address labels in approximately 4 seconds.\nCategory Path: Office Products > Office Electronics > Other Office Equipment > Label Makers",
+            "metadata": {
+              "brand_id": "br_82cd48d1330bb808",
+              "doc_id": "pd_office_products_B00AO0DS8M",
+              "product_id": "B00AO0DS8M",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_82cd48d1330bb808"
+            },
+            "distance": 1.1010971069335938
+          },
+          {
+            "id": "pd_office_products_B0BY8SK3F1",
+            "document": "Title: NETUM Label Maker - Bluetooth Thermal Label Printer Portable Barcode Printer Apply to Clothing, Jewelry, Retail, Mailing, Barcode, Compatible for Android & iOS System\nFeatures: 【Convenient Labeling】－Lightweight and palm size label maker is portable to carry anywhere. Rechargeable capacity lithium battery allows you enjoy smart label printing anytime. FREE NETUM G5 printing APP that allows for Android and iOS. | 【Rapid and Clear Printing】－Up to 30mm/s printing speed,no need to wait, clear content and low voice label machine offers you a Perfect work experience. | 【Power and Money Saver】－Auto sleep and awake feature; utilize transit thermal to produce high quality labels without expensive ink or toners. | 【Bluetooth Connect Through Your Smart Phone!】Just connect through your smartphone and have your labels printed in no time! Excellent Bluetooth connectivity through FREE NETUM printing app allows for CONSISTENT support for Android and iOs. Save yourself the torture of disrupted connection that so often torments users of similar Bluetooth label makers! | 【Exclusive Label Maker】－Supports 1D,2D bar-code printing, forms, graphics, fixed assets, t- shaped label printing which use as price labels, cable labels, jewelry labels, address label, folder labels or express delivery labels. EASY, FAST, CONSISTENT printing of all your labels.\nCategory Path: Office Products > Office Electronics > Printers & Accessories > Printers > Label Printers",
+            "metadata": {
+              "is_authoritative": true,
+              "seller_id": "sl_e867ff70d4e61461",
+              "product_id": "B0BY8SK3F1",
+              "doc_id": "pd_office_products_B0BY8SK3F1",
+              "brand_id": "br_e867ff70d4e61461",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:38+00:00"
+            },
+            "distance": 1.1498093605041504
+          },
+          {
+            "id": "pd_office_products_B0778GM5CC",
+            "document": "Title: BESTeck White Laser Inkjet 1.75\"x0.5\" Return Address Mailing FBA Labels 80-UP 80 Labels Per Sheet (100 Sheets)\nFeatures: 1 Sheet = 80 Labels | White Matte with Permanent Adhesive | Laser and Ink Jet Printer Compatible | Label Dimensions: 1.75\" x 0.5\" - Sheet Dimensions: 8.5\" x 11\"\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_693fcbe9d810bb8c",
+              "product_id": "B0778GM5CC",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B0778GM5CC",
+              "brand_id": "br_693fcbe9d810bb8c"
+            },
+            "distance": 1.2096757888793945
+          },
+          {
+            "id": "pd_office_products_B09WVYKZ31",
+            "document": "Title: 4x6 Thermal Lables, Factory Direct Thermal Shipping Labels for Munbyn, Rollo, Zebra Commercial Grade Thermal Printer, White Adhesive Thermal Lable for Shippping-3 Rolls, 250 Lables/Roll\nFeatures: 【EastCrane Thermal Labels】4''x6'' Thermal Shipping Labels, pack of 3 Rolls, 750 Lables totally. | 【Strong Compatibility】EastCrane Thermal printer labels are perfectly compatible with ROLLO, MUNBYN, Zebra, Elton, Sato, Intermec, IDPRT all Thermal Printer.(Not include DYMO) | 【Worry-free Paper Jams】Thermal label paper has a smooth and clean surface and moderate thickness, so there is no need to worry about paper jams when printing labels in batches for commercial use. | 【Clear Printing】The thermal labels made of high-quality raw materials improve the work efficiency of packaging and identification operations. | 【Ultra-Strong Adhesive】Shipping labels made of high quality and high tack are very sticky and long lasting. It can stick to any surface when the goods in transportation, mailing and delivery. | 【Wide Using Range】Blank thermal printer paper provides people with a wide using range, such as cargo transportation, LOGO design, packaging sticker design, storage classification, packaging for small businessand so on.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > All-Purpose Labels",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B09WVYKZ31",
+              "brand_id": "br_57a2e9aa04611488",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "seller_id": "sl_57a2e9aa04611488",
+              "product_id": "B09WVYKZ31"
+            },
+            "distance": 1.2104859352111816
+          },
+          {
+            "id": "pd_office_products_B07GFVW9RZ",
+            "document": "Title: 2 x 3 Clear Gloss Rectangle Labels - Pack of 1,000 Transparent Glossy Labels, 100 Sheets - Inkjet Printer - Online Labels\nFeatures: BLANK 3\" x 2\" CLEAR GLOSS RECTANGLE LABELS - printable rectangular labels, 10 labels per sheet - inkjet compatible | MATERIAL QUALITIES - transparent glossy label stickers with a permanent adhesive virtually disappear for a no-label look, smudge-proof - sticks to metal, plastic, glass, tin, paper, cardboard etc | INCLUDED IN ORDER - 100 sheets of labels + ships in protective case, doubles as storage container + free activation to design software with every purchase | COMMON USES - perfect for labeling wax melts, jars, candles, product labeling, crafts and bath and body products - also great for shipping and mailing | INCLUDES ACTIVATION CODE FOR DESIGN SOFTWARE - every purchase includes activation code for Maestro Label Designer - code is located on packing slip\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "product_id": "B07GFVW9RZ",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_id": "pd_office_products_B07GFVW9RZ",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "seller_id": "sl_e062771b5a245a07",
+              "brand_id": "br_e062771b5a245a07",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description"
+            },
+            "distance": 1.2128252983093262
+          },
+          {
+            "id": "pd_office_products_B0B6QVDF6Q",
+            "document": "Title: Avery Printable Blank Square Labels, 2\" x 2\", Matte White, 120 Customizable Labels (22816)\nDescription: A simple way to display your creative side, these customizable small square labels make it easy to leave your mark. The classic white surface of these 2” x 2” blank printable labels allow your text and colorful graphics to stand out, resulting in a polished and professional finish. Our Print-to-the-Edge feature allows you to create eye-catching full bleed labels with sharp text and crisp images with no border or margin. Avoid printing misalignments and jams and ensure a clean printing job with our Sure Feed technology. Labels are quick and easy to apply with our patented Easy Peel label sheets with Pop-up Edge. Simply fold the sheet back to display the label edges for convenient and fast peeling. The TrueBlock label material also makes sure that nothing under the label will show through. Once applied, the permanent adhesive ensures the label stickers hold fast to smooth surfaces like paper, cardboard, plastic, glass and painted metals. Effortlessly create customized sticker labels with your own text, art and photos, or use the free templates from Avery Design & Print to design QR code labels, packaging labels, glass jar labels, lip balm, gift label stickers and more. Try it out today on the Avery site. This item comes with 12 labels per sheet and includes 10 sheets for a total of 120 blank white labels.\nFeatures: Create professional looking labels with matte white labels that allow your colors to pop; perfect for creating barcode labels, party favors, product labels, container labels and more | Get a more reliable feed through your printer with Avery blank labels featuring proprietary Sure Feed technology | Printable labels stick and stay to a variety of surfaces including paper, cardboard, plastic, glass and painted metal with permanent label adhesive that prevents peeling, curling and falling off | Easily customize your printable blank labels with your own text and graphics or use the free templates and designs on the Avery site | Design and print professional looking sticker labels with our full bleed, print-to-the-edge feature that prints right to the edge without a border or outline\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "doc_id": "pd_office_products_B0B6QVDF6Q",
+              "product_id": "B0B6QVDF6Q",
+              "brand_id": "br_a17cc5331ec70891",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "seller_id": "sl_a17cc5331ec70891"
+            },
+            "distance": 1.2167634963989258
+          },
+          {
+            "id": "pd_office_products_B07D8GM51Y",
+            "document": "Title: 1.1 x 3.5 Labels for DYMO Printers - 350 Labels Per Roll, 4 Rolls Totaling 1,400 Labels - Same As DYMO 30252 - Online Labels\nFeatures: BLANK 1-1/10\" x 3-1/2\" DYMO LABELS - printable roll labels with 1\" core size, compatible with direct thermal DYMO printers - 350 labels per roll | MATERIAL QUALITIES - smooth, bright white paper facesheet with an all-temperature permanent adhesive - sticks to metal, plastic, cardboard etc | INCLUDED IN ORDER - 4 rolls + ships in protective, plastic wrapping + free activation to design software with every purchase | COMMON USES - ideal for on-demand printing applications such as shipping, mailing, addressing, and inventory labeling - also great for warehouse use | INCLUDES ACTIVATION CODE FOR DESIGN SOFTWARE - every purchase includes activation code for Maestro Label Designer - code is located on packing slip | *Please note: these labels are not compatible with Brother, DYMO LabelWriter 550, DYMO LabelWriter 550 Turbo, or DYMO LabelWriter 5XL printers.\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Laser & Inkjet Printer Labels",
+            "metadata": {
+              "brand_id": "br_e062771b5a245a07",
+              "seller_id": "sl_e062771b5a245a07",
+              "product_id": "B07D8GM51Y",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "doc_id": "pd_office_products_B07D8GM51Y",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "category_code": "office_products"
+            },
+            "distance": 1.2191894054412842
+          },
+          {
+            "id": "pd_office_products_B09F7PSYLV",
+            "document": "Title: Candy Cane Address Labels / Gift Tags - 120 Labels\nDescription: Candy Cane Address Labels are perfect for sending your Christmas greetings out this holiday season. These beautiful labels can also be used as Gift tags for presents! The labels are compatible with standard address label templates such as Avery 5160. 30 Labels per 8 1/2\" x 11\" Sheet. Adhesive backed. Silver Foil. Works on Inkjet or Laser printers. 4 Sheets of 30 Address Labels = 120 Labels per pack\nFeatures: Dress up your holiday cards with festive labels | Package of 120 Address Labels | Inkjet & Laser printer compatible - Works with standard software | Double Candy Cane design | Each label measures 1\" x 2.58\" Inch\nCategory Path: Office Products > Office & School Supplies > Labels, Indexes & Stamps > Labels & Stickers > Address Labels",
+            "metadata": {
+              "product_id": "B09F7PSYLV",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_2d0bb396e28b6d3d",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "brand_id": "br_2d0bb396e28b6d3d",
+              "doc_id": "pd_office_products_B09F7PSYLV"
+            },
+            "distance": 1.2298483848571777
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 5,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "OfficeSmart",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:05:57+00:00",
+      "finished_at": "2026-03-19T18:05:57+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B0BW257NZP",
+            "document": "Title: Office Star 8500 Series Multi-Function Ergonomic Executive Office Chair with Seat Slider and Titanium Finish Base, Mid-Back, Diamond Blue Galaxy Fabric\nDescription: Work in comfort and style in the new Multi-Function Mid-Back Chair. Perfect for workers who spend extended periods of time at their work stations, this intelligently designed chair provides comfort and support to both your body and mind. Intelligently outfitted with a vertically adjustable ratchet back height adjustment, this chair is ideal for folks of large and small statures alike. The thick contoured molded back with built in lumbar support, and high quality foam seat affords for hours of cozy seating, minimizing fatigue and alleviating pressure on the spine. The one-touch pneumatic seating adjustments allow you to elevate to the perfect height while the deluxe multi-function control with forward tilt lets you adjust the seat and back angles to help reduce fatigue in your back and thighs. Complete with height and width adjustable arms with soft polyurethane foam pads and a durable heavy duty titanium finish base with dual wheel carpet casters that provide for effortless mobility across tile and carpet floors alike. With advanced design and quality construction, this seating option is no doubt an office favorite. Plus, with GREENGUARD certification you can rest easy knowing this computer chair produces low chemical emissions for improved indoor air quality. Incorporated in 1987, Office Star Products has become a leader in commercial office and residential furniture. Office Star Products - Furniture for Your World.\nFeatures: Thick padded contoured seat and back with built-in lumbar support | Ratchet back height adjustment and one-touch pneumatic seat height adjustment | Multi-function control with forward tilt and adjustable tilt tension with seat slider adjustment | Height and width adjustable arms with soft polyurethane foam pads | Overall size: 28” W x 25” D x 37.75-44.25” H - Approved for commercial use\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Managerial & Executive Chairs",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_785ac185b6599900",
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B0BW257NZP",
+              "brand_id": "br_785ac185b6599900",
+              "product_id": "B0BW257NZP",
+              "created_at": "2026-02-16T14:45:23+00:00"
+            },
+            "distance": 1.07294762134552
+          },
+          {
+            "id": "pd_office_products_B07Q2SCMFB",
+            "document": "Title: TOPSKY Executive Office Chair Large Leather Chair FILP Up Armrest Recline Locking Mechanism Memory Foam Seat(Black)\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Managerial & Executive Chairs",
+            "metadata": {
+              "product_id": "B07Q2SCMFB",
+              "brand_id": "br_6d40295037789a3a",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_6d40295037789a3a",
+              "category_code": "office_products",
+              "doc_id": "pd_office_products_B07Q2SCMFB"
+            },
+            "distance": 1.147162675857544
+          },
+          {
+            "id": "pd_office_products_B08JFXKBK9",
+            "document": "Title: Office Star DC Series Adjustable Drafting Chair with Foot Ring and Sculptured Foam Seat, Dillon Stratus Faux Leather\nDescription: This economical Drafting Chair allows you to sit comfortably while the back height and seat depth adjustment capabilities personalize the way you work. Features include a one-touch pneumatic seat height adjustment and a sculptured foam seat and back. A heavy duty nylon base, and a height adjustable foot ring enhances your posture. Outfitted with dual wheel carpet casters, treat yourself to an office chair that moves smoothly and ergonomically performs affordably. This product has achieved GREENGUARD Certification, meaning it is recognized as an interior product made with materials that have low chemical emissions, improving the quality of the air in which it is used. Incorporated in 1987, Office Star Products has become a leader in commercial office and residential furniture. Office Star Products - Furniture for Your World.\nFeatures: Features one-touch pneumatic seat height adjustment and a sculptured foam seat and back that allows you to sit comfortably and personalize the way you work | Height adjustable foot ring enhances your posture, while heavy duty nylon base with dual wheel carpet casters allow you to move smoothly and efficiently | Approved for commercial use | GREENGUARD Certified - an interior product made with materials that have low chemical emissions, improving the quality of the air in which it is used | Overall Size: 23.5” W x 22.75” D x 38.5-48.5” H; Seat Size: 17.25” W x 17.5” D x 2.5” T; Back Size: 17.5” W x 11.75” H x 1.5” T; Seat Range: 24” - 34”\nCategory Path: Office Products > Office Furniture & Lighting > Chairs & Sofas > Drafting Chairs",
+            "metadata": {
+              "doc_id": "pd_office_products_B08JFXKBK9",
+              "brand_id": "br_785ac185b6599900",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "product_id": "B08JFXKBK9",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "seller_id": "sl_785ac185b6599900",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1543253660202026
+          },
+          {
+            "id": "pd_office_products_B08P3KYHHF",
+            "document": "Title: Uncommon Desks Desk Pad Organizer - Home & Office Desktop Protector - 32\"x18\" Embossed Writing Blotter - Computer Organizing Accessories - Keyboard Mouse Mat w/Minimalist Cell Phone Stand (Sky Blue)\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Mouse Pads & Wrist Rests > Mouse Pads",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_90933832ddd210de",
+              "is_authoritative": true,
+              "product_id": "B08P3KYHHF",
+              "category_code": "office_products",
+              "brand_id": "br_90933832ddd210de",
+              "doc_id": "pd_office_products_B08P3KYHHF",
+              "doc_type": "product_description"
+            },
+            "distance": 1.1615355014801025
+          },
+          {
+            "id": "pd_office_products_B07GVPWZK5",
+            "document": "Title: Executive Office Solutions Professional Business Padfolio Portfolio Organizer Interview Folder with Notepad and Removable 3 Ring Binder, Card Slots, Multiple Zippered Pockets – Almond Brown (PAD15)",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "brand_id": "br_949f05ba3c025656",
+              "doc_id": "pd_office_products_B07GVPWZK5",
+              "seller_id": "sl_949f05ba3c025656",
+              "product_id": "B07GVPWZK5",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1668872833251953
+          },
+          {
+            "id": "pd_office_products_B0B4W469V9",
+            "document": "Title: BYNSOE 4-Shelf Mobile Printer Stand with Storage Shelves, Large Printer Cart Desk Machine Stand Storage Rack with Wheels for Home Office (with Drawer)\nDescription: Product Description Size: 45.3*21.3*15.7 Weight: 48.LBS Color: black\nFeatures: 【AMPLE STORAGE & BACK PANEL】: Featured with 4-tier shelves, a great storage solution to keep printers, scanners and fax machines within reach, while keep your office supplies neatly. Additional back board is a good idea to prevent items from falling down while strengthen load-bearing and stability of whole printer table.A storage pocket on the side for magazines, books, cell phones and more. | 【MULTIFUNCTIONAL STORAGE STAND】: this printer stand fits neatly beside desk to free up your work space, also can be used as a kitchen microwave cart, bookshelf, machine cart, flower stand and gaming storage rack to create space in the room. | 【SOLID CONSTRUCTION】: Scratch-resistant laminate top accommodates most office machines. High grade steel frame makes the printer table stand durable and keeps your stand secure. Graceful arc design prevents injuries and can be used as an armrest to easily move. | 【MOVES EVERYWHERE】: Equipped with 360° swivel casters, this rolling printer cart can be moved around flexibly and silently. Built-in brakes are lockable to keep the cart in position. | 【EASY TO ASSEMBLY】: It is convenient to assemble the rolling machine cart by 2 adults with instruction enclosed. If you have any question, please contact our customer service for assistance.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Platforms, Stands & Shelves > Printer Stands",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B0B4W469V9",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_9b60cc932d37f51f",
+              "doc_id": "pd_office_products_B0B4W469V9",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_9b60cc932d37f51f",
+              "category_code": "office_products"
+            },
+            "distance": 1.1702017784118652
+          },
+          {
+            "id": "pd_office_products_B01COQTA5I",
+            "document": "Title: PPAPPAPPIYO Blue Paper Business Cards (100) Paper Blue01- Blank\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Business Cards",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "seller_id": "sl_3b21789462f198f1",
+              "product_id": "B01COQTA5I",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_id": "pd_office_products_B01COQTA5I",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.1828391551971436
+          },
+          {
+            "id": "pd_office_products_B0BNG1VGCL",
+            "document": "Title: BeizHouseware Desk File Organizer and Accessories Storage, 4 Tier Desk Paper Tray Organizer for Letter/A4, Desktop Organization for Office, Workspace, Dorm to Collect Office Supplies (Black)\nFeatures: 【Unique stacked shelf design】Multi-purpose in use, this desk organization is superb for holding letters or arranging stationary. It is elegant, easy to use, and can be placed anywhere on your workstation for straightforward access | 【Ideal for those with piles of documents】 With more than enough room to organize just about any workspace (4 paper trays), is perfect for A4 files, papers and bills, this desktop organizer won’t leave you wanting for space, plus the top tray is great for stationary and bits and bobs. | 【User-friendly】Made from lightweight mesh metal, this paper organizer for desk is not only easy to assemble but once constructed is durable for longevity in the home office. This office organization is perfect for anyone who pays attention to the neatness of the desktop | 【Space-saving】The compact design of this product offers a great opportunity for arranging and planning when working from home, making it easy and bringing a professional look to your office space.It is suitable used for office, home, work, school, classroom, workspace | 【Stury and Durable】 Made of sturdy black wire mesh structure with powder coated surface, smooth and corrosion-resistant. Non-slip feet can keep the product stable\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Letter Trays & Stacking Supports",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B0BNG1VGCL",
+              "category_code": "office_products",
+              "brand_id": "br_40904bee8558d1fb",
+              "product_id": "B0BNG1VGCL",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_40904bee8558d1fb"
+            },
+            "distance": 1.1830977201461792
+          },
+          {
+            "id": "pd_office_products_B0B1W1RJBG",
+            "document": "Title: 2023 Desk Weekly Gallery Leather Planner - Key West Raspberry - 8x5.5\"\nDescription: Two pages per week format, with all the reference details one could want. Months at a glance, ample Notes and Reference sections, and world maps included. All elegantly bound in bonded or simulated leather. Book Bound. Choice of bonded or simulated leather. Soft Cover Book Bound. Choice of bonded or simulated leather. Soft Cover 8\" x 5.5\" 8\" x 5.5\" 192 pages 192 pages Open format on weekly pages.\nFeatures: Click the dropdown for full color selection. Elegantly bound in rich, durable bonded leather made to stand the test of time. Features stylish gold-gilded page edges finished off with a ribbon bookmarker for keeping track of one's place. | Main Section – Single page monthly spreads in the front, a full spread dedicated to each week starting on Monday and ends on Sunday. Also includes additional Notes pages in the back. | Jam-packed with all the year’s moon phases, U.S. holidays, and more. A page at the end for your personal information for reference and to help your planner find its way home should you ever misplace it. | **NEW** Add a line of personalization by selecting a variant with personalization in the main image. Please note that all personalized products are considered a final sale. | Handcrafted in Maine using high-quality imported and domestic materials. Guaranteed for Life.\nCategory Path: Office Products > Office & School Supplies > Calendars, Planners & Personal Organizers > Planners, Refills & Covers > Planners",
+            "metadata": {
+              "category_code": "office_products",
+              "brand_id": "br_59397d742045bcef",
+              "seller_id": "sl_59397d742045bcef",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_id": "pd_office_products_B0B1W1RJBG",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "product_id": "B0B1W1RJBG"
+            },
+            "distance": 1.1945860385894775
+          },
+          {
+            "id": "pd_office_products_B096Z4NJLV",
+            "document": "Title: Hodiczk Small Desk Shelf Organizer White with Drawer Cute Desktop Organizer Shelf Storage Plastic Kawai Desktop Bookshelf Hutch for Home, School, Office\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Platforms, Stands & Shelves > Desktop & Off-Surface Shelves",
+            "metadata": {
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B096Z4NJLV",
+              "brand_id": "br_e771686d4e6fa6a1",
+              "category_code": "office_products",
+              "seller_id": "sl_e771686d4e6fa6a1",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "product_id": "B096Z4NJLV"
+            },
+            "distance": 1.195969581604004
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 6,
+      "tool_name": "chroma_amz_bench_long_reviews_search",
+      "source_name": "amz_bench_long_reviews",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "OfficeSmartLabels",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:06:01+00:00",
+      "finished_at": "2026-03-19T18:06:01+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_long_reviews",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "lr_0f7c6b0a2c25e682",
+            "document": "Review Title: Great for Home Office\nReview Text: This set of file folders and hanging folders is great for the home office. At first I was puzzled because it doesn't come with those clear plastic tabs for labeling. Then after reading other reviews, I figured out that you should crease the bottom and then that allows the file folders to peek up over the edge so you can see the label on it. That made sense. And I hated those little clear plastic tabs, so I was good with this. The file folders aren't anything special. They're the manila color, with a thickness comparable to other standard file folders. The hanging folders are fine. This set allowed me to organize some stuff for my husband's business.",
+            "metadata": {
+              "doc_type": "long_review",
+              "doc_id": "lr_0f7c6b0a2c25e682",
+              "source": "amazon_2023/reviews",
+              "created_at": "2020-02-25T01:55:41+00:00",
+              "category_code": "office_products",
+              "product_id": "B082CMYXH5",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "is_authoritative": false
+            },
+            "distance": 1.135969638824463
+          },
+          {
+            "id": "lr_74101c500c7c220d",
+            "document": "Review Title: Avery address labels\nReview Text: My 83 year old Mom requested these.  She likes to print her own labels.  I do recommend you look at measurements, draw on a piece of paper the dimensions so you can see the size. These are in my opinion the perfect return label size, but everyone likes something different.  She has an apple inkjet printer and she reports they work.  Having said all of that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "product_id": "B0B6QRHB36",
+              "category_code": "office_products",
+              "doc_id": "lr_74101c500c7c220d",
+              "source": "amazon_2023/reviews",
+              "created_at": "2021-06-17T19:52:17+00:00",
+              "is_authoritative": false,
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "doc_type": "long_review"
+            },
+            "distance": 1.1787400245666504
+          },
+          {
+            "id": "lr_77e86cb5fab08710",
+            "document": "Review Title: Avery address labels\nReview Text: Purchased these at the request of my Mom.  She likes to print her own labels.  These work perfectly with her apple printer. Having said all of that, I never hesitate to update my reviews should new info seem useful.",
+            "metadata": {
+              "doc_id": "lr_77e86cb5fab08710",
+              "created_at": "2021-06-17T19:50:21+00:00",
+              "doc_type": "long_review",
+              "category_code": "office_products",
+              "product_id": "B0B6QRY1ZB",
+              "is_authoritative": false,
+              "source": "amazon_2023/reviews",
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA"
+            },
+            "distance": 1.189806580543518
+          },
+          {
+            "id": "lr_07ed2ea22f33dbf6",
+            "document": "Review Title: Updated Label Maker\nReview Text: My husband has had a Brother label maker for years. There are so many things I like about this updated version. First of all, the shape is better. The old one was wider and a little bigger. It was definitely a 2 handed gadget. This one is more of a one handed unit. I like that it has the wrist strap, though it is a bit bulky to wear around your wrist for very long. Most of the controls or buttons are the same, but this one has features that the other doesn't. This one can make cable flags and tags. This is awesome! My husband plans to label all of his computer and accessory cables. The only thing I don't like about it is that it requires batteries and doesn't include them. So many items have a battery inside and you just have to charge it with a USB cable (which you could label!). Traditional batteries is so yesterday. Plus, it requires 6 batteries so it exhausted all of my AAA size ones. Other than that, I am very pleased and happy with this label maker.",
+            "metadata": {
+              "doc_id": "lr_07ed2ea22f33dbf6",
+              "is_authoritative": false,
+              "created_at": "2021-07-27T00:52:42+00:00",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "source": "amazon_2023/reviews",
+              "category_code": "office_products",
+              "doc_type": "long_review",
+              "product_id": "B08G1YLR3C"
+            },
+            "distance": 1.19528067111969
+          },
+          {
+            "id": "lr_e0494fe79247d54a",
+            "document": "Review Title: Fantastic !\nReview Text: With the labels, comes an activation code to use their design service for free.  You can add photos, text, all sorts of options.  Also keeps your finished designs for you to reuse.  You can print your own or they will print for you.  I printed my own saving me money. So for the cost of the blank labels, I am able to print a  professional looking label.  Easy, Easy to use.  Hundreds of templates to go with whatever label, paper or cards you choose.<br />  Great Produce, you won't be disappointed.",
+            "metadata": {
+              "source": "amazon_2023/reviews",
+              "created_at": "2020-04-25T15:24:08+00:00",
+              "doc_type": "long_review",
+              "product_id": "B0773VVK86",
+              "user_id": "AH6PLOGWYIVIWLJTY756BHNFD4YA",
+              "doc_id": "lr_e0494fe79247d54a",
+              "is_authoritative": false,
+              "category_code": "office_products"
+            },
+            "distance": 1.2039589881896973
+          },
+          {
+            "id": "lr_d0c7c7be99c61c0e",
+            "document": "Review Title: It Works!\nReview Text: My daughter lives away at college. She sells a lot of her old clothes on Poshmark. She doesn't have a printer in her apartment, so she has to trek over to the office if she wants to print anything such as labels. It's not always convenient to do so. Now she can print labels from her room! She has a Mac. We followed the steps for setting it up and it wasn't working. Basically it wasn't recognizing the printer and it wasn't showing up as available. My husband emailed customer support and they finally got it working. She ended up having to download an app to her iPhone and prints from her phone. She's thrilled that it is working! The shipping labels come out nicely. She is pleased.",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_id": "lr_d0c7c7be99c61c0e",
+              "created_at": "2021-12-14T23:16:54+00:00",
+              "product_id": "B09H6VL75C",
+              "source": "amazon_2023/reviews",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "doc_type": "long_review",
+              "is_authoritative": false
+            },
+            "distance": 1.2125152349472046
+          },
+          {
+            "id": "lr_5a037b90ee66c678",
+            "document": "Review Title: Avery Labels Are Always Good\nReview Text: I was worried that these labels might peel off in my printer and jam it up.  They stayed affixed firmly to the backing sheet and yet were not hard to peel off for use.  Note these are RETURN address labels, so they are quite small.  If you have more than a 3 line address, the printing can get very tiny.  At least you get a lot per page and per package.<br /><br />Avery always has templates for all their labels and they are easy to get to, but they always seem to want your name and e-mail address before they will let you get to the template.  I would imagine they want to send you advertising.<br /><br />Avery is the best quality and I would encourage you to always buy them, even if they are slightly more expensive.  The bargain brands just don't always work as well.  I have had Avery labels on the shelf for years that still work well.  Some of the bargain brands can dry up and come loose sooner.  Avery apparently knows labels very well and the label business.",
+            "metadata": {
+              "created_at": "2011-02-10T21:32:52+00:00",
+              "user_id": "AFAIJYOUO3NAWLBDIKTQSC3DASWA",
+              "category_code": "office_products",
+              "doc_id": "lr_5a037b90ee66c678",
+              "source": "amazon_2023/reviews",
+              "doc_type": "long_review",
+              "product_id": "B0B6QS85VW",
+              "is_authoritative": false
+            },
+            "distance": 1.214986801147461
+          },
+          {
+            "id": "lr_192d8a2612f5e057",
+            "document": "Review Title: Labels\nReview Text: This is definitely a good value. You get a lot of labels for a good price. The labels are decent. I didn't have any problems with printing on them. The adhesion seems good. I did find them to be a little difficult to peel off the sheets. Other than that, no problems. This will probably last me a long while.",
+            "metadata": {
+              "created_at": "2022-10-31T00:23:13+00:00",
+              "source": "amazon_2023/reviews",
+              "product_id": "B0BRQ1VL2Y",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "doc_id": "lr_192d8a2612f5e057",
+              "doc_type": "long_review",
+              "is_authoritative": false,
+              "category_code": "office_products"
+            },
+            "distance": 1.2155406475067139
+          },
+          {
+            "id": "lr_315c96adfc5b04b1",
+            "document": "Review Title: Worked Well!\nReview Text: My husband recently became a small business owner. This was his first time having to distribute W-2's. The forms worked well with QuickBooks Pro. There are 2 forms per sheet and they are perforated. They tear apart easily after being folded/creased. They are labeled clearly so you know which copy is which. He only has 5 employees, including himself, so he had plenty of extras just in case. Envelopes are included. It was a pretty easy process from start to finish and ordering these was more convenient than going to the store.",
+            "metadata": {
+              "doc_type": "long_review",
+              "category_code": "office_products",
+              "is_authoritative": false,
+              "created_at": "2020-01-18T01:31:08+00:00",
+              "user_id": "AHV6QCNBJNSGLATP56JAWJ3C4G2A",
+              "source": "amazon_2023/reviews",
+              "doc_id": "lr_315c96adfc5b04b1",
+              "product_id": "B076Z74LKR"
+            },
+            "distance": 1.2316265106201172
+          },
+          {
+            "id": "lr_e13f2bd2e6a132e2",
+            "document": "Review Title: Avery marking tags\nReview Text: Taking part in the annual neighborhood garage sale and these work perfectly for things that cant have stickers for whatever reason.  They are large enough to put a price on and perhaps a name or something.  I would recommend them.",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/reviews",
+              "is_authoritative": false,
+              "user_id": "AFZUK3MTBIBEDQOPAK3OATUOUKLA",
+              "doc_id": "lr_e13f2bd2e6a132e2",
+              "doc_type": "long_review",
+              "product_id": "B0B6QSLDZ1",
+              "created_at": "2017-01-15T19:52:16+00:00"
+            },
+            "distance": 1.2365810871124268
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 7,
+      "tool_name": "chroma_amz_bench_policy_docs_search",
+      "source_name": "amz_bench_policy_docs",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "OfficeSmartLabels",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:06:06+00:00",
+      "finished_at": "2026-03-19T18:06:06+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_policy_docs",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pl_office_products_B004WO6KNQ",
+            "document": "Category: office_products\nSeller: Label Outfitters\nProduct: 1,000 Label Outfitters® 4” x 2” Glossy White Laser Printer Shipping Labels – 100 Sheets\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "doc_id": "pl_office_products_B004WO6KNQ",
+              "product_id": "B004WO6KNQ",
+              "is_authoritative": false,
+              "source": "amazon_2023/meta_synth_policy",
+              "category_code": "office_products",
+              "seller_id": "sl_3a9bf0f5d55e9980",
+              "brand_id": "br_3a9bf0f5d55e9980",
+              "doc_type": "policy_doc",
+              "created_at": "2026-02-16T14:46:08+00:00"
+            },
+            "distance": 0.8427444696426392
+          },
+          {
+            "id": "pl_office_products_B07GFVW9RZ",
+            "document": "Category: office_products\nSeller: Online Labels\nProduct: 2 x 3 Clear Gloss Rectangle Labels - Pack of 1,000 Transparent Glossy Labels, 100 Sheets - Inkjet Printer - Online Labels\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "product_id": "B07GFVW9RZ",
+              "doc_type": "policy_doc",
+              "doc_id": "pl_office_products_B07GFVW9RZ",
+              "seller_id": "sl_e062771b5a245a07",
+              "brand_id": "br_e062771b5a245a07",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "is_authoritative": false,
+              "source": "amazon_2023/meta_synth_policy"
+            },
+            "distance": 0.8668310642242432
+          },
+          {
+            "id": "pl_office_products_B00CR6F172",
+            "document": "Category: office_products\nSeller: HouseLabels\nProduct: HOUSELABELS 3\" x 2\" Large Barcode Labels on 1\" Core Compatible with Zebra and Rollo Printers, 3 Rolls / 750 Labels per Roll\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "doc_id": "pl_office_products_B00CR6F172",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "is_authoritative": false,
+              "source": "amazon_2023/meta_synth_policy",
+              "doc_type": "policy_doc",
+              "brand_id": "br_fc12d966be575b23",
+              "product_id": "B00CR6F172",
+              "seller_id": "sl_fc12d966be575b23"
+            },
+            "distance": 0.8966712951660156
+          },
+          {
+            "id": "pl_office_products_B0096XY1ZW",
+            "document": "Category: office_products\nSeller: AVERY\nProduct: labels - 25 pcs.\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "is_authoritative": false,
+              "doc_type": "policy_doc",
+              "source": "amazon_2023/meta_synth_policy",
+              "doc_id": "pl_office_products_B0096XY1ZW",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "seller_id": "sl_a17cc5331ec70891",
+              "category_code": "office_products",
+              "brand_id": "br_a17cc5331ec70891",
+              "product_id": "B0096XY1ZW"
+            },
+            "distance": 0.9313114285469055
+          },
+          {
+            "id": "pl_office_products_B09F7PSYLV",
+            "document": "Category: office_products\nSeller: Desktop Publishing Supplies, Inc.\nProduct: Candy Cane Address Labels / Gift Tags - 120 Labels\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "category_code": "office_products",
+              "product_id": "B09F7PSYLV",
+              "doc_id": "pl_office_products_B09F7PSYLV",
+              "doc_type": "policy_doc",
+              "is_authoritative": false,
+              "seller_id": "sl_2d0bb396e28b6d3d",
+              "brand_id": "br_2d0bb396e28b6d3d",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "source": "amazon_2023/meta_synth_policy"
+            },
+            "distance": 0.9365643262863159
+          },
+          {
+            "id": "pl_office_products_B07HFK7X75",
+            "document": "Category: office_products\nSeller: STORE SMART\nProduct: StoreSMART - Peel & Stick 1\" x 4\" Shelf Tag/Label Holders - 25-Pack - Open Long Side - SPCSTB2432L-25\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "doc_type": "policy_doc",
+              "is_authoritative": false,
+              "brand_id": "br_2f13f8b4d502bd28",
+              "source": "amazon_2023/meta_synth_policy",
+              "seller_id": "sl_2f13f8b4d502bd28",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_id": "pl_office_products_B07HFK7X75",
+              "product_id": "B07HFK7X75",
+              "category_code": "office_products"
+            },
+            "distance": 0.9368653893470764
+          },
+          {
+            "id": "pl_office_products_B00F63EYUI",
+            "document": "Category: office_products\nSeller: Office Depot\nProduct: Office Depot White Inkjet/Laser Return Address Labels, 2/3in. x 1 3/4in., Pack Of 1,500, 505-O004-0015\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "category_code": "office_products",
+              "doc_id": "pl_office_products_B00F63EYUI",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "doc_type": "policy_doc",
+              "source": "amazon_2023/meta_synth_policy",
+              "is_authoritative": false,
+              "seller_id": "sl_84801bc0ed5f8fcc",
+              "product_id": "B00F63EYUI",
+              "brand_id": "br_84801bc0ed5f8fcc"
+            },
+            "distance": 0.9506062269210815
+          },
+          {
+            "id": "pl_office_products_B07D8GM51Y",
+            "document": "Category: office_products\nSeller: Online Labels\nProduct: 1.1 x 3.5 Labels for DYMO Printers - 350 Labels Per Roll, 4 Rolls Totaling 1,400 Labels - Same As DYMO 30252 - Online Labels\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "doc_id": "pl_office_products_B07D8GM51Y",
+              "seller_id": "sl_e062771b5a245a07",
+              "doc_type": "policy_doc",
+              "is_authoritative": false,
+              "brand_id": "br_e062771b5a245a07",
+              "category_code": "office_products",
+              "product_id": "B07D8GM51Y",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "source": "amazon_2023/meta_synth_policy"
+            },
+            "distance": 0.9580889940261841
+          },
+          {
+            "id": "pl_office_products_B0BTJYXSNY",
+            "document": "Category: office_products\nSeller: ARTISTIC DIRECT\nProduct: Graduation Silver Foil Rolled Address Labels/Roll of 250 Personalized Address Labels/Designer Return Address Stickers in Elegant Plastic Dispenser\nPolicy Notes:\nReturn eligibility and shipping constraints vary by listing and seller.\nSupport and warranty terms are determined by seller and manufacturer records.",
+            "metadata": {
+              "brand_id": "br_95340f4707b16067",
+              "is_authoritative": false,
+              "product_id": "B0BTJYXSNY",
+              "source": "amazon_2023/meta_synth_policy",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "category_code": "office_products",
+              "doc_id": "pl_office_products_B0BTJYXSNY",
+              "doc_type": "policy_doc",
+              "seller_id": "sl_95340f4707b16067"
+            },
+            "distance": 0.9743514060974121
+          },
+          {
+            "id": "pl_office_products_B0762LWQ38",
+            "document": "Category: office_products\nSeller: Supply360\nProduct: Personalized Business Desk NamePlate, Genuine Solid Walnut, 2\" x 10\" Black/Gold Nameplate\nPolicy Notes:\nMaximum Supported Lines: 2",
+            "metadata": {
+              "product_id": "B0762LWQ38",
+              "category_code": "office_products",
+              "is_authoritative": false,
+              "brand_id": "br_a613473c697ce8fb",
+              "doc_type": "policy_doc",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "doc_id": "pl_office_products_B0762LWQ38",
+              "source": "amazon_2023/meta_synth_policy",
+              "seller_id": "sl_a613473c697ce8fb"
+            },
+            "distance": 0.9839226603507996
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 112125,
+    "output_tokens": 880,
+    "total_tokens": 113005,
+    "prompt_eval_count": 112125,
+    "eval_count": 880
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/sql_chains_v3.jsonl",
+    "instance_id": "mh3_04_0004",
+    "template_id": "mh3_04",
+    "group": "multi_hop",
+    "hop_count": 3,
+    "category_code": "office_products",
+    "expected_answer": {
+      "seller_name": "OfficeSmartLabels",
+      "price": 12.24,
+      "currency": "USD"
+    },
+    "expected_tools": [
+      "brands",
+      "product_master",
+      "offers_office_products",
+      "sellers"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "brands",
+        "action": "resolve brand_name -> brand_id",
+        "inputs": {
+          "brand_name": "OfficeSmartLabels"
+        },
+        "outputs": {
+          "brand_id": "br_1ee9b93e22adb070"
+        }
+      },
+      {
+        "step_id": "s2",
+        "table": "product_master",
+        "action": "count products by brand",
+        "inputs": {
+          "brand_id": "br_1ee9b93e22adb070"
+        },
+        "outputs": {
+          "product_count": 1
+        }
+      },
+      {
+        "step_id": "s3",
+        "table": "offers_office_products",
+        "action": "lowest offer across brand products",
+        "inputs": {
+          "brand_id": "br_1ee9b93e22adb070"
+        },
+        "outputs": {
+          "offer_id": "of_07a199d1179d2f97",
+          "product_id": "B01N5DNPTQ",
+          "seller_id": "sl_1ee9b93e22adb070",
+          "price": 12.24,
+          "currency": "USD"
+        }
+      },
+      {
+        "step_id": "s4",
+        "table": "sellers",
+        "action": "resolve seller_id -> seller_name",
+        "inputs": {
+          "seller_id": "sl_1ee9b93e22adb070"
+        },
+        "outputs": {
+          "seller_name": "OfficeSmartLabels"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "run_id": "b5809da2-9359-4ec4-b427-638c50037734",
+  "started_at": "2026-03-18T15:49:32+00:00",
+  "finished_at": "2026-03-18T15:49:46+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What are the product ID and document ID for the product description that includes the 100% Satisfaction Guarantee with 180 days money back and lifetime support for Airpods accessories?",
+  "final_answer": "Based on the search results, the product description that includes the \"100% Satisfaction Guarantee with 180 days money back and lifetime support\" for Airpods accessories is:\n\n- **Product ID**: `B08JYXM5XD`\n- **Document ID**: `pd_electronics_B08JYXM5XD`\n\nThis document explicitly states: \"offers 100% Satisfaction Guarantee -180 days money back and lifetime technique support.\"",
+  "reasoning_chunks": [
+    "The user is asking for product ID and document ID for a product description that includes specific guarantee terms: \"100% Satisfaction Guarantee with 180 days money back and lifetime support for Airpods accessories\".\n\nI need to search for product descriptions that contain this information. I should use the chroma_amz_bench_product_descriptions_search function with a query text that includes the key terms from the guarantee.\n\nLet me construct a semantic query that captures the key elements:\n- \"100% Satisfaction Guarantee\"\n- \"180 days money back\"\n- \"lifetime support\"\n- \"Airpods accessories\"\n\nI'll use this as the query_text parameter."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for product ID and document ID for a product description that includes specific guarantee terms: \"100% Satisfaction Guarantee with 180 days money back and lifetime support for Airpods accessories\".\n\nI need to search for product descriptions that contain this information. I should use the chroma_amz_bench_product_descriptions_search function with a query text that includes the key terms from the guarantee.\n\nLet me construct a semantic query that captures the key elements:\n- \"100% Satisfaction Guarantee\"\n- \"180 days money back\"\n- \"lifetime support\"\n- \"Airpods accessories\"\n\nI'll use this as the query_text parameter."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"100% Satisfaction Guarantee 180 days money back lifetime support Airpods accessories\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "Based on the search results, the product description that includes the \"100% Satisfaction Guarantee with 180 days money back and lifetime support\" for Airpods accessories is:\n\n- **Product ID**: `B08JYXM5XD`\n- **Document ID**: `pd_electronics_B08JYXM5XD`\n\nThis document explicitly states: \"offers 100% Satisfaction Guarantee -180 days money back and lifetime technique support.\""
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "100% Satisfaction Guarantee 180 days money back lifetime support Airpods accessories",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:49:39+00:00",
+      "finished_at": "2026-03-18T15:49:39+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B074ZYJWPV",
+            "document": "Title: 20 Piece (10 Pairs) Ear Hooks Silicone Tips Covers Accessories Compatible With Apple Airpods & Earpods Headphones Earphone Earbuds, One Size Fits All (White)\nDescription: Tiehnom 20 Piece (10 Pairs) AirPod Ear Hooks For Airpods and EarPods, Silicone Ear Hooks Covers Accessories for Apple Headphones Earphone Earbuds, One Size Fits All PACKAGE CONTAINS: 10 Pairs (10x rights, 10x lefts) COMPATIBLE WITH: APPLE AIRPODS iPhone 5 earpods iPhone 6 earpods iPhone 7 earpods iPhone 8 earpods iPhone X earpods INSTRUCTIONS: Simply place your airpods, earpods in the ear hook cover and you are good to go. we offer our costumers a LIFETIME SUPPORT so you can use it with no fear of damaging. PLEASE NOTE: -AIRPODS OR EARPODS NOT INCLUDED -AIRPOD HOOKS DOES NOT FIT IN THE CHARGING CASE\nFeatures: PERFECT YOUR AIRPODS. Your wireless Apple Airpods is beautiful and magical and its really worth it to have, but what about the fit, does it feel lose sometimes, does it fall out from time to time, are you nervous while working out that you might lose them, This ear hook is your perfect solution to complete and secure your Apple Airpods and at the same time adding a better sound quality performance. | PATENT DESIGNED FOR AIRPODS & EARPODS. This USA designed ear hooks is designed to perfectly fit Apple Airpods and Apple Earpods, we have done countless prototypes samples and testing till we got the perfect fit that will add security and comfort while using your Airpods & Earpods, This is designed and tested to fit all sizes ears. | MATERIAL. Made out of silicone to make sure your Airpods should stay tight in your ears while giving it an extra look of style, and the thickness is designed to ensure long-lasting comfort to your ears, This is specially designed to not interfere with the sensor controls and you will be able to use all functions as regular. | PLEASE NOTE. The perfected Apple design makes it impossible to make such an item to fit in your charging case so that is why it will NOT FIT IN THE CHARGING CASE, it only takes a few seconds to apply it on your airpods and one second to remove it, that's why we added 10 pairs in the pack just in case you will lose it while charging so you should always have extra pairs to use. (AIRPODS OR EARPODS NOT INCLUDED) | 100 PERCENT LIFETIME WARRANTY.  We understand that you will have to remove it every time you charge your airpods and it might get damaged that is why we added 10 pairs and we offer our costumers a LIFETIME WARRANTY so you can use it with no fear of damaging, If you experience any problem with the item please don't hesitate to contact us and we will get back to you within hours and make sure to keep you satisfied :-)\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Earpads",
+            "metadata": {
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "doc_id": "pd_electronics_B074ZYJWPV",
+              "product_id": "B074ZYJWPV",
+              "source": "amazon_2023/meta",
+              "category_code": "electronics",
+              "seller_id": "sl_d208d95cf8b4abff",
+              "is_authoritative": true,
+              "doc_type": "product_description"
+            },
+            "distance": 0.7027758359909058
+          },
+          {
+            "id": "pd_electronics_B0949F55S3",
+            "document": "Title: Compatible with Penguin AirPods Case Pro, Kids Teens Girls Boys Women Protective Silicone Skin for Penguin AirPod Case, Funny Kawaii Fashion Cartoon 3D Cute Cover for AirPods Pro Penguin（Penguin）\nFeatures: 【Compatible Models】 This Airpods case compatible with Apple Airpods Pro. (Please note AirPods and AirPods Charging Case not included.) | 【Easy to Use】 - This AirPods case cover with a Carabiner for easy carrying. And the cutout is accurate to ensure that the charging port is properly connected. | 【Full Access】 Precise cutout offers a free access to the charging port.Fits snugly over the charging case. | 【Full Protection】 Fully covered design protects your Apple AirPods . Keeps your device safe from damage and scratches, Features a smooth finish that won't come off with day-to-day use. | 【Warranty】 We provide 12 months free warranty and 24-hour professional customer service. If you are not completely satisfied, contact us immediately! This warranty is exclusive to sales through \" Moydolo \"only and purchases made through unauthorized re-sellers will not be covered by this same manufacturer’s warranty.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "category_code": "electronics",
+              "product_id": "B0949F55S3",
+              "seller_id": "sl_4610260a05443dc6",
+              "doc_id": "pd_electronics_B0949F55S3",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "is_authoritative": true,
+              "brand_id": "br_4610260a05443dc6",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.7550468444824219
+          },
+          {
+            "id": "pd_electronics_B0B1HGJC84",
+            "document": "Title: Compatible with AirPods 2/1 Case Noodles Cup, Kids Teens Girls Boys Women Kawaii Cartoon 3D Skin for Airpod Case, Protective Silicone Character Funny Fashion Cute Cover for AirPods 2 1 （Noodles Cup）\nFeatures: 【Compatible Models】 This Airpods case compatible with Apple Airpods 1 and 2. (Please note AirPods and AirPods Charging Case not included.) | 【Easy to Use】 - This AirPods case cover with a Carabiner for easy carrying. And the cutout is accurate to ensure that the charging port is properly connected. | 【Full Access】 Precise cutout offers a free access to the charging port.Fits snugly over the charging case. | 【Full Protection】 Fully covered design protects your Apple AirPods . Keeps your device safe from damage and scratches, Features a smooth finish that won't come off with day-to-day use. | 【Warranty】 We provide 12 months free warranty and 24-hour professional customer service. If you are not completely satisfied, contact us immediately! This warranty is exclusive to sales through \" Moydolo \"only and purchases made through unauthorized re-sellers will not be covered by this same manufacturer’s warranty.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "doc_type": "product_description",
+              "product_id": "B0B1HGJC84",
+              "source": "amazon_2023/meta",
+              "category_code": "electronics",
+              "seller_id": "sl_4610260a05443dc6",
+              "doc_id": "pd_electronics_B0B1HGJC84",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true,
+              "brand_id": "br_4610260a05443dc6"
+            },
+            "distance": 0.7963330149650574
+          },
+          {
+            "id": "pd_electronics_B08JYXM5XD",
+            "document": "Title: Airpods Case, Airpods Accessories Kits, 2 Pack Protective Silicone Cover Apple Airpods Anti-Lost Airbag Belt, for Apple AirPods 2nd 1st Generation (Black+White)\nDescription: offers 100% Satisfaction Guarantee -180 days money back and lifetime technique support. Airpods Case, Airpods Accessories Kits, 11 in 1 Protective Silicone Cover and Skin for Apple Airpods with Anti-lost Airpods Strap, Airpods Watch band Holder, Airpods Ear Hook  Airpods Case is made from premium quality silicone material. Shock & Dust Resistant, Friendly to skin, Durable, Flexible, Portable and Lightweight. No need to worry about the apple airpods will loss! Perfects for gym, exercise, travel, hiking, cycling, running and any other outdoor activities even in rainy and snowy day. Package Shock Resistant & Dust Proof Silicone Airpods Case× 2 （Black+white） AirPods storage box× 1 （Black） Airpods Ear Hook× 2 （Black+white） Airpods Watch with Stand× 2 （Black+white） Airpods anti-drop belt× 2  （Black+white） Sturdy Keychain× 2    (Black) Product Description - Compatibility: The case is specially designed for Apple AirPods - Material: Made form high quality durable Silicone - Feature: Shock resistant and Dust proof - Smart Design: Access to lightning connector without removing the protective case when charging; Bulit in dust cap. - Portable: Keychain hole design and detachable carabiner - Lightweight: Only 1 Ounce  Our mission is to offer the superior quality products and provide the best customer service. - If you are not delighted with our product, please let us know by sending message or e-mail. We will get back to you faster than you can say. - We offer a 100% Satisfaction Guarantee! \"Add it to cart\"Now! NOTES: AirPods NOT included\nFeatures: FRONT LED VISIBLE- the status light is clearly seen right through the airpods cover. No Need take off the airpods protective case when wirless charging or with cable charging | ERFECT FOR YOUR AIRPODS-The newly upgraded fitting technology, without gaps, and the bottom dust plug design, which is a wonderful design that is more convenient for your life, whether you are traveling or in sports. | COMPATIBLE WITH -AirPods charging case (2016), Airpods charging case(2019) and wireless charging case(2019), [Front LED is Visible], not included the device and charging case | HIGH PREMIUM SILICONE-TASO Pro Airpods case is made of food grade silicone material, which is different from other ordinary silicone case. Even if it is used for a long time, it is still comfortable and does not age. | What you get - Shockproof and dustproof silicone Airpods case X 2, storage box X 1, anti-lost silicone cable X 2, Airpods ear hook X 2, AirPods watch with stand X 2, sturdy keychain X2 (excluding AirPods)\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "is_authoritative": true,
+              "brand_id": "br_911f02c73ea31511",
+              "doc_id": "pd_electronics_B08JYXM5XD",
+              "product_id": "B08JYXM5XD",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "seller_id": "sl_911f02c73ea31511"
+            },
+            "distance": 0.8118374943733215
+          },
+          {
+            "id": "pd_electronics_B07WVHLQTK",
+            "document": "Title: GMYLE AirPod Case Accessories Set, Protective Silicone Cover Skin with Keychain, Magnetic Strap Kit for Airpods Wireless Charging Bluetooth Earbuds Case, Compatible with Apple AirPods 1 & 2, Black\nFeatures: 【100% SATISFACTION GUARANTEE】: We promise to bring the best quality AirPods case to our customers. If you are not satisfied with our products, you can get returns and money back within 24 months. | 【PREMIUM SILICONE MATERIAL】: Made of food-grade silicone plastic, GMYLE Airpods case and accessories are still comfortable and safe to use without any aging problems like shivering and scratching, even after using for a long time. The silicone plastic cover of the ear hooks and Airpods strap are skin friendly so it is less likely to be itchy or allergic wearing our items. | 【360° FULL PROTECTIVE CASE】: Leaves no fingerprints and dust on GMYLE Airpods case. Micro-matte technology on the surface makes the case 100% anti-shock, anti-slip, fingerprint and dust-proof. Dirts on the case surface can be cleaned and washed easily. | 【PERFECT FIT FOR YOUR AIRPODS & YOUR EARS】: No gaps between the case and your Airpods with the application of the upgraded fitting technology and one-piece molding process. The ear hooks have ergonomic design to fit the shape of human ear canal comfortably. | 【VALUE-FOR-MONEY 4 IN 1PACKAGE】: You will get 1 x Airpods case, 1 x stainless steel carabiner keyring, 1 x Airpods strap and 2 x Airpods ear hooks (NOT INCLUDE AIRPODS). Wonderful package designed to keep your Airpods in place, make it portable to hold on your jeans and bags. Convenient to use whenever you are traveling or in sports.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_8a80fe3d709ab4ed",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "brand_id": "br_8a80fe3d709ab4ed",
+              "doc_id": "pd_electronics_B07WVHLQTK",
+              "product_id": "B07WVHLQTK"
+            },
+            "distance": 0.8228788375854492
+          },
+          {
+            "id": "pd_electronics_B097QS36WX",
+            "document": "Title: ELOVEN for Airpods Case Protective Case with Keychain Airpods Case Soft Silicone Cover Flexible Skin Airpods Accessories Full Body Protection Shockproof Case for Airpods 1/2 Black\nFeatures: 【Perfectly fit for Airpods】Protective Case Specially designed Compatible with AirPods 1 and AirPods 2 Charging Case. Not fit for other device. Keychain is included and you can attach it to your bag (Please Note the AirPods is not included） | 【Durable Material】Made of Soft Silicone material, install and remove easily. Provides maximum protection from dropping, dust and scratch. Soft Touching, prevents fingerprints and washable (Please take off the airpods charging case when you want to clean this silicone cover) | 【Special Design】Design to protect your airpods. Easy to carry it anywhere with you, be your good accompany in your life. It's also a good choice to be as a gift to your loved. | 【Full Body Protection】Two pieces full round protection, not easy to fall off or deform, provides long-term use. Precise cutout compatible with wireless charging and wired charging. | 【Customer Service】 If you have any questions or you are not satisfied with our products, please just contact us by email, we will reply within 24 hours. We are pleased to offer you better service.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "doc_id": "pd_electronics_B097QS36WX",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true,
+              "product_id": "B097QS36WX",
+              "category_code": "electronics",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_4f11d59e74773b83",
+              "brand_id": "br_4f11d59e74773b83",
+              "doc_type": "product_description"
+            },
+            "distance": 0.8438751697540283
+          },
+          {
+            "id": "pd_electronics_B07Z94FBJ1",
+            "document": "Title: ZOSTLAND Avocado Wireless Earphone Case,Thick Soft Portable Keychain Finger Ring Protective Silicone Skin Cover Case [Front LED Not Visible] Compatible with Apple AirPods Case 2&1 (Avocado)\nDescription: ★ Compatible AirPods Case Protective Cover for AirPods is made from high quality silicone material , durable,snug, shock proof, drop proof , flexible, portable, fashionable, you don’t need to worry about the AirPods will loss! Perfect for gym, exercise, hiking, cycling, running workout or other sports. Let you focus on your work and life. ★ Small and portable durable snug 360 degree full protective seal AirPods case. ·The case is compatible with Apple AirPods Case 2 & 1 (Front LED not Visible). ·Comfortable and soft to the touch,leaving no fingerprints.Antiskidding durable . ·Compatible with wireless charge ,accurate mold positioning, When charging,your AirPods charging case doesnot heat. ·The latest tensile materials, strong toughness, not easy to break.\nFeatures: ★【NOTE】★: AirPods and AirPods charging station are not included. | ★【WON'T LOOSE AND SLIP】★: After installed into charging case storage cover, you can still access to the sync button and lightning charger port on the case. All tap, sensor and charging functions of the AirPods will work normally. | ★【DELUXE SILICONE MATERIAL】★: Our covers for AirPods protector are carefully made in compliance with the highest quality standards using superior materials for precision mold and perfect fit. We specialize in covering the best of both worlds Design and Protection! | ★【ALL-ROUND PROTECTION】★: dustproof, shockproof and scratch resistant, and will not loosen or deform during long-term use.with a removable finger ring strap. | ★【No Worries With US】★: We promise the 30-day money back and 180-day free replacement. If there is any quality issues, just contact us, we will provide 24h*7d timely customer service to solve the problem better.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "seller_id": "sl_6450d871272013f1",
+              "is_authoritative": true,
+              "doc_id": "pd_electronics_B07Z94FBJ1",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "brand_id": "br_6450d871272013f1",
+              "source": "amazon_2023/meta",
+              "product_id": "B07Z94FBJ1"
+            },
+            "distance": 0.8786914348602295
+          },
+          {
+            "id": "pd_electronics_B07HGDNCYS",
+            "document": "Title: AirPods Case, Leather Portable Protective Cover Carrying Case for AirPods Charging Case (Blue)\nDescription: 1.Choose high-quality imported materials In the selection of materials, we all use environmentally friendly imported materials.The leather is tough, wearable and breathable. It keeps natural leather breathable, moisture absorption, soft, wear-resistant and comfortable. 2.Fine Sewing thread When you really use the genuine leather Case for Airpods you will find that our sewing thread is very delicate, we use the top sewing master to replace the sewing machine. 3.Precise Openings We adhere to the concept of environmental protection and conservation, and strive not to waste every inch of materials. 4.Bold color matching Accord with the young people's aesthetic now, contracted and not simple, serious and nifty, reveal individual character. 5.Customized Service\nFeatures: Perfect Protection- Precious Airpods Always Get Scratches Inadvertently? Not Only Affect the appearance But Also Let Your Airpods Seems to Have Been Used for a Long Time.Equipped with this Full Protective Case,It can Help to Hidden the Existing Scratches and Avoid to Add New Scratches.",
+            "metadata": {
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_electronics_B07HGDNCYS",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_08414487b0d2e29b",
+              "product_id": "B07HGDNCYS"
+            },
+            "distance": 0.9239609241485596
+          },
+          {
+            "id": "pd_electronics_B0BGPG7ZNM",
+            "document": "Title: MHYALUDO Silicone Print Case Cover for Apple Airpods Pro 2nd Generation 2022 & 1st Generation 2019 Charging Case, Soft Earpods Case with keychain for Women with Airpods Pro Charging Case-White Leopard\nFeatures: Apply for Apple Airpods Pro (2nd Generation 2022 & 1st Generation 2019) Charging Case:Front LED for the wireless charging case is visible. | Pretty Airpods Pro case:This is a well-designed pattern for girls and women. Exquisite and unique pattern design makes you unique and fashionable at parties, shopping, dancing , leisure and ect. | premium materials and technology: This Airpods pro case is made of premium silicone materials and advanced printing technology, which is felling soft to touch and skin friendly. | Packed Include:You'll get a silicone Airpods pro case (NOT Include Airpods pro),a keychain. | Warm Tips: This case fits Airpods Pro 2nd/1st only(NOT include Airpods Series 1 & Series 2). We focus on product quality and customer's satisfaction.A REPLACEMENT or REFUND for 1 Year, so if there is any problem about this case, please contact us.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "doc_id": "pd_electronics_B0BGPG7ZNM",
+              "product_id": "B0BGPG7ZNM",
+              "created_at": "2026-02-16T14:41:49+00:00",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "seller_id": "sl_90c50d9bf3013c86",
+              "doc_type": "product_description",
+              "brand_id": "br_90c50d9bf3013c86"
+            },
+            "distance": 0.9644619822502136
+          },
+          {
+            "id": "pd_electronics_B09D2DQLXS",
+            "document": "Title: Headphone Case Compatible with New Apple AirPods Max Supports Sleep Mode, Protective Travel Carrying Cover Storage Holder Bag for Airpods Max Accessories - Blue (Box Only)\nFeatures: Over-ear headphones storage bag for airpod max: APM headphones case specially design for new apple airPods max. Headphones earphone case cover also fits for airpods max accessories or earbuds, it can also fit the headphone with a knit-mesh canopy, keep all the attachments in just one place. (FOR SALE IS CASE ONLY, HEADPHONE AND OTHER ACCESSORIES ARE NOT INCLUDED) | Protective organizer holder for air pod max: Carrying headset case for airpod max is made of premium material, outer shell is smooth and hard, insides are pretty solid, with water resistant, shock resistant, dust resistant and scratch resistant material, protect your noise cancelling headphones from being affected by moisture on the air. Even if accidentally drop down or in transit, such complex environment, protect for apple airpod max headphones in all directions and definitely built to last. | Portable earphone container for airpod max accessories: Wireless headphones keeper for airpods max pro with a concave moon-shaped design and hand strap, make you to carry it with one hand easily. And compact size of replacement for airpods max case , make you put APM headphones skin into your backpack or suitcase easily, when you need to take your headphone to travel, go on business. With the company for airpodsmax, your journey will be more enjoyable. | Unique design audio sharing protector for air pods max: Pocket for apple products has double zippers for easy opening and closing, give you more wonderful using experience. The exquisite wiring and excellent craftsmanship also make airpids pouch more durable. | Awesome gift case cover for airpods max: If your families or friends are fanboy for Apple or audiophile, they will be happy to receive hard travel case for airpod max. This organizer box for apple headset also fits for birthdays, Christmas, Halloween and other holidays.\nCategory Path: Electronics > Headphones, Earbuds & Accessories > Cases",
+            "metadata": {
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "doc_id": "pd_electronics_B09D2DQLXS",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B09D2DQLXS",
+              "category_code": "electronics",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_e1bf78f4b188c2f5",
+              "seller_id": "sl_e1bf78f4b188c2f5"
+            },
+            "distance": 0.9781492948532104
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 13302,
+    "output_tokens": 303,
+    "total_tokens": 13605,
+    "prompt_eval_count": 13302,
+    "eval_count": 303
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0044",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B08JYXM5XD",
+      "product_id": "B08JYXM5XD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "offers 100% Satisfaction Guarantee -180 days money back and lifetime technique support. Airpods Case, Airpods Accessories Kits, 11 in 1 Protective Silicone Cover and Skin for Apple Airpods...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B08JYXM5XD",
+          "product_id": "B08JYXM5XD"
+        }
+      }
+    ]
+  }
+}

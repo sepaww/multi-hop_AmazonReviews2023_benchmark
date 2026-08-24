@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amazon-tool-routing-benchmark"
+version = "1.1.0"
+description = "Reproducibility release for a multi-hop tool-routing benchmark"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+dependencies = ["PyYAML", "SQLAlchemy", "jsonschema", "chromadb", "httpx", "pydantic", "langchain-core", "langgraph", "langgraph-supervisor", "Flask"]
+
+[project.optional-dependencies]
+figures = ["numpy", "scikit-learn", "matplotlib", "transformers", "tokenizers"]
+
+[project.scripts]
+amazon-benchmark = "benchmark.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+benchmark = ["resources/*.yaml", "schemas/*.json", "tools/*.json", "tools/*.md", "agents/*.json", "agents/*.md"]

@@ -1,0 +1,381 @@
+{
+  "run_id": "7b9496cd-99b0-421b-a2ff-94c1f671f41c",
+  "started_at": "2026-03-18T17:51:11+00:00",
+  "finished_at": "2026-03-18T17:51:20+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What is the price and currency of the thank you cards described in the quote 'Express your appreciation with these striking thank you cards' and what is their title in the office products category?",
+  "final_answer": "The thank you cards described in the quote are:\n\n- **Title in office products category**: Karen Foster Design Thank You Cards Mystique\n- **Price**: $5.99\n- **Currency**: USD",
+  "reasoning_chunks": [
+    "The user is asking about thank you cards in the office products category. They want to know:\n1. The price and currency\n2. The title in the office products category\n\nThe quote mentioned is 'Express your appreciation with these striking thank you cards'. This sounds like it might be from a product description.\n\nLet me start by searching for product descriptions that contain this quote or similar text about thank you cards. I should use the product descriptions search function with the query text.\n\nThen I'll need to look up the product details in the office products catalog to get the title, and also check the offers to get the price and currency.\n\nLet me start with searching product descriptions for thank you cards."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about thank you cards in the office products category. They want to know:\n1. The price and currency\n2. The title in the office products category\n\nThe quote mentioned is 'Express your appreciation with these striking thank you cards'. This sounds like it might be from a product description.\n\nLet me start by searching for product descriptions that contain this quote or similar text about thank you cards. I should use the product descriptions search function with the query text.\n\nThen I'll need to look up the product details in the office products catalog to get the title, and also check the offers to get the price and currency.\n\nLet me start with searching product descriptions for thank you cards."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Express your appreciation with these striking thank you cards\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product matching the quote is \"Karen Foster Design Thank You Cards Mystique\" (product_id: B07L3WQWF2). Now I need to get its price and currency from the offers table, and confirm its title in the office products catalog."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=sql_offers_office_products_lookup args={\"product_id\":\"B07L3WQWF2\"}[tool_call] name=sql_catalog_office_products_lookup args={\"product_id\":\"B07L3WQWF2\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "The thank you cards described in the quote are:\n\n- **Title in office products category**: Karen Foster Design Thank You Cards Mystique\n- **Price**: $5.99\n- **Currency**: USD"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Express your appreciation with these striking thank you cards",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:14+00:00",
+      "finished_at": "2026-03-18T17:51:14+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B07L3WQWF2",
+            "document": "Title: Karen Foster Design Thank You Cards Mystique\nDescription: Express your appreciation with these striking thank you cards. Thank you cards come in a clear box with hang tag. 12 Cards and color coordinated envelopes.\nFeatures: 12 Notecards; 3 each of 4 attractive designs | 12 Color coordinated announcement style envelopes | Cards measure approximately 3-1/2-Inch by 4.875-Inch | Beautifully contained in a clear box with hang tag | Box measures approximately 5-1/4-Inch by 3-3/4-Inch by 1-inch\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "product_id": "B07L3WQWF2",
+              "doc_id": "pd_office_products_B07L3WQWF2",
+              "category_code": "office_products",
+              "seller_id": "sl_6046fc25959eaf74",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_6046fc25959eaf74",
+              "is_authoritative": true,
+              "doc_type": "product_description"
+            },
+            "distance": 0.7422251105308533
+          },
+          {
+            "id": "pd_office_products_B0926XW799",
+            "document": "Title: Set of 10 Greenery Wedding Party Thank You Cards, Bridesmaid Thank You Card, Maid of Honor Thank You Card, Matron of Honor Thank You Card, Flower Girl Thank You Card\nDescription: Thank you cards are the perfect way to express your appreciation to your friends for being in your wedding! Cards for bridesmaids, maid of honor, matron of honor and flower girl. Includes two cards that say \"Thank you for helping me Tie the Knot\". This gives you cards for any additional wedding party roles you need to fill, like additional bridesmaids or flower girls, or for personal attendants or junior bridesmaids. Pair these cards with those special bridesmaid gifts you've picked out, or use as a component in the bridesmaid gift boxes or bridesmaid gift bags you are making. Support small business by purchasing our products that are designed and printed in the USA!\nFeatures: Set of 10 wedding party thank you cards with envelopes and seals | Set includes: 5 bridesmaid cards, 1 matron of honor card, 1 maid of honor card, 1 flower girl card, and 2 thank you for helping me tie the knot cards | Folded A2 size cards are printed on 100lb uncoated cardstock and measure 5.5\" x 4.25\" when folded and are blank inside | Set included 10 soft blush colored envelopes and decorative envelope seals | Designed and printed in the USA\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B0926XW799",
+              "brand_id": "br_2a487686fd53d989",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_2a487686fd53d989",
+              "doc_id": "pd_office_products_B0926XW799",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "category_code": "office_products"
+            },
+            "distance": 0.8039742708206177
+          },
+          {
+            "id": "pd_office_products_B0B2CW7P2X",
+            "document": "Title: Blue and Gold notecards | Sorority Inspired | Women Empowering Women\nDescription: Nothing says, “I Miss you,” “Thinking of you” or “You make me smile” like a card in the mail from someone you love. We’re delivering hope, love, and courage, one card at a time. Oh, and did we mention that incredible warm fuzzy feeling you get when you’re the sender? Because when you send a Sole Inspired card, you’re sending so much more! You’re sending courage in a card, praise on paper, or a nudge in a note. Send hope, send love, send courage. Send a Sole Inspired Card today!\nFeatures: Encourage, empower, uplift and celebrate some of your favorite women with this beautiful card set. This card set is blank on the inside for you to personalize your message. | Perfect for thank you cards, birthday cards, welcoming in new sorority sisters, or a note to check in on your strong sisters. | 5 Cards Included. Each card is 4.5\" x 6.25\" folded, with a white envelope. Note: blue and gold color could be slightly different due to monitor settings. | Printed professionally on 110 lb. recycled paper that writes smoothly. Manufactured in the USA. | 100% SATISFACTION GUARANTEED.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "category_code": "office_products",
+              "seller_id": "sl_69be1a75933fa9df",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B0B2CW7P2X",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_id": "pd_office_products_B0B2CW7P2X",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_69be1a75933fa9df"
+            },
+            "distance": 0.8961684107780457
+          },
+          {
+            "id": "pd_office_products_B09ZL8Q8GG",
+            "document": "Title: CENTRAL 23 First Birthday Card for Girls - Happy 1st Birthday - Age 1 - One Year Old - Cloud Star and Heart Greeting Card for Kids - Daughter - Toddler - Comes With Fun Stickers\nFeatures: 🎂 HAPPY BIRTHDAY CARD - This adorable card is perfect for the birthday girl turning One! Celebrate this milestone birthday with this cute pink and gold foiled card, perfect for your daughter, granddaughter, niece, god-daughter, or baby sister! 💞 | HIGH QUALITY - Made and printed in the UK on thick 300gsm card 🇬🇧 Quirky and cute design that comes with a high quality envelope. Made with sustainable materials to minimize environmental impact.🌳🌳🌳 | BLANK INSIDE - Leaving plenty of room for you to write your own personal message - just make sure it is a nice one!📝💪 We also include a funny tip sheet to help you write the perfect card! 😉 | 💌 SIZE – This celebration card is 145x145mm and comes with a 150x150mm envelope, sealed in a recyclable polybag 💌 | 🤘🤞 COMES WITH FUN STICKERS – to add some fun to your celebration and make your message super pretty and personal! 🤘🤞We're always looking to improve and give you the best stickers for your card. Designs may vary depending on feedback - let us know if we're missing anything! 👀\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "seller_id": "sl_b338270778118198",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B09ZL8Q8GG",
+              "brand_id": "br_b338270778118198",
+              "product_id": "B09ZL8Q8GG"
+            },
+            "distance": 0.9328379034996033
+          },
+          {
+            "id": "pd_office_products_B0B5QSC3TJ",
+            "document": "Title: Butterfly Flower Pop up Card, Purple 3D Basket Cards, Spring Paper Card, beautiful Greeting, Unique Gift for Women Wife Girl Daughter Mothers Day Anniversary Birthday, With Envelope and Note 5\" x 7\"\nFeatures: 【WANT TO SURPRISE THE ONE YOU LOVE?】handmade Three-dimensional paper carving greeting card, more than just a greeting card. Those who open it will be pleasantly surprised by this unique gift, and will be amazed by its delicate inner, and will be touched by your love for him/her. Use limited value to express your infinite blessings through it. | 【SURPRISE MOMENT】Purple bronzing cover, beautiful purple and gold printed butterfly, the dance of butterflies and flowers comes into view after opening the card, When he/she receives the card soldier and opens it, he/she will be surprised. It creating a special warm moment. | 【Perfect Gift】Fantastic gifts for your family, colleague and friends. Perfect cards for thank you, birthday, anniversaries, house warming, Mother’s Day, get well, and suitable for special occasions like Christmas, New Year, Valentine’s Day, etc. | 【EXQUISITE HANDMADE GREETING CARD】3D Pop-Up Cards are made of the highest quality color card stock, Intricate details are done by laser cutting and finally handcrafted by a highly skilled paper crafting team. | 【WHAT'S INCLUDED】A 3D pop up card, a BLANK envelope and a BLANK NOTE card. You can write your message on the pop up card or the note card by yourself, and put them in the envelope, then send out. It will be a memorable gift and be kept as a Keepsake. Note: The card's weight is 2 ounces, may require extra postage.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "product_id": "B0B5QSC3TJ",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "seller_id": "sl_9b031e41bf76bda7",
+              "doc_id": "pd_office_products_B0B5QSC3TJ",
+              "brand_id": "br_9b031e41bf76bda7",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "category_code": "office_products",
+              "is_authoritative": true
+            },
+            "distance": 0.9726133346557617
+          },
+          {
+            "id": "pd_office_products_B09Z973B8J",
+            "document": "Title: Dec-Mec 3D Pop Up Cards, Butterfly Cards, Birthday card, Greeting card, Anniversar Card for Every Occasion, Pop Up Card for Best Mom, Dad, Wife, Sister, Friends, Daughter (Monarch Butterfly)\nFeatures: ♥ HIGH QUALITY PAPER POP UP CARDS - This unique 3D pop-up card is primarily crafted and printed on high-quality eco-friendly paper. Featuring a delicate laser cut floral design, all parts are carefully assembled by hand. Use this loving card to gift someone special to you, it will be surprising, heartwarming and meaningful! | ♥ POP ART FOR EVERY OCCASION - These generic 3D pop up greeting card allow you to express your emotions on any occasion. Perfect for graduations, birthdays, engagements, parties, season greetings, Father’s Day, Mother’s Day, teacher thank you cards and more. On unprinted cards you can go and write your own warm wishes, messages and notes without messing up the card design at all. As a work of art that carries your blessings, the recipient will cherish it forever! | ♥ SURPRISE IS COMING - Unfold delightful pop-up card in your hand and capture every moment of happiness! With a special design and sincere emotion, you can imagine the big smile on the recipient's face when they see the scene bloom inside the flat card. This is undoubtedly the perfect gift for wife husband son daughter friend girlfriend boyfriend female male child etc. | ♥ EXQUISITE DESIGN & PACKAGING - The 3D Pop-Up Greeting Card measures 5 x 7 inches, open the card with the light pink printed butterfly cover and you will see the butterflies feeding on the delicate flowers, creating a majestic beauty of a natural scene. This stunning colorful butterfly sculpture will witness your heartwarming moments with someone! | ♥100% SATISFACTION GUARANTEE-This 3D pop-up greeting card was designed by a professional team to be a keepsake in bright, lasting colors. We are sure you will be pleasantly surprised with this premium 3D pop-up card for any occasion, if you are not 100% satisfied with our product, please contact us and we will give you an unconditional replacement or a full refund!\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B09Z973B8J",
+              "product_id": "B09Z973B8J",
+              "brand_id": "br_d8e6ec04c9886167",
+              "seller_id": "sl_d8e6ec04c9886167",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:53+00:00"
+            },
+            "distance": 0.9932155609130859
+          },
+          {
+            "id": "pd_office_products_B08ZKLQQZK",
+            "document": "Title: PPAPPAPPIYO/Cute cat Thank you for supporting My small business cards,Pink Thanks for Supporting Small Business Packaging Inserts(3.5 x 2.1 inches)-100 Business card sized\nDescription: Includes: 100 cards size 3.5 x 2.1 inches 250g cardstock and one sided printing You can write additional messages on the backside. Perfect for small business- This card can be used as a thank you message to the customer.\nFeatures: Includes: 100 cards | size 3.5 x 2.1 inches | 250g cardstock and one sided printing | You can write additional messages on the backside. Perfect for small business- This card can be used as a thank you message to the customer.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Business Cards",
+            "metadata": {
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_3b21789462f198f1",
+              "product_id": "B08ZKLQQZK",
+              "doc_id": "pd_office_products_B08ZKLQQZK",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_3b21789462f198f1"
+            },
+            "distance": 0.998699426651001
+          },
+          {
+            "id": "pd_office_products_B08J57KL6K",
+            "document": "Title: Tree-Free Greetings Thanksgiving 8 Pack Card Assortment & Matching Envelopes, 100% Recycled Paper, 5”x7”, Grateful, Pumpkins,Kittens,Friends (GA54085)\nDescription: This variety assortment card pack captures your style and is a wonderful way to express how you feel and share your message. Made in Keene, NH, these cards feature high quality extra thick card stock for a sturdy and durable feel and are easy to write on with any type of pen. They are vibrantly printed inside and out with artful designs. Let the inside cover art enhance your handwritten message. In this digital age and time of being socially distant, artfully designed handwritten notecards go a long way toward brightening someone’s day. Everyone loves to get a personal and meaningful greeting card. Pack includes 8 5”x7” card designs with matching envelopes. 2 cards per design.\nFeatures: KEEP THE PERFECT CARD ON HAND - This variety assortment card pack captures your style and is a wonderful way to express how you feel and share your message. Pack includes 8 5”x7” card designs with matching envelopes. 2 cards per design. | HIGH QUALITY BUDGET FRIENDLY CARDS - Made in Keene, NH using high quality extra- thick card stock for a sturdy and durable feel. High quality cards at a budget friendly price. | VIBRANTLY PRINTED ARTFUL DESIGNS - Beautifully designed cards inside and out! Let the inside cover art enhance your handwritten message. Easy to write on with any type of pen. | EMPOWERING AND ARTISTIC MESSAGES - In this digital age and time of being socially distant, artfully designed handwritten notecards go a long way toward brightening someone’s day. Everyone loves to get a personal and meaningful greeting card. | ECO FRIENDLY AND SUSTAINABLY MADE IN USA - Ecologically printed in the USA. Card and Envelope are made from 100% post consumer recycled paper. Printed using 20% less waste than conventional printing, using 100% solar power.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "brand_id": "br_3305b78fb5c37233",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B08J57KL6K",
+              "product_id": "B08J57KL6K",
+              "seller_id": "sl_3305b78fb5c37233"
+            },
+            "distance": 1.0184681415557861
+          },
+          {
+            "id": "pd_office_products_B0B2VFTVY1",
+            "document": "Title: The Best Card Company - 20 All Occasion Cards with Envelope (2 Each, 10 Designs) – Assorted Blank Greeting Card - Personality Llamas AM7036OCB-B2x10\nFeatures: INSIDE GREETING: The inside is ungreeted, making this perfect for your customized thinking of you, miss you, just because notes, for any time and for all occasions! COVER - [painted llamas in different headgear] | SIZE - Bulk gift box set of 20 beautiful assorted blank All Occasions note cards & envelopes and measure 4\" x 5\", which is smaller than your regular standard card. | USE: Funny stationery for writing All Occasions wishes. Card's cover pages are printed on coated stock and have a high gloss finish, while the cards interior pages are uncoated for a smooth and flawless writing surface. Perfect for men and women, husbands and wives alike. | SOCIALLY RESPONSIBLE - Keeping US jobs at home, our products are Made in the USA (and Canada) for almost 40 years. We use thick, white, glossy cardstock, w/ 30% recycled content (no papyrus, naturally). We work to minimize environmental impact! | AWARD WINNING BRAND - Founded in 1980, NobleWorks - and The Best Card Company, its non humor division - is an award winning, national brand. We’re an American based, family owned, stationery publisher and a member of the Greeting Card Association.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "doc_id": "pd_office_products_B0B2VFTVY1",
+              "seller_id": "sl_980daad265aee2d7",
+              "product_id": "B0B2VFTVY1",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_980daad265aee2d7",
+              "is_authoritative": true
+            },
+            "distance": 1.0232045650482178
+          },
+          {
+            "id": "pd_office_products_B004PVBNKG",
+            "document": "Title: 3dRose St Patricks Day - Greeting Cards, 6 x 6 inches, set of 12 (gc_11695_2)\nDescription: St Patrick's Day Greeting Card is a great way to say \"thank you\" or to acknowledge any occasion. These blank cards are made of heavy-duty card stock that allows for smudge free writing. Cards are creased for easy folding and come with white envelopes. Available in sets of 6 and 12.\nFeatures: Dimensions (in inches): Card 5.5 H x 5.5 W, envelope 6 H x 6 W | Heavy duty card stock with black interior | Additional postage may be required | Cards are creased for easy folding | Set of 12 greeting cards; 12 white envelopes included.\nCategory Path: Office Products > Office & School Supplies > Paper > Cards & Card Stock > Greeting Cards",
+            "metadata": {
+              "brand_id": "br_d8413ed54a2c48fb",
+              "doc_id": "pd_office_products_B004PVBNKG",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "is_authoritative": true,
+              "product_id": "B004PVBNKG",
+              "seller_id": "sl_d8413ed54a2c48fb",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.0604147911071777
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "sql_offers_office_products_lookup",
+      "source_name": "offers_office_products",
+      "backend": "sql",
+      "arguments": {
+        "product_id": "B07L3WQWF2",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:19+00:00",
+      "finished_at": "2026-03-18T17:51:19+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "offers_office_products",
+        "matched_rows": 1,
+        "returned_rows": 1,
+        "truncated": false,
+        "rows": [
+          {
+            "offer_id": "of_90a7722a6882f0ae",
+            "product_id": "B07L3WQWF2",
+            "seller_id": "sl_6046fc25959eaf74",
+            "currency": "USD",
+            "price": 5.99,
+            "captured_at": "2026-02-13 17:09:33.414389"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 3,
+      "tool_name": "sql_catalog_office_products_lookup",
+      "source_name": "catalog_office_products",
+      "backend": "sql",
+      "arguments": {
+        "product_id": "B07L3WQWF2",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T17:51:19+00:00",
+      "finished_at": "2026-03-18T17:51:19+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "catalog_office_products",
+        "matched_rows": 1,
+        "returned_rows": 1,
+        "truncated": false,
+        "rows": [
+          {
+            "product_id": "B07L3WQWF2",
+            "category_code": "office_products",
+            "category_path": "Office Products > Office & School Supplies > Paper > Cards & Card Stock",
+            "category_rank": null,
+            "title_in_category": "Karen Foster Design Thank You Cards Mystique",
+            "created_at": "2026-02-13 17:09:33.414389"
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 21964,
+    "output_tokens": 367,
+    "total_tokens": 22331,
+    "prompt_eval_count": 21964,
+    "eval_count": 367
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/review_sql_hybrid_v3.jsonl",
+    "instance_id": "cr_mh3_02_0005",
+    "template_id": "cr_mh3_02",
+    "group": "multi_hop",
+    "hop_count": 3,
+    "category_code": "office_products",
+    "expected_answer": {
+      "title_in_category": "Karen Foster Design Thank You Cards Mystique",
+      "price": 5.99,
+      "currency": "USD"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions",
+      "catalog_office_products",
+      "offers_office_products"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product_id",
+        "inputs": {
+          "description_quote": "Express your appreciation with these striking thank you cards. Thank you cards come in a clear box with hang tag. 12 Cards and color coordinated envelopes. Features: 12 Notecards; 3 each of...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B07L3WQWF2",
+          "product_id": "B07L3WQWF2"
+        }
+      },
+      {
+        "step_id": "s2",
+        "table": "catalog_office_products",
+        "action": "lookup category title/path by product_id",
+        "inputs": {
+          "product_id": "B07L3WQWF2"
+        },
+        "outputs": {
+          "title_in_category": "Karen Foster Design Thank You Cards Mystique",
+          "category_path": "Office Products > Office & School Supplies > Paper > Cards & Card Stock"
+        }
+      },
+      {
+        "step_id": "s3",
+        "table": "offers_office_products",
+        "action": "latest offer by product_id",
+        "inputs": {
+          "product_id": "B07L3WQWF2"
+        },
+        "outputs": {
+          "offer_id": "of_90a7722a6882f0ae",
+          "price": 5.99,
+          "currency": "USD"
+        }
+      }
+    ]
+  }
+}

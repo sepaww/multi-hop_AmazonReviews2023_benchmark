@@ -1,0 +1,279 @@
+{
+  "run_id": "8a312ffd-322e-4f1f-8986-82761af19dac",
+  "started_at": "2026-03-18T15:42:10+00:00",
+  "finished_at": "2026-03-18T15:42:27+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "{\"question\":\"What is the doc_id and product_id for the product description titled 'SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...'\"}}?",
+  "final_answer": "The product description titled \"SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...\" has:\n\n- **doc_id**: `pd_home_kitchen_B0C1V2PTW1`\n- **product_id**: `B0C1V2PTW1`",
+  "reasoning_chunks": [
+    "The user is asking for the doc_id and product_id for a specific product description. The product description title is quite long and specific: 'SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...'\n\nI need to search for this product description. Looking at the available tools, I can see there's a `chroma_amz_bench_product_descriptions_search` function that can search for product descriptions. This function takes a `query_text` parameter for semantic search, and also has optional filters like `product_id`, `category_code`, etc.\n\nSince I'm looking for a specific product description title, I should use the `query_text` parameter with the title. Let me search for this product description.\n\nThe title is quite long, so I'll use the full title as the query text to get the most accurate results."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for the doc_id and product_id for a specific product description. The product description title is quite long and specific: 'SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...'\n\nI need to search for this product description. Looking at the available tools, I can see there's a `chroma_amz_bench_product_descriptions_search` function that can search for product descriptions. This function takes a `query_text` parameter for semantic search, and also has optional filters like `product_id`, `category_code`, etc.\n\nSince I'm looking for a specific product description title, I should use the `query_text` parameter with the title. Let me search for this product description.\n\nThe title is quite long, so I'll use the full title as the query text to get the most accurate results."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product description titled \"SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...\" has:\n\n- **doc_id**: `pd_home_kitchen_B0C1V2PTW1`\n- **product_id**: `B0C1V2PTW1`"
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:42:21+00:00",
+      "finished_at": "2026-03-18T15:42:21+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B0C1V2PTW1",
+            "document": "Title: SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steamer and Saute Pan\nFeatures: 🥘12-PIECE COOKWARE SET - The kitchen cookware set includes a 1.0 and - 2.0 qt saucepan for pasta and batch, 4.7 - qt stockpot for lovely family sizes or for cooking larger dishes, 6.3’’ frying pan, 8’’ frying pan or 9.5’’ frying pan for quick tasks, 10’’ deep pan with a lid and 10’’ steamer | 🥘ULTRA-DURABLE CERAMIC NONSTICK COATING: Our ceramic cookware set is manufactured by Whitford (USA) and offers excellent non-stick and heat resistance. This wear-resistant surface can withstand the toughest hardness, non-toxic, free of PFAS, PFOA, lead, and cadmium, so it will never release toxic fumes, even if it's accidentally overheated | 🥘SOFT-GRIP HANDLE & TEMPERED GLASS LID - The sturdy riveted stainless steel handle with silicone are designed to stay cool on the stovetop for maximum comfort. The glass lid helps you monitor the cooking process without generating heat or wasting water | 🥘SUITABLE FOR DIFFERENT TYPES OF STOVETOPS - Due to the induction-compatible basic design, ceramic pots and pans set work with electric, induction, ceramic, or glass kitchen cooktop. You can completely dry the bottom of the cookware before cooking on low to medium heat | 🥘 EASY TO CLEAN - Hand washing is highly recommended. Use silicone or wooden utensils for ceramic nonstick cookware sets. Remove stubborn stains with a small dishwashing liquid, non-abrasive plastic mesh pad, and hand dry after cleaning to keep the durability of the cookware\nCategory Path: Home & Kitchen > Kitchen & Dining > Cookware > Cookware Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "seller_id": "sl_d1df47b18cdf48df",
+              "brand_id": "br_d1df47b18cdf48df",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B0C1V2PTW1",
+              "category_code": "home_kitchen",
+              "product_id": "B0C1V2PTW1",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:43:42+00:00"
+            },
+            "distance": 0.4948030114173889
+          },
+          {
+            "id": "pd_home_kitchen_B0BX2FD79V",
+            "document": "Title: ROCKURWOK Ceramic Nonstick, 1.5QT and 2.2QT Saucepan Pot Set, Non Toxic & PFAS-Free, Wooden Handle for Cool Touch, Universal Base(Gas, Electric & Induction), White\nFeatures: 【Wooden Handle】 Stays cool with a comfortable grip, and its vintage-inspired wood finish adds a rustic flair to any kitchen. | 【Utensil Safe & Non-Toxic , 】PFAS free, no lead, cadmium and other toxic materials. ROCKURWOK’s signature ceramic nonstick is 5x harder and 10x longer lasting than traditional coatings. | 【Easy to Clean】Rinse off with water & Most messes can be wiped off directly.Our easy-to-clean ceramic nonstick coating comes from natural sand for easy cooking and quick cleaning. | 【Heats Fast & Evenly】The base of this saucepan is made of 3 metal layer to prevents hotspots and is compatible with induction, glass, electric and gas stovetop. | 【Withstand 842℉】The 2.2qt saucepan can withstand 842℉ (450℃) of high temperature without affecting its non stick performance.\nCategory Path: Home & Kitchen > Kitchen & Dining > Cookware > Pots & Pans > Saucepans",
+            "metadata": {
+              "brand_id": "br_546401dcf2aabe3e",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_546401dcf2aabe3e",
+              "product_id": "B0BX2FD79V",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "doc_id": "pd_home_kitchen_B0BX2FD79V"
+            },
+            "distance": 0.9325546026229858
+          },
+          {
+            "id": "pd_home_kitchen_B00M8SQ1C8",
+            "document": "Title: Lorena Garcia 9-piece Technolon+ Ceramic Nonstick Summer Cook Set (RICH CREAM)\nDescription: What You Get 3.5qt casserole pan with lid 1.5qt saucepan with lid 11\" grill pan 9-1/2\" open frypan Whisk 2 Silicone handle grips 6 Lorena Garcia recipe cards Use and care manual Specifications Measurements (approximate) 3.5qt Casserole Pan: Approx. 9-1/2\" Diameter x 4-1/2\"H with (2) 1-1/4\" side handles 1.5qt Saucepan: Approx. 6-1/4\" Diameter x 3\"H with 7\" stick handle 11\" Grill Pan: Approx. 11\"L x 11\"W x 1-3/4\"H with 7-1/2\" stick handle 9-1/2\" Frypan: Approx. 9-1/2\" Diameter x 1-3/4\"H with 8\" stick handle The Basics Base Thickness: 4.5mm Pan Construction: Cast aluminum Lid Construction: Stainless steel and glass Handle Grips Construction: Silicone Handles: Bakelite Interior: Technolon+ ceramic nonstick coatings Exterior: Technolon+ ceramic nonstick coatings Country of Origin: China Use and Care Oven Safe Temperature: Casserole Pan - 550 degrees; other pans for stovetop use onlyLids - 420 degrees Compatible Stove Types: Electric radiant ring, electric ceramic-/glass-top, electric solid-plate, halogen and gas burner stovetops Care: Dishwasher safe\nFeatures: Lorena Garcia 9-piece Technolon+ Ceramic Nonstick Summer Cook Set - Cream\nCategory Path: Home & Kitchen > Kitchen & Dining > Cookware > Cookware Sets",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "doc_id": "pd_home_kitchen_B00M8SQ1C8",
+              "product_id": "B00M8SQ1C8",
+              "seller_id": "sl_cd934d40fdc6261c",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.933100163936615
+          },
+          {
+            "id": "pd_home_kitchen_B07PWW59T6",
+            "document": "Title: Le Tauci Single Dish Set 4 Piece Ceramic Dinnerware Set, Place Setting Service One Person, Bog Green\nFeatures: Stuning Tableware - Uneven Series Stoneware Dinnerware Sets. 4 color option: grey, pink, blue, green. Healthy glaze: Pb-Free. | Mix And Match Your Style Home - We sell 4 pieces dinnerware set instead of 16 piece, breaking the traditional full set, and you could purchase one set to serve for yourself, customize your own creation or allow our 4 colored options to inspire your perfect table setting. Each set included: 1 mug, 1 bowl, 1 salad plate and 1 dinner plate | True All-rounder in The Kitchen - LE TAUCI ceramic dishes dinnerware sets are microwave, oven, and dishwasher safe. Highly stackable and easily coordinate with other dinnerware. | Care Instruction of Dinnerware - Avoid temperature shock by heating things slowly, evenly, and carefully. Gray marks on pottery are very common when metal comes into contact with it. Use the porcelain cleaners can be easier to remove. | EXCEPTIONAL CUSTOMER SERVICE-- Since we regard your product as the return of your hard-earned money, we make our promise here to carry out secure package and prudent delivery of your goods. If there is any damage or dissatisfaction, feel free to contact us! It is our responsibility to guarantee the quality you deserve.\nCategory Path: Home & Kitchen > Kitchen & Dining > Dining & Entertaining > Dinnerware & Serveware > Dinnerware > Dinnerware Sets",
+            "metadata": {
+              "brand_id": "br_c5a6cfa7ddaac88d",
+              "category_code": "home_kitchen",
+              "seller_id": "sl_c5a6cfa7ddaac88d",
+              "product_id": "B07PWW59T6",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B07PWW59T6",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:44:03+00:00"
+            },
+            "distance": 0.9415932893753052
+          },
+          {
+            "id": "pd_home_kitchen_B07W1W1Y4Q",
+            "document": "Title: Gourmet Basics by Mikasa Lenya 16-Piece Dinnerware Set, Assorted\nDescription: Leona dinnerware puts a modern spin on classic style. A wide rim with a traditional ridged pattern and gently scalloped edges borders a bright white center for a bold and timeless look. The stunning, Dark metallic color band and reactive glaze finish enrich the presentation of the place setting for hosting on a contemporary table. This 16Piece dinnerware set, Service for four 4, includes 4 each of: 11-nch dinner plate, 8-3/4 inch salad plate, 6-inch bowl, and 13-fluid Ounce mug. Microwave and dishwasher safe.\nFeatures: Unique flute shaped set with metallic like color along the outside of dinnerware with white glossy center | 16Piece dinnerware set service for four includes 4 each of: 11-inch dinner plate, 8-1/2 inch Salad plate, 6-inch bowl and 14-ounce mug | Made from high quality stoneware | Contemporary yet timeless design; ideal for everyday use | Dishwasher and Microwave Safe\nCategory Path: Home & Kitchen > Kitchen & Dining > Dining & Entertaining > Dinnerware & Serveware > Dinnerware > Dinnerware Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B07W1W1Y4Q",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_afd9ddf86bf8d95a",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_afd9ddf86bf8d95a",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "product_id": "B07W1W1Y4Q",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.9594383239746094
+          },
+          {
+            "id": "pd_home_kitchen_B08LPGVPD1",
+            "document": "Title: Baking Dish Ceramic Baking Pan Grey Casserole Dish Rectangular Baking Set 2pcs Bakeware Sets Lasagna Pan Baking Dishes\nCategory Path: Home & Kitchen > Kitchen & Dining > Bakeware > Bakers & Casseroles > Bakers",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B08LPGVPD1",
+              "doc_id": "pd_home_kitchen_B08LPGVPD1",
+              "seller_id": "sl_54d06667eeb858df",
+              "category_code": "home_kitchen",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00"
+            },
+            "distance": 0.9695144295692444
+          },
+          {
+            "id": "pd_home_kitchen_B083KRV7V2",
+            "document": "Title: Royal Doulton Gordon Ramsay Maze 12 Piece Dinnerware Set Teal\nDescription: World-renowned chef Gordon Ramsay exemplifies performance and presentation; epitomized by his white dinnerware Collection. This stylish tableware is contemporary and stylish, yet durable enough for everyday use. This 12 Piece Dinner Set features four casual place settings, each featuring two plates and a bowl, and is rendered in a teal glaze with embossed concentric circles that attract the eye towards the centre of each dish; accentuating the appetizing appeal of whatever you choose to serve on it. Set contains: 4 x Plate 28cm 4 x Plate 22cm 4 x Cereal bowl 18cm\nFeatures: World-renowned chef Gordon Ramsay exemplifies performance and presentation; epitomized by his white dinnerware collection | This stylish tableware is contemporary and Stylish, yet durable enough for everyday use | This 12-piece set features four place settings, each featuring two plates and a bowl, and is rendered in a Teal glaze with embossed concentric circles | Dishwasher and microwave safe | Gift box\nCategory Path: Home & Kitchen > Kitchen & Dining > Dining & Entertaining > Dinnerware & Serveware > Dinnerware > Dinnerware Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "product_id": "B083KRV7V2",
+              "seller_id": "sl_4c4b0b6e2b14e89c",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "brand_id": "br_4c4b0b6e2b14e89c",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B083KRV7V2"
+            },
+            "distance": 1.0568331480026245
+          },
+          {
+            "id": "pd_home_kitchen_B07CRL3ZDK",
+            "document": "Title: Black Silverware set, Lux.H 20-piece Flatware Cutlery for 4 - including Stainless Steel Knife, Fork and Spoon - Utensils Dishwasher Safe (Polished Black)\nDescription: Lux.H 20-piece Silverware set in Polished Black Lux.H was created to bridge the gap between affordability and luxury. What is luxury? For us, luxury is not just the timeless and elegant style and feel embodied in our products, it extends further. For us, luxury is the service that comes with our products. PACKAGE INCLUDES: 4 x 7.93in. Dinner Fork 4 x 7.93in. Dinner Fork 4 x 9.00in. Dinner Knife 4 x 9.00in. Dinner Knife 4 x 8.00in. Dinner Spoon\nFeatures: ✅ 20-PIECE SET – Our set Includes 4 Dinner Forks, 4 Sharp Dinner Knives, 4 Dinner Spoons, 4 Salad Spoons, 4 Salad forks. Perfect for Dinner parties or Daily use for Families | ✅ PREMIUM QUALITY STEEL – Our silverware sets are forged from premium stainless steel coated with Titanium making them rust-resistant. The coating makes the cutlery easy to clean. | ✅ BALANCED AND SMOOTH – Our flatware sets is designed to be balanced in weight and pleasant for you to use. The smooth edges give you a comfortable experience. | ✅ ADAPTABLE –Timeless elegant design makes the flatware appropriate for your everyday use, formal events and a great variety of table settings to impress guests. Gifting our silverware may even earn you a dinner seat to the receiver's next dinner! | ✅ LIMITED LIFETIME WARRANTY - Within 1 year, Love them or we'll buy them back from you, no questions asked!\nCategory Path: Home & Kitchen > Kitchen & Dining > Dining & Entertaining > Flatware > Flatware Sets",
+            "metadata": {
+              "is_authoritative": true,
+              "product_id": "B07CRL3ZDK",
+              "brand_id": "br_08287728f4a6dbb8",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B07CRL3ZDK",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:43:26+00:00",
+              "seller_id": "sl_08287728f4a6dbb8",
+              "category_code": "home_kitchen"
+            },
+            "distance": 1.0599064826965332
+          },
+          {
+            "id": "pd_home_kitchen_B01DPSD6OA",
+            "document": "Title: 2 Section Divided Baking Dish with Handles\nDescription: 1172304 Features: -From oven to table. -To bake and serve 2 dishes with similar cooking time. -To help control portion sizes. -Rectangle shape. Product Type: -Baking and Roasting Dishes. Material: -Stoneware. Color: -White. Capacity in Quarts: -3.5 Quarts. Dimensions: Overall Height - Top to Bottom: -3\". Overall Width - Side to Side: -16.25\". Overall Depth - Front to Back: -9.5\". Overall Product Weight: -8 lbs.\nCategory Path: Home & Kitchen > Kitchen & Dining > Cookware > Pots & Pans",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "brand_id": "br_6ab4a7b5cee89c43",
+              "doc_id": "pd_home_kitchen_B01DPSD6OA",
+              "category_code": "home_kitchen",
+              "product_id": "B01DPSD6OA",
+              "is_authoritative": true,
+              "seller_id": "sl_6ab4a7b5cee89c43",
+              "doc_type": "product_description"
+            },
+            "distance": 1.0662825107574463
+          },
+          {
+            "id": "pd_home_kitchen_B06XGSWY8V",
+            "document": "Title: Copper Frying Pan 11-Inch Non Stick Ceramic Infused Titanium Steel Oven Safe, Dish Washer Safe, Scratch Proof\nDescription: Non Stick Fry Pan Everything Just Sides Right In Pan. No Oil Or Butter Needed For Healthier Cooking. Non Stick Surface Easy To Clean. Rust Proof Over All. Induction Base, Ergonomic Handle, Induction Base For Even Heat Distribution. Size 11 x 2 x18 inch.\nFeatures: Oven Safe Upto 550 F, Fast Even Heating | Ceremic Infused Cooper Fry Pan | Saute, Broil, Fry, Braise, Bake | Scratch Proof Ultra Durable | PFOA, PTFE FREE\nCategory Path: Home & Kitchen > Kitchen & Dining",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B06XGSWY8V",
+              "seller_id": "sl_6de69712736e9383",
+              "brand_id": "br_6de69712736e9383",
+              "product_id": "B06XGSWY8V",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.0743746757507324
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12174,
+    "output_tokens": 397,
+    "total_tokens": 12571,
+    "prompt_eval_count": 12174,
+    "eval_count": 397
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0026",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B0C1V2PTW1",
+      "product_id": "B0C1V2PTW1"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: SUNHOUSE - Multifunction 12-Pieces PFOA-free Ceramic Cookware Set - Ceramic Induction Pots And Pans Set - Kitchen Cookware Sets Including 2 Saucepans, 2 Frying Pans, Stock Pot, Steam...",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B0C1V2PTW1",
+          "product_id": "B0C1V2PTW1"
+        }
+      }
+    ]
+  }
+}

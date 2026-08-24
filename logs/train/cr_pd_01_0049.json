@@ -1,0 +1,312 @@
+{
+  "run_id": "a0637920-517c-461c-a958-7134133af315",
+  "started_at": "2026-03-19T18:31:35+00:00",
+  "finished_at": "2026-03-19T18:31:45+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "What are the doc_id and product_id for the product titled 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' located in the Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets category?",
+  "final_answer": "Based on the search results, the product titled 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' has:\n\n- **doc_id**: `pd_home_kitchen_B009QLA0AO`\n- **product_id**: `B009QLA0AO`\n\nThis product is located in the Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets category.",
+  "reasoning_chunks": [
+    "The user is asking for doc_id and product_id for a specific product titled 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' in the Home & Kitchen category.\n\nI need to search for this product in the Home & Kitchen catalog. Looking at the available tools, I can see there's a `sql_catalog_home_kitchen_lookup` function that can search for Home & Kitchen catalog attributes.\n\nThe product title is 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' and it's in the category path 'Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets'.\n\nI should use the `sql_catalog_home_kitchen_lookup` function with the `title_in_category` parameter set to the product title. Let me make this call."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for doc_id and product_id for a specific product titled 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' in the Home & Kitchen category.\n\nI need to search for this product in the Home & Kitchen catalog. Looking at the available tools, I can see there's a `sql_catalog_home_kitchen_lookup` function that can search for Home & Kitchen catalog attributes.\n\nThe product title is 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' and it's in the category path 'Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets'.\n\nI should use the `sql_catalog_home_kitchen_lookup` function with the `title_in_category` parameter set to the product title. Let me make this call."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=sql_catalog_home_kitchen_lookup args={\"title_in_category\":\"Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "No results found with that exact title. Let me try a broader search using the product description search tool to find this product."
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces Queen Blue\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "Based on the search results, the product titled 'Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)' has:\n\n- **doc_id**: `pd_home_kitchen_B009QLA0AO`\n- **product_id**: `B009QLA0AO`\n\nThis product is located in the Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets category."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "sql_catalog_home_kitchen_lookup",
+      "source_name": "catalog_home_kitchen",
+      "backend": "sql",
+      "arguments": {
+        "title_in_category": "Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:31:39+00:00",
+      "finished_at": "2026-03-19T18:31:39+00:00",
+      "result": {
+        "source": "sql",
+        "datasource": "catalog_home_kitchen",
+        "matched_rows": 0,
+        "returned_rows": 0,
+        "truncated": false,
+        "rows": []
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces Queen Blue",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-19T18:31:40+00:00",
+      "finished_at": "2026-03-19T18:31:40+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_home_kitchen_B009QLA0AO",
+            "document": "Title: Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue)\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B009QLA0AO",
+              "doc_type": "product_description",
+              "product_id": "B009QLA0AO",
+              "seller_id": "sl_e87d207f916bda98",
+              "brand_id": "br_e87d207f916bda98",
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "is_authoritative": true
+            },
+            "distance": 0.1308685839176178
+          },
+          {
+            "id": "pd_home_kitchen_B0C5JLNFGM",
+            "document": "Title: Boho Floral Fitted Sheet for Bedroom,Bright Blossom Bed Sheet Set,Botanical Bedding Set 4 Piece Colorful Flower (1 Fitted Sheet,1 Flat Sheet,2 Pillowcases),Watercolor Queen Size\nDescription: Welcome to Our Store! We have been listening to the opinions of our customers from the reviews, so we developed a new bed sheet set and added flat/Top sheets to meet the needs of more people.Our bedroom decor Sheet look with the Vivid Stylish and Elegant Print Bedding Set. Specifications:  Size: Queen  Set Includes:  2pc Decorative Pillowcases (20” x 30”)  1pc Fitted Sheet (60”x 80” x 16\") , 1PC Flat Sheet 102*90\" Materials: Luxuriously brushed microfiber fabric, synthetic Fabric and Design:  Silky soft brushed microfiber cotton-feel material  Fashion forward inspired 3d print patterned technique Features:  Luxuriously soft feel for a great night sleep with less tossing and turning  Just the right fill to keep you warm in the winter and comfortable in the summer  Built to last with premium fabrics and expert stitching Care Instructions Dry clean preferred. Machine washable, use front loader machine (or top loader without agitator) to avoid tearing, use cold water on gentle cycle, tumble dry low. We promise that we will always devote ourselves to the best customer service in the future, and we provide 100% satisfactory refund service within 30 days!\nFeatures: 💙 SIZE:Queen Size:1 x Fitted Sheet 60*80*16\" + 1 x Flat Sheet 102*90\"+ 2 x Pillowcases 20x30\".A perfect gift for new year's day,valentine's day,the lovers' day,easter sunday,mother's day,father's day,memorial day,halloween,eve of all saints day,all soul's day,veterans day,thanksgiving day,christmas day,retirement gift,wedding anniversary,golden wedding,silver wedding,graduation ceremony,adult ceremony anniversary celebrate,coming-of-age ceremony,school supplies,birthday gift. | ❤️ FABRIC: Our fabrics are made of microfiber hotel luxury high-quality material,and weaved by complicated post-grinding process,ultra soft,breathable and comfortable,which is more thick and soft than other ordinary microfiber. | ❤️ Morden Design&Great Gift:This luxury Aesthetic Sheet Set not only perfect for your own bedroom, guestroom,livingroom,camping,RV,sofa cover but also a great birthday Christmas New Year Gift Idea for boys girls women men teens child boyfriend girlfriend adults. | ❤️ Useful and practical: This sheet set just has 16\" Deep Pockets,no corner straps,is easy to match with your bed mattress.vivid sheets used environmentally friendly Reactive Printing and dyeing process,clear pattern,our fabulous selection of vibrant colors won’t fade after washing and are a beautiful,the colors are warm,rich and vibrant elegant way to update your bedroom. | ❤️ Guarantee:Our specialized in Home Textile and we are contribute to provide the best customer service and product.Our fashion patterns design sheet set collection will create a serene sleeping experience,leaving you feeling refreshed and rejuvenated.If you have any questions,please feel free to contact us,we will help you solve all problems,as long as you contact us.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "doc_id": "pd_home_kitchen_B0C5JLNFGM",
+              "product_id": "B0C5JLNFGM",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "seller_id": "sl_e97c771385d8585d",
+              "brand_id": "br_e97c771385d8585d",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "category_code": "home_kitchen",
+              "is_authoritative": true
+            },
+            "distance": 0.5475651025772095
+          },
+          {
+            "id": "pd_home_kitchen_B072M2Z3KZ",
+            "document": "Title: Beckham Hotel Collection Luxury Soft Brushed Microfiber 4-Piece Striped Sheet Set - Stain Resistant with Embossed Stripes - Queen - Navy\nDescription: Our ultra soft and silky double-brushed microfiber 4-piece embossed stripe sheet set is designed with your comfort and style in mind. Made of the finest imported double-brushed microfiber yarns creating a new standard in softness and breath-ability, this 4-piece sheet set will make it incredibly hard to get out of bed in the morning. Our premium yarns are two times more durable than cotton, completely wrinkle free, and perfect for all seasons. The premium weave provides the ultimate in smooth, silky, cozy softness, and the fashionable embossed stripes add a high end look to any bed set.Don't Wait! Purchase your Beckham Hotel Collection Embossed Stripe Microfiber Sheet set today!\nFeatures: LUXURY MICROFIBER SHEETS: You will be amazed at how soft and comfortable these luxurious embossed bed sheets are! Beckham Luxury Linen sheets are designer sheets at an unbelievable price. The perfect fit for any room in your house - bedroom, guest room, kids room, and pull out mattresses. | HIGHEST QUALITY WORKMANSHIP: Made with Ultra-Soft Double Brushed microfiber fabric, these ultra-plush sheets are woven with the finest craftsmanship. The high-end embossed stripes and the array of fashionable colors means there's a set that fits every bedroom in your home! | 43 PIECE SET INCLUDES: 1 - Fitted sheet, 1 - Flat sheet, 2 - Pillowcases. The sheets have a 16\" Deep Pocket fitted sheet for oversized mattresses with elastic all the way around the fitted sheet for a snug fit. | EASY CARE - Fade, stain, shrink and wrinkle resistant. Machine wash in cold. Dries quick on tumble dry low. More durable than any cotton! | SATISFACTION GUARANTEED: We are so confident in the quality of our product! If you are unsatisfied please contact us. We want to make sure you are 100% satisfied.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B072M2Z3KZ",
+              "seller_id": "sl_ed075febd973206a",
+              "brand_id": "br_ed075febd973206a",
+              "category_code": "home_kitchen",
+              "product_id": "B072M2Z3KZ",
+              "created_at": "2026-02-16T14:44:03+00:00"
+            },
+            "distance": 0.6363179683685303
+          },
+          {
+            "id": "pd_home_kitchen_B01MQRJOWP",
+            "document": "Title: Clara Clark 2000 Collection Micro Suede Bed Sheet Set, Full Size, White\nFeatures: Full size 4pc Set, flat sheet 96\"x81\" (243x205cm), fitted sheet 54\"x75\" (137\"x190cm), 2 pillowcases 20\"x30\" (50\"x76cm) | Micro suede extra thick sheets but will dry fast, saves energy, and holds longer | Brushed microfiber with cool lustrous feel and a soft silky touch | Deep pockets with fully elasticized fitted sheet guarantees a secure fit for mattress depths of 16\" | Easy care, wrinkle-free, fade-resistant, machine wash in cold and tumble dry on low\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "doc_id": "pd_home_kitchen_B01MQRJOWP",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "brand_id": "br_3c0db228588b0399",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_3c0db228588b0399",
+              "product_id": "B01MQRJOWP",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.6551600694656372
+          },
+          {
+            "id": "pd_home_kitchen_B00GDBLPJK",
+            "document": "Title: Royal Luxury 100% Cotton Flannel Sheet Set, Queen, Burgundy\nDescription: Enjoy the comfort of this Soft and Cozy Flannel Sheet Set, Flannel fabrics are noted for their fuzzy softness, warmth, and durability, and they can be dyed or printed. Thought to have been popularized in Wales in the 17th century, flannel was an all-wool fabric made of woolen or worsted yarns, with a brushed surface and a soft napped finish obscuring its weave. Flannel may be plain woven or twill woven and, today, most flannel fabrics are made of cotton fibers or synthetic rayon fibers that are slightly napped on both sides to resemble the old woolen or worsted yarn weaves. A wide range of flannel weights and textures is available. The fabric weight and quality of the napping affect the warmth and softness of the fabric. Many people prefer flannel bedding during the cold, winter months, but some flannel weights are appropriate in breathability and comfort all year long.\nFeatures: 100% Cotton Soft and Cozy Flannel Sheet Set | Queen Set, 1 Flat Sheet 90” X 102” inch, 1 Fitted Sheet 60” X 80” inch, 2 Pillowcases 20” x 30” inch | Perfect to sleep on cold winter nights | Deep Pocket Sheets for oversized Mattresses | Fully elasticized fitted sheet fits mattress up to 18\" deep\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_ad5918d6a4c2a103",
+              "doc_id": "pd_home_kitchen_B00GDBLPJK",
+              "category_code": "home_kitchen",
+              "product_id": "B00GDBLPJK"
+            },
+            "distance": 0.6650831699371338
+          },
+          {
+            "id": "pd_home_kitchen_B07SBBH351",
+            "document": "Title: Hearth & Harbor Split King Size Sheets - 5 Piece Bed Sheet Set, Hotel Luxury Double Brushed Bed Sheets - Extra Soft Bedding Sheets & Pillowcases, Split King, Purple\nDescription: highest quality microfiber material, double brushed on both sides for ultimate softness and comfort. Lightweight, breathable and cool to the touch.\nFeatures: Microfiber | SPLIT KING SIZE Bedding Set Includes, 2 Fitted sheet 39 x 80 inches - 1 Flat sheet 108 x 102 inches - 2 Pillowcases 20 x 40 inches. | Deep pocket sheets fits 14 inch and 16 inch mattresses, A stretchable elastic all around the entire sheet ensures a tight, secure fit. | Highest quality microfiber material, double brushed on both sides for ultimate softness and comfort. Lightweight, breathable and cool to the touch. | Our fabulous selection of vibrant colors won’t fade after washing and the classic stripe detail is a beautiful, elegant way to update your bedroom. | Machine washable in cold water and tumble dry on low. Fade, stain, shrink and wrinkle resistant. Our sheets are wrinkle free with no ironing necessary.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "category_code": "home_kitchen",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_id": "pd_home_kitchen_B07SBBH351",
+              "seller_id": "sl_1c80754d9695eb4b",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:44:03+00:00",
+              "brand_id": "br_1c80754d9695eb4b",
+              "product_id": "B07SBBH351"
+            },
+            "distance": 0.6819893717765808
+          },
+          {
+            "id": "pd_home_kitchen_B0BHXDMKZ3",
+            "document": "Title: MaiuFun Cotton Bedspread Quilt Sets King Size (96x108 Inch), Retro Red Classical Striped Bohemian Floral Patchwork Patterns, 3-Piece Bedding Coverlet for All Season (1 Quilt + 2 Pillow Shams)\nDescription: MaiuFun Cotton Bedspread Quilt Sets ensuring both good function and comfort, bringing more comfortable and convenient experience. About Product -- Fabric: 100% Cotton, Filled: 100% Cotton Fiber, features soft, cozy, breathable, with good heat preservation, washable and durable, no fading, no shrinkage. -- Craftsmanship: Uniform and fine stitching lines to ensure that it can be washed multiple times without running cotton or deformed, can be directly machine washed. -- Various Colors: Pretty Striped or Floral Patchwork Printed Patterns, choose anyone to meet your beauty expectations.\nFeatures: 【Comfort】Material of both sides: 100% Cotton, Filled: 100% Cotton Fiber, features soft, cozy, breathable, with good heat preservation, washable and durable, no fading, no shrinkage. Uniform and fine stitching lines to ensure that it can be washed multiple times without running cotton or deformed, can be directly machine washed. | 【Unique Design】Retro Striped or Floral Patchwork Printed Patterns. Adopt the new generation of active printing and dyeing technology, environmental protection and comfort, good breathability, perfect for your decoration and home use. | 【Package Included】Quilt Sets King Size: 1X Quilt (96 *108 Inch) + 2 X Matched Pillowcases (20 *36 Inch) | 【Occasions】Used for decoration or warmth. Bedspreads can be used as your primary bedding option in warmer climates or seasons, also great as an extra layer on a comforter or duvet in cold climates or seasons. And the beautiful patterns can increase the vividness of the room. | 【Easy Care】Machine wash separately in cold water. Do not bleach.\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "brand_id": "br_2381acfaf390377b",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:44:19+00:00",
+              "doc_id": "pd_home_kitchen_B0BHXDMKZ3",
+              "product_id": "B0BHXDMKZ3",
+              "doc_type": "product_description",
+              "category_code": "home_kitchen",
+              "is_authoritative": true,
+              "seller_id": "sl_2381acfaf390377b"
+            },
+            "distance": 0.6960480809211731
+          },
+          {
+            "id": "pd_home_kitchen_B0BZWPPJTQ",
+            "document": "Title: Clara Clark Quilts Queen Size - All Season Bedspread Coverlet Set, Pinsonic Weave Lightweight Queen Quilt Bedding Set - 5 Piece Queen Quilt Set with Pillow Shams, Grid - Navy\nDescription: LIGHTWEIGHT QUILT SET: Embossed with ultrasonic technology, this elegant bedding set is lightweight, breathable and cool to the touch.\nFeatures: LIGHTWEIGHT QUILT SET: Embossed with ultrasonic technology, this elegant bedding set is lightweight, breathable and cool to the touch. | FULL/QUEEN BEDSPREAD SET: Includes one reversible quilt with straight edge: 96” x 90”; 2 full size pillow shams: 20” x 26”; 1 square Euro pillow sham: 18” x 18”; and 1 rectangular Euro pillow sham: 12” x 18”. | SUPER SOFT PREMIUM MICROFIBER: Our hotel-quality bedding is woven from the highest quality microfiber material for ultimate softness and comfort. | ELEGANT AND VIBRANT: Resistant to pilling and snagging, our bedding is pet-friendly and made to last. Our fabulous selection of vibrant colors won’t fade after washing.\nCategory Path: Home & Kitchen > Bedding > Quilts & Sets > Quilt Sets",
+            "metadata": {
+              "brand_id": "br_3c0db228588b0399",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "category_code": "home_kitchen",
+              "product_id": "B0BZWPPJTQ",
+              "created_at": "2026-02-16T14:43:42+00:00",
+              "seller_id": "sl_3c0db228588b0399",
+              "doc_id": "pd_home_kitchen_B0BZWPPJTQ",
+              "is_authoritative": true
+            },
+            "distance": 0.7082251310348511
+          },
+          {
+            "id": "pd_home_kitchen_B01N6K79EC",
+            "document": "Title: Ellison Great Value Connor Chevron 8 Piece King Bed in a Bag, Blue\nDescription: Get great style without compromise in this premium quality, complete, color coordinated bed in a bag sets from Ellison. Transform from bleak to beautiful, from dated to dramatic with these comfortable, durable and stylish decorating collections. This conveniently packaged ensemble is perfect for redecorating a bedroom or outfitting a college dorm room. Each set includes a beautiful comforter, bed skirt, flat sheet, fitted sheet, 2 pillow shams (1 for twin), and 2 pillow cases (1 for twin). made from 100Percent polyester microfiber for a soft, gentle feel and a cozy warmth. The light weight comforter is filled with 100Percent polyester fill for superior loft and year round breathable comfort. All pieces of the set are machine washable for simple, easy care and are fade, shrink and wrinkle resistant. Go ahead and create your own personal Haven\nFeatures: 100% Polyester | Imported | An 8 piece complete bed in a bag set with comforter, bed skirt, sheet set, 2 pillow shams and 2 pillow cases | Make a bold style statement with the dramatic horizontal chevron designs of lime green and blues on a White ground; the soft Microfiber sheets are a thin lined chevron on White | The comforter and shams reverse to a subtle Blue grid pattern that appears almost Solid | This King set has a comforter (101 x 86 inches), bed skirt (78 x 80 x 14), flat sheet (108 x 102), fitted sheet (78 x 80 x 11), 2 pillow shams (20 x 40 with 2Flange), and 2 pillowcases (20 x 36) | Easy care, machine wash and dry; 100Percent polyester fill for superior loft and year round breathable comfort\nCategory Path: Home & Kitchen > Bedding > Comforters & Sets > Comforter Sets",
+            "metadata": {
+              "is_authoritative": true,
+              "seller_id": "sl_4fe39c644eabf959",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_home_kitchen_B01N6K79EC",
+              "created_at": "2026-02-16T14:44:38+00:00",
+              "doc_type": "product_description",
+              "product_id": "B01N6K79EC",
+              "category_code": "home_kitchen"
+            },
+            "distance": 0.7142389416694641
+          },
+          {
+            "id": "pd_home_kitchen_B09GBDPXX3",
+            "document": "Title: NY Loft Ultra Soft Micro Fleece Sheets Set with Extra Deep Pockets | Extra Soft Velvet Fleece Sheet Set | Super Plush Polar Fleece | Velvet Plush Cozy Warmth | Tribeca Collection (Twin, Grey)\nFeatures: TOP QUALITY : 100% Micro Fleece Sheet 190 GSM | WHAT'S INCLUDED : Twin 1 Fitted Sheet 39\" x 75\" | 1 Flat Sheet 66\" x 96\" | 1 Pillowcase 20\" x 30\" | DEEP POCKETS : Fully Elasticized Fitted Sheets that fit mattresses up to 16 inches deep. A perfect fit that stays in place and does not come off. | EASY CARE : Machine washable in cold water, tumble dry low. Sheets are fade, stain, shrink, and pill resistant. | REST ASSURED (pun intended): Customer satisfaction is our obsession! We are confident you'll love our products, because we love them. Now we know everyone has their own style so if you are not 100% satisfied, we will work with you to get you what you need, no questions asked.\nCategory Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+            "metadata": {
+              "doc_type": "product_description",
+              "brand_id": "br_35a2c099b02e0aaf",
+              "doc_id": "pd_home_kitchen_B09GBDPXX3",
+              "product_id": "B09GBDPXX3",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "seller_id": "sl_35a2c099b02e0aaf",
+              "category_code": "home_kitchen",
+              "created_at": "2026-02-16T14:44:38+00:00"
+            },
+            "distance": 0.718041181564331
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 16829,
+    "output_tokens": 391,
+    "total_tokens": 17220,
+    "prompt_eval_count": 16829,
+    "eval_count": 391
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0049",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "home_kitchen",
+    "expected_answer": {
+      "doc_id": "pd_home_kitchen_B009QLA0AO",
+      "product_id": "B009QLA0AO"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Title: Microfiber Luxury Coral Fleece Bed Sheet Set 6 pieces (Queen, Blue) Category Path: Home & Kitchen > Bedding > Sheets & Pillowcases > Sheet & Pillowcase Sets",
+          "category_code": "home_kitchen"
+        },
+        "outputs": {
+          "doc_id": "pd_home_kitchen_B009QLA0AO",
+          "product_id": "B009QLA0AO"
+        }
+      }
+    ]
+  }
+}

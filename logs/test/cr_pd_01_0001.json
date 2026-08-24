@@ -1,0 +1,478 @@
+{
+  "run_id": "0ca8431e-dfaa-4003-9dcb-dad017c92baf",
+  "started_at": "2026-03-18T15:32:16+00:00",
+  "finished_at": "2026-03-18T15:32:45+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which document and product identifiers are associated with the product description featuring 'Squeeze to Read technology' in the office_products category?",
+  "final_answer": "Based on the search results, I cannot find any document containing the exact phrase \"Squeeze to Read technology\" in the office_products category. The searches returned various product descriptions but none mention this specific technology.\n\nThe closest match I found was a document (pd_office_products_B07YCKZ6C8) that mentions \"squeeze to close\" in the context of binder rings, but this is not the \"Squeeze to Read technology\" the user is asking about.\n\nSince no documents containing \"Squeeze to Read technology\" were found in the office_products category, I cannot provide the document and product identifiers for such a product description.\n\n**Answer:** No document or product identifiers were found associated with a product description featuring \"Squeeze to Read technology\" in the office_products category. The search results do not contain any documents with this specific technology mention.",
+  "reasoning_chunks": [
+    "The user is asking for document and product identifiers associated with a product description that features 'Squeeze to Read technology' in the office_products category.\n\nI need to search for product descriptions in the office_products category that contain the text 'Squeeze to Read technology'. I should use the chroma_amz_bench_product_descriptions_search function with:\n- query_text: 'Squeeze to Read technology'\n- category_code: I need to figure out what the category_code would be for office_products. Looking at the available functions, I see sql_catalog_office_products_lookup which suggests there's a category_code for office products. However, I don't know the exact category_code value. Let me try searching without specifying category_code first, or I could try using 'office_products' as the category_code.\n\nActually, looking at the function description for chroma_amz_bench_product_descriptions_search, it mentions \"category_code\" as an optional top-level metadata filter. I should try searching with the query text first and see what comes back.\n\nLet me make the search call with the query text 'Squeeze to Read technology' and see what results I get."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking for document and product identifiers associated with a product description that features 'Squeeze to Read technology' in the office_products category.\n\nI need to search for product descriptions in the office_products category that contain the text 'Squeeze to Read technology'. I should use the chroma_amz_bench_product_descriptions_search function with:\n- query_text: 'Squeeze to Read technology'\n- category_code: I need to figure out what the category_code would be for office_products. Looking at the available functions, I see sql_catalog_office_products_lookup which suggests there's a category_code for office products. However, I don't know the exact category_code value. Let me try searching without specifying category_code first, or I could try using 'office_products' as the category_code.\n\nActually, looking at the function description for chroma_amz_bench_product_descriptions_search, it mentions \"category_code\" as an optional top-level metadata filter. I should try searching with the query text first and see what comes back.\n\nLet me make the search call with the query text 'Squeeze to Read technology' and see what results I get."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Squeeze to Read technology\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 3,
+      "kind": "text",
+      "node": "agent",
+      "content": "The search results do not show any document containing the exact phrase \"Squeeze to Read technology\". However, I notice that one of the results (pd_office_products_B07YCKZ6C8) mentions \"squeeze to close\" in the context of binder rings, but this is not the \"Squeeze to Read technology\" the user is asking about.\n\nLet me search more specifically for \"Squeeze to Read\" to see if there are any matching documents:"
+    },
+    {
+      "index": 4,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Squeeze to Read\",\"category_code\":\"office_products\"}"
+    },
+    {
+      "index": 5,
+      "kind": "text",
+      "node": "agent",
+      "content": "Based on the search results, I cannot find any document containing the exact phrase \"Squeeze to Read technology\" in the office_products category. The searches returned various product descriptions but none mention this specific technology.\n\nThe closest match I found was a document (pd_office_products_B07YCKZ6C8) that mentions \"squeeze to close\" in the context of binder rings, but this is not the \"Squeeze to Read technology\" the user is asking about.\n\nSince no documents containing \"Squeeze to Read technology\" were found in the office_products category, I cannot provide the document and product identifiers for such a product description.\n\n**Answer:** No document or product identifiers were found associated with a product description featuring \"Squeeze to Read technology\" in the office_products category. The search results do not contain any documents with this specific technology mention."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Squeeze to Read technology",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:32:26+00:00",
+      "finished_at": "2026-03-18T15:32:26+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B098NQ685V",
+            "document": "Title: PenPower WorldPen Scan Go | OCR Reading Pen with Text to Speech | Pen Scanner for Data Input | Pen Translator for Second Language Learners| Wireless Standalone | LCD Touchscreen | Wi-Fi Connection\nFeatures: TEXT TO SPEECH - Scan printed or digital texts, and the reading pen will read to you. Scanning multiple sentences at once is possible for you to understand the contexts. British accent and American accent are available. | SPEECH TO TEXT – Automatically transcribe voice into texts to help you take more notes in less time. Never miss anything important in meetings and classes! | SCAN TO TRANSLATE – Ideal for second language learners, such as Spanish, French, Chinese or Korean! 55 languages are supported when connecting to Wi-Fi. A portable pen translator for looking up words in the dictionary and real-time translation. | Data Input- You can also use the pen scanner with the app and easily scan texts to a PC or smartphone when the smartphone, PC, and the pen scanner are connected to the same Wi-Fi. Win/Mac/Android/iOS are supported. NOTE: It needs to be connected to WiFi to use full features. | STANDALONE AND WIRELESS – It is the most advanced reading pen with an LCD touchscreen. You can use it standalone anywhere—at the library, in class, at the office, or on the go—by directly checking results on the pen scanner.\nCategory Path: Office Products > Office Electronics > Scanners & Accessories > Scanners > Document Scanners",
+            "metadata": {
+              "brand_id": "br_59969ec2e015fc28",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B098NQ685V",
+              "product_id": "B098NQ685V",
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "seller_id": "sl_59969ec2e015fc28"
+            },
+            "distance": 1.1117291450500488
+          },
+          {
+            "id": "pd_office_products_B00006B7UW",
+            "document": "Title: 3M Adjustable Document Copy Holder, In-line with Monitor Minimizing Head and Neck Movement, 300 Sheet Capacity Holds Sheets to Books, Elastic Line Guide Keeps Pages Open, 18\" Wide, Black (DH640)\nDescription: Product Description The 3M Adjustable In-Line Document Holder with Elastic Line Guide places documents in-line with your monitor and keyboard reducing movement of eyes, neck and shoulders minimizing strain and increasing comfort. The stable weighted base allows ledge to dip below the desk edge increasing desk space. Elastic line guide marks you place, keeps pages open and stretches to accommodate even the thickest books. The 18\" wide backplate and 300 sheet capacity supports books, catalogs and just about any size document. Angle and height adjust to suit your needs. Black/clear. 40% pre-consumer recycled content. From the Manufacturer The 3M In-Line Book / Document Holder fits directly between monitor and keyboard to support books, catalogs and other variously-sized documents. The weighted base allows the ledge of the holder to dip below the desk edge, and the elastic line-guide marks your place, keeps pages open and stretches to accommodate even the thickest books. The In-Line Book / Document Holder is both angle and height adjustable to provide versatile positioning.\nFeatures: 3M(TM) In-Line Book / Document Holder DH640, 11.0 in x 18.0 in x 4.0 in, Black | 3M(TM) Copy Holder keeps documents in an easy to read, upright position. | Designed to position directly between monitor and keyboard just below monitor. | Elastic line guide marks your place, keeps pages open and stretches to accommodate even the thickest books. | 18\" wide, this model supports books, catalogs and just about any size document. Holds up to 300 sheets.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Copyholders",
+            "metadata": {
+              "doc_type": "product_description",
+              "brand_id": "br_04675e24f406ab15",
+              "doc_id": "pd_office_products_B00006B7UW",
+              "is_authoritative": true,
+              "seller_id": "sl_04675e24f406ab15",
+              "category_code": "office_products",
+              "product_id": "B00006B7UW",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:07+00:00"
+            },
+            "distance": 1.2349672317504883
+          },
+          {
+            "id": "pd_office_products_B08WWQWD2Z",
+            "document": "Title: Cute pocket notebooks - Mini writing journal - Small notebooks 5x7 - Retro Video Shape grid Journal – Blank Notebook for women,kids - School Notes with Thick Paper – Set of Journals and Stickers\nFeatures: RETRO VIBES: Enjoy a unique retro experience with the rihoon mini journal notebooks! Our travel journal cover has a glossy finish and a cassette tape design, made with high attention to detail to depict as accurately as possible the real feel and touch of a recording cassette | PREMIUM QUALITY PAPER: This lined journal is made with premium quality materials, consisting of a durable epoxy-coated cover and 120gsm white paper;The pages are smooth, immaculate, and ensure a natural flow of writing, without the ink passing through the pages | PRACTICAL DESIGN: The retro small notebook has a flexible cover that allows a 180-degree spread, perfect to take notes in any position without feeling any discomfort; The cute notebook is compact, moisture-resistant, and easy to write with one hand, which makes it an excellent accessory for everyday use | VERSATILE USE: With our thick paper notebook, you can let creativity take the lead; The retro style and practical design can inspire you to write everything from lecture notes and daily routine, to song lyrics, poetry, or your thoughts | WONDERFUL PRESENT: If you are searching for a present that is both fun and practical, the rihoon journal set is the way to go! Our selection of retro journals for writing offers you a multitude of designs, such as cassettes or video tapes and stickers, excellent to surprise for women and friends\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Hardcover Executive Notebooks",
+            "metadata": {
+              "seller_id": "sl_dbdc9e1886d49f7f",
+              "product_id": "B08WWQWD2Z",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "brand_id": "br_dbdc9e1886d49f7f",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B08WWQWD2Z",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "is_authoritative": true
+            },
+            "distance": 1.2720892429351807
+          },
+          {
+            "id": "pd_office_products_B0BWFV1ZNM",
+            "document": "Title: ANECDOTE. Lined Journal Notebook. Hard Cover, Ruled, Thick 100 gsm Paper, A5 size: 8.3 inches x 5.4 inches. Use for School, Office, Home or Business. (Ink Blue)\nFeatures: Feel The Difference: We make our hard covered notebooks & journals ruled or journals lined using only best in materials, starting with high quality cream (100gsm) thick paper, a special binding technology, all the way to the premium buckram cloth cover material. Colors of any Anecdote journal for women & men are handpicked. We want you to feel the care we put into every Anecdote notebook, and feel special whether using it as a daily journal, small notebook, daily diary or anything else! | Your Companion In Life: A writing journal small enough to take anywhere: it can become your best friend. Have you ever scrambled for napkins when a great idea hit you? Noted something down in a college ruled notebook or work notebook only to never find it again? You can take a hard cover notebook on adventures unlike a spiral bound journal, use it when traveling, at school, note down recipes, thoughts or to track anything you wish to, from emotions, visions, ideas & people you meet! | 200 Pages Hardcover Lay Flat Design, Bookmark, Inner Pocket & Elastic Closure: We are committed to providing not only the best feel for our lined notebook but the most practical features as well. This durable thick paper notebook comes with a lay flat journal design for writing ease on a variety of surfaces. The inner pocket is large enough for business cards & notes, while the bookmark makes it easy to find your spot. Our lay flat notebook lasts 25% longer than a 160 page A5 journal. | Opens Endless Possibilities: For most, small notebooks is a preference (more versatile than a large notebook). Our premium business journal is a giftable business notebook for women, and a perfect bujo journal or office notebook. We have colors fitting business notebook for men too, and it is a great daily log book as well. For doodling or sketches we might suggest a blank journal for women & men, but for pretty much anything else you will find our lined journal notebook to be the better choice! | The Anecdote Approach: We believe that getting ideas out of one's head is both therapeutic and crucial in problem solving. Our mission is to bring high quality notebooks, planners and other tools to everyone in order to do just that. Be it bullet journaling, note taking, keeping track of ideas, for inspiration or motivation, our products will meet the many different needs. We make our thick journal for writing, hardback notebook and all writing journals with lined paper with the mission in mind!\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Hardcover Executive Notebooks",
+            "metadata": {
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "product_id": "B0BWFV1ZNM",
+              "is_authoritative": true,
+              "brand_id": "br_8a0e8e91dadfc359",
+              "doc_type": "product_description",
+              "seller_id": "sl_8a0e8e91dadfc359",
+              "doc_id": "pd_office_products_B0BWFV1ZNM"
+            },
+            "distance": 1.2816821336746216
+          },
+          {
+            "id": "pd_office_products_B0B69K8XNX",
+            "document": "Title: Midori 13802006 MD Notebook, New Book, Ruled\nDescription: (Simple and simple writing note) This notebook uses original writing paper that does not bleed or bleed through even when writing with a fountain pen. Paper, Binding, Design Made with attention to detail for writing comfort. The rules are thick in the center for separating the top and bottom lines. You can use it as a schedule by making it 2 or 4 partitions in the viewer to add notes, diaries, dates, etc. It can be arranged in a variety of ways. Paper We use original writing paper that has been developing in-house since the 1960s. The warm cream paper color is gentle on the eyes, and is perfect for fountain pens. The perfect balance between a little snag and the smoothness of writing The paper allows you to write comfortably while still experiencing your writing taste. The Binding: The notebook opens 183 degrees full for stress-free writing. It uses a \"thread cobbling\" that is easy to open and has a durable finish. The focus of \"design\" MD notebooks do not have a cover because you want the comfort of writing and the innocent charm of the material. It has an excellent opening without the bad opening or rattling of a notebook. Includes index stickers. It comes with an indexing seal that matches the look of a solid cover only with a cheesecloth tip. Printed with frequently used IDEA and DIARY The rest is blank stickers that you can fill in and use. It also serves as a great way to secure the spin. Product Name: Midori Notebook, MD Notebook, New Notebook, Horizontal Rule, 13802006\nFeatures: The notebook is comfortable to write. \"Horizontal ruled\" that can be divided up and down with a thick line in the center | Size: H 6.9 x W 4.1 x D 0.4 inches (175 x 105 x | Specifications: 176 pages, ruled width: 0.3 inches (7 mm), book binding, thread binding, cover / glass paper, bookmark cord, index sticker included | Made with an original writing paper \"MD paper\" that is resistant to bleeding and bleeding. Sewn binding allows for easy opening and stress-free writing\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Subject Notebooks",
+            "metadata": {
+              "category_code": "office_products",
+              "product_id": "B0B69K8XNX",
+              "seller_id": "sl_0cc58da55505c5a9",
+              "brand_id": "br_0cc58da55505c5a9",
+              "doc_id": "pd_office_products_B0B69K8XNX",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:23+00:00"
+            },
+            "distance": 1.3125203847885132
+          },
+          {
+            "id": "pd_office_products_B07TH85MWK",
+            "document": "Title: JoneR Voice Language Translator Device, 2-Year Unlimited Global Data, Support Photo Translation, 3.1-inch Touch Screen, 55 Languages +75 Accents Instant Two-Way Portable Translator, Fly, Black\nFeatures: 【Wide Coverage of 200+ countries & Offline Translation for English-Chinese】Empowered by world-leading AI technology and deep learning algorithm, JoneR translator is optimized for real-time two-way voice translation between 55 languages and can recognize 75 regional accents in less than 1 sec with over 98% accuracy. Offline translation is available between English-Chinese (no network required). | 【Photo Translation for 15 Languages】Equipped with a 13 megapixels camera and OCR recognition technology, JoneR translator can help you understand foreign signs /instructions /maps /menus /documents in 15 languages simply by taking a photo and recognize. | 【Multiple Ways to Go Online & Global WiFi Hotspot】JoneR FLY supports 4 ways of networking: WiFi, Personal Hotspot, SIM card and Global WiFi data plan for 121 countries purchasable on the device which you can share hotspot with up to 5 of your devices. | 【Noise Cancelling Mics & Easy-to-Read Design】4 noise-cancelling microphones enables JoneR translator to work perfectly in noisy environment. With the 3.1-inch large screen, the translation result is easy to read, especially to the elders, and can be displayed reversely to the other.\nCategory Path: Office Products > Office Electronics > Electronic Dictionaries, Thesauri & Translators > Foreign Language Translators",
+            "metadata": {
+              "doc_id": "pd_office_products_B07TH85MWK",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "brand_id": "br_ae6fb3eff05e1d62",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "category_code": "office_products",
+              "seller_id": "sl_ae6fb3eff05e1d62",
+              "is_authoritative": true,
+              "product_id": "B07TH85MWK"
+            },
+            "distance": 1.3169457912445068
+          },
+          {
+            "id": "pd_office_products_B07KPYKPXF",
+            "document": "Title: Zerone USB Mini Magstripe Reader Encoder Mag Strip Card Credit Card Hi-Co Swiper 3 Tracks Bidirection Swipe with USB Keyborad Emulation Output\nDescription: MSR580/ MSR90 is a USB emulation keyboard interface that does not need any driver or software. It can work on TXT, Word, Excel, POS systems or any keyboard type. This magstripe reader is hand swipe operated magnetic card reading machine with USB interface, adopting high integrated magnetic card decoding chip. They have small electricity consumption and strong interference resistance. MSR90 comply with ISO-7811, 7812 AAMVA & most other magnetic card decoding standard completely. It can read card bi-directionally, has intelligent lights to alert if card data is read correctly. Exquisite magnetic installation structure makes card reading more stable and reliable, which is our patented technology.   Specifications: Model: MSR580 Magstripe Standard: ISO7810~7813 and Other Data Contents: Information of 1/2/3 Track Magnetic Head life: about 1,000,000 times Reading Speed: 15~120cm/Sec Function of Magnetic Head Life: information reading of 1.5mm width megnetic track Operating Voltage:DC 5V x 5% Operating Current:50mA Communication Port: USB Status Reminder: LED indicator and buzzer Material: Mainly ABS Card Thickness: PVC 0.76 x 0.08mm Data cable Length1420mm Product Size:91.4mm x 27.6mm x 28.2mm  Product Weight80g Packaging Size: 138.7mm x 67 mm x 41.4 mm  Packaing Included Weight:100gWorking Environment:0 ~+70 ; Humidity: 0%~95% RH  Package List: 1 x Magnetic Card Reader\nFeatures: Highly Sensitive Precise & Stable Card Reading: This MSR580/ MSR90 usb card swiper is mainly used for reading and transmitting magnetic card information. It uses F2F decoding technology, integrating magnetic card decoding and data transmission functions of high precison and sensitivity. | 3-Track & Bi-direction: According to different usage requirements, the information of the 1/2/3 tracks of the magnetic card can be read, and it fully conforms to the ANSL/ISO technical standard. this strip card reader also support high-low bidirectional magnetic card information reading. Quality magnetic head has a long life and is relibale for over 1,000,000 card swipes. | Easy and Convenient to Use: Plug and play, connect it to the computer USB port then it can start working, no extra driver needed. With LED indicator and buzzer to remind you of the swipe status. This swipe card reader also enables the user to set the start terminator, the carriage return - linefeed and the buzzer sound on/ off by themselves. | Compatiblity: Keyboard emulation output can be connected to PC or other terminal devices. It is compatible with PC Android, Window XP, Windows Vista/7, Windows10, MAC or many other USB capable operating systems; Android devices including mobile phones and tablets need to support OTG function; This mag strip card reader also has boot self-test function. | Wide Application: This magstripe reader can be widely used in banking system, membership card information management in Hotel, KTV, Restaurant and more.\nCategory Path: Office Products > Office Electronics > Point-of-Sale (POS) Equipment > Credit Card Readers > Stationary Credit Card Readers",
+            "metadata": {
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B07KPYKPXF",
+              "brand_id": "br_c96b177e1b7cc95f",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "product_id": "B07KPYKPXF",
+              "seller_id": "sl_c96b177e1b7cc95f",
+              "category_code": "office_products"
+            },
+            "distance": 1.329501986503601
+          },
+          {
+            "id": "pd_office_products_B09185VVR6",
+            "document": "Title: PILOT Dr. Grip 4+1 Multi-Function Refillable & Retractable Ballpoint Pen + Pencil, Fine Point, Silver Barrel, Black/Red/Blue/Green Inks, Single Pen (36229)\nDescription: Pilot Dr. Grip 4+1 Multifunction Ballpoint Pen + Pencil (36229) The Dr. Grip family has a writing instrument perfect for everyone. View larger The Invention of Dr. Grip Writing Instruments Based on a common need for a more comfortable writing instrument, Pilot set out to give people the writing solution they were looking for. In 1995, Pilot launched Dr. Grip, a pen and mechanical pencil collection designed to provide superior writing comfort and be the solution to that demand. By 1996, the entire Dr. Grip line earned the Ease-of-Use Commendation by the Arthritis Foundation. More recently in 2012, a three-month study conducted by the Georgia Tech Research Institute found Dr. Grip Center of Gravity (COG) surpassed key competitors in overall comfort ratings for users both with and without arthritis. In the study, Dr. Grip COG was proven to be almost 2X more comfortable than key competitor brands*. Dr. Grip is Offered in an Array of Point Types and Barrel Colors Dr. Grip's classic line has been enhanced over the years with the introduction of a wide variety of barrel colors and styles. The collection includes both fashion-forward and professional styles for a variety of writing needs and occasions. Dr. Grip is available in barrel colors that range from fun neon colors, to sophisticated metallic hues, to professional blue, black, and silver. In addition, Dr. Grip is offered in a variety of point types including Medium 1.0 mm ball point ink, Fine 0.7 mm gel ink, and #2 HB mechanical pencil lead. Every Dr. Grip pen and mechanical pencil is retractable and refillable for continued use and lasting value. Introducing the Dr. Grip 4+1 Multi-function Writing Instrument\nFeatures: Multifunctional ballpoint pen and pencil in one | 4 different color 0.7mm ballpoint inks are included in each pen (black, blue, red and green) | Mechanical pencil is engaged by firmly pulling downwards on the silver clip until lead appears | Inks and pencil lead come pre-installed (additional refills sold separately) | POWER TO THE PEN: Pilot makes exceptional writing instruments to suit all your needs. We have fountain, ballpoint, retractable, erasable & gel ink pens, whiteboard markers & more for every writing style.\nCategory Path: Office Products > Office & School Supplies > Writing & Correction Supplies > Pens & Refills > Ballpoint Pens",
+            "metadata": {
+              "brand_id": "br_eec7121ebf641c6e",
+              "category_code": "office_products",
+              "seller_id": "sl_eec7121ebf641c6e",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B09185VVR6",
+              "product_id": "B09185VVR6",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.3627469539642334
+          },
+          {
+            "id": "pd_office_products_B07YCKZ6C8",
+            "document": "Title: 2 Inch（25 Pack）Book Binder Rings, Office Loose Leaf Ring, Nickel Plated Steel Binder Rings, Keychain Key Rings, Metal Book Rings, Silver\nFeatures: ❤️【Size】2 inch / 50 mm diameter (outer ring), hold up to 450 sheets of 20 lb paper, 25 pieces Loose Leaf Binder Rings | ❤️【High Quality】The book loose leaf rings are made of iron material, strong and durable, Multi-layer nickel-plated steel rings prevent | ❤️【Easy to Operate】Convenient to use just pull to open and squeeze to close; the misalignment occurred after opening, because the binder ring itself did not use spring or other elastic devices, in order to make the bite tightness after closing more tightly, so this design was used | ❤️【Wide Application】Use these convenient rings to bind documents, or to link together a multitude of different materials, Great for loose-leaf, memo filing, key rings, scrapbook, binding recipe, photos, book, sample book, scrapbook, contract or file | ❤️【No risk buy】100% refund, Click to add loose-leaf rings to cart to experience a new life. If you any questions please contact us, we can provide the best service for you.\nCategory Path: Office Products > Office & School Supplies > Tape, Adhesives & Fasteners > Clips, Clamps & Rings > Rings",
+            "metadata": {
+              "doc_id": "pd_office_products_B07YCKZ6C8",
+              "doc_type": "product_description",
+              "brand_id": "br_d4fb51ebfb16f21a",
+              "product_id": "B07YCKZ6C8",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "seller_id": "sl_d4fb51ebfb16f21a"
+            },
+            "distance": 1.3660297393798828
+          },
+          {
+            "id": "pd_office_products_B0B185XJC8",
+            "document": "Title: Transparent Sticky Note Pads - 500 Pcs Waterproof Self-Adhesive Pad，Translucent Sticky Notes Suitable for Reading、Studying、 Home、Office、School，Sticks Securely，Removes Cleanly (3x3in(Colorful))\nDescription: PRODUCT DETAILS:Transparent Sticky Notes Pads - 500Sheets Clear Sticky Notes Waterproof Self-Adhesive Colorful Translucent Sticky Note Pad With a 3-Color Ballpoint Pen for Books Annotation ►About us:                                                Berklia is a professional supplier of Transparent sticky notes ►About Berklia Transparent Sticky Notes: Berklia transparent sticky notes can easily edit documents without leaving traces on books, files, etc. It has a tracing paper function, which can help you draw and describe any image, bringing unlimited creativity.Berklia clear sticky notes come with a 3-color ballpoint pen,Gives you more options when writing with the color of your pen,Use a dedicated ballpoint pen to write on clear sticky notes,Fonts don't get blurry,Will not stain hands and books; translucent sticky notes highlight important information in the book when taking notes, without writing directly on the book. Reposition, stick firmly, remove cleanly, leaving no residue.Transparent sticky notes are good partners for our study and life ►Packaging: 10 pads 500 sheets ►Specifications: 1. Size: 3 X 3 inches\nFeatures: 【what will you get】500 sheets (10 pads X 50 sheets) colorful transparent sticky notes with a 3-color ballpoint pen is more convenient to write,Translucent sticky notes on the page adds annotations to books or mark important documents without stain book,additional notes,auxiliary words,drawing patterns,Bring you more convenience | 【product Features】Made of high-quality transparent PET material,water proof,non-toxic,odorless,transparent design,Writing on the book will not obscure the original content;Equipped with 3-color ballpoint pen for smooth writing,Handwriting is easy to dry,Does not stain hands and books | 【multiple colour】This colorful clear note pad comes in 6 different color designs,are red,orange, blue, green, yellow and white,enough to allow you to make different choices based on your personal preferences and mood | 【Wide range of applications】Great for school,office,library,Home use.You can stick transparent sticky notes on walls,desk, computer, books, notes, bible, catalog,and file.You can write on it and easily reposition and remove,without leaving a sticky residue | 【Quality service】Your satisfaction is our first priority,If you have any questions,Please feel free to contact us.We will spare no effort to assist you within 24 hours\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Self-Stick Notes",
+            "metadata": {
+              "seller_id": "sl_479cd6b5f839c1bf",
+              "doc_id": "pd_office_products_B0B185XJC8",
+              "brand_id": "br_479cd6b5f839c1bf",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "product_id": "B0B185XJC8"
+            },
+            "distance": 1.3716824054718018
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Squeeze to Read",
+        "category_code": "office_products",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:32:35+00:00",
+      "finished_at": "2026-03-18T15:32:35+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_office_products_B00006B7UW",
+            "document": "Title: 3M Adjustable Document Copy Holder, In-line with Monitor Minimizing Head and Neck Movement, 300 Sheet Capacity Holds Sheets to Books, Elastic Line Guide Keeps Pages Open, 18\" Wide, Black (DH640)\nDescription: Product Description The 3M Adjustable In-Line Document Holder with Elastic Line Guide places documents in-line with your monitor and keyboard reducing movement of eyes, neck and shoulders minimizing strain and increasing comfort. The stable weighted base allows ledge to dip below the desk edge increasing desk space. Elastic line guide marks you place, keeps pages open and stretches to accommodate even the thickest books. The 18\" wide backplate and 300 sheet capacity supports books, catalogs and just about any size document. Angle and height adjust to suit your needs. Black/clear. 40% pre-consumer recycled content. From the Manufacturer The 3M In-Line Book / Document Holder fits directly between monitor and keyboard to support books, catalogs and other variously-sized documents. The weighted base allows the ledge of the holder to dip below the desk edge, and the elastic line-guide marks your place, keeps pages open and stretches to accommodate even the thickest books. The In-Line Book / Document Holder is both angle and height adjustable to provide versatile positioning.\nFeatures: 3M(TM) In-Line Book / Document Holder DH640, 11.0 in x 18.0 in x 4.0 in, Black | 3M(TM) Copy Holder keeps documents in an easy to read, upright position. | Designed to position directly between monitor and keyboard just below monitor. | Elastic line guide marks your place, keeps pages open and stretches to accommodate even the thickest books. | 18\" wide, this model supports books, catalogs and just about any size document. Holds up to 300 sheets.\nCategory Path: Office Products > Office & School Supplies > Desk Accessories & Workspace Organizers > Copyholders",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "brand_id": "br_04675e24f406ab15",
+              "product_id": "B00006B7UW",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B00006B7UW",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "category_code": "office_products",
+              "seller_id": "sl_04675e24f406ab15"
+            },
+            "distance": 1.3896212577819824
+          },
+          {
+            "id": "pd_office_products_B01LSW3NU2",
+            "document": "Title: CafePress Bashful Sea Otter Journal Spiral Bound Journal Notebook, Personal Diary, Lined\nDescription: This wire bound journal is stylish stationery, and will keep you both organized and looking sharp. Our spiral notebooks make a great personal diary or log book, and are perfect for keeping class notes, daily thoughts, or your best doodles. For your 160 page journal, choose between blank, dot grid, lined or task pages in quality 60 lb book-weight paper, bound in black wire. Each spiral bound journal measures approximately 5\"x8\", and features a professionally printed heavy front cover and back cover make of textured plastic. These diaries make great gifts for men, women and students for any occasion. With CafePress, your satisfaction is always our promise...buy with confidence, as we offer easy returns and exchanges and a 100% money back guarantee.\nFeatures: This spiral notebook measures approximately 5\"x8\", and features 160 pages of 60 lb book-weight acid free paper (choose blank, dot grid, ruled, or task page format, as available). | Each personal journal is wirebound in black wire, with a professionally printed heavy front cover and flexible plastic back to make your personal diary durable and for everyday use. | Use this spiral bound notebook to keep notes, journal thoughts, your best doodles, or to manage your to-do list. | Treat yourself, or use these journals as the perfect funny or novelty gift for men, women or students for birthdays, Mother's Day, Christmas, or no reason at all. IMPORTED. | We offer 100% money back guarantee, so you can buy with confidence. Your satisfaction is our promise, and returns/exchanges are made easy.\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Spiral Notebooks",
+            "metadata": {
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_type": "product_description",
+              "brand_id": "br_ed4bd1b3a1e3610b",
+              "product_id": "B01LSW3NU2",
+              "seller_id": "sl_ed4bd1b3a1e3610b",
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B01LSW3NU2"
+            },
+            "distance": 1.396810531616211
+          },
+          {
+            "id": "pd_office_products_B0BWFV1ZNM",
+            "document": "Title: ANECDOTE. Lined Journal Notebook. Hard Cover, Ruled, Thick 100 gsm Paper, A5 size: 8.3 inches x 5.4 inches. Use for School, Office, Home or Business. (Ink Blue)\nFeatures: Feel The Difference: We make our hard covered notebooks & journals ruled or journals lined using only best in materials, starting with high quality cream (100gsm) thick paper, a special binding technology, all the way to the premium buckram cloth cover material. Colors of any Anecdote journal for women & men are handpicked. We want you to feel the care we put into every Anecdote notebook, and feel special whether using it as a daily journal, small notebook, daily diary or anything else! | Your Companion In Life: A writing journal small enough to take anywhere: it can become your best friend. Have you ever scrambled for napkins when a great idea hit you? Noted something down in a college ruled notebook or work notebook only to never find it again? You can take a hard cover notebook on adventures unlike a spiral bound journal, use it when traveling, at school, note down recipes, thoughts or to track anything you wish to, from emotions, visions, ideas & people you meet! | 200 Pages Hardcover Lay Flat Design, Bookmark, Inner Pocket & Elastic Closure: We are committed to providing not only the best feel for our lined notebook but the most practical features as well. This durable thick paper notebook comes with a lay flat journal design for writing ease on a variety of surfaces. The inner pocket is large enough for business cards & notes, while the bookmark makes it easy to find your spot. Our lay flat notebook lasts 25% longer than a 160 page A5 journal. | Opens Endless Possibilities: For most, small notebooks is a preference (more versatile than a large notebook). Our premium business journal is a giftable business notebook for women, and a perfect bujo journal or office notebook. We have colors fitting business notebook for men too, and it is a great daily log book as well. For doodling or sketches we might suggest a blank journal for women & men, but for pretty much anything else you will find our lined journal notebook to be the better choice! | The Anecdote Approach: We believe that getting ideas out of one's head is both therapeutic and crucial in problem solving. Our mission is to bring high quality notebooks, planners and other tools to everyone in order to do just that. Be it bullet journaling, note taking, keeping track of ideas, for inspiration or motivation, our products will meet the many different needs. We make our thick journal for writing, hardback notebook and all writing journals with lined paper with the mission in mind!\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Hardcover Executive Notebooks",
+            "metadata": {
+              "seller_id": "sl_8a0e8e91dadfc359",
+              "is_authoritative": true,
+              "product_id": "B0BWFV1ZNM",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "doc_type": "product_description",
+              "doc_id": "pd_office_products_B0BWFV1ZNM",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_8a0e8e91dadfc359"
+            },
+            "distance": 1.3994255065917969
+          },
+          {
+            "id": "pd_office_products_B07YCKZ6C8",
+            "document": "Title: 2 Inch（25 Pack）Book Binder Rings, Office Loose Leaf Ring, Nickel Plated Steel Binder Rings, Keychain Key Rings, Metal Book Rings, Silver\nFeatures: ❤️【Size】2 inch / 50 mm diameter (outer ring), hold up to 450 sheets of 20 lb paper, 25 pieces Loose Leaf Binder Rings | ❤️【High Quality】The book loose leaf rings are made of iron material, strong and durable, Multi-layer nickel-plated steel rings prevent | ❤️【Easy to Operate】Convenient to use just pull to open and squeeze to close; the misalignment occurred after opening, because the binder ring itself did not use spring or other elastic devices, in order to make the bite tightness after closing more tightly, so this design was used | ❤️【Wide Application】Use these convenient rings to bind documents, or to link together a multitude of different materials, Great for loose-leaf, memo filing, key rings, scrapbook, binding recipe, photos, book, sample book, scrapbook, contract or file | ❤️【No risk buy】100% refund, Click to add loose-leaf rings to cart to experience a new life. If you any questions please contact us, we can provide the best service for you.\nCategory Path: Office Products > Office & School Supplies > Tape, Adhesives & Fasteners > Clips, Clamps & Rings > Rings",
+            "metadata": {
+              "doc_id": "pd_office_products_B07YCKZ6C8",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "doc_type": "product_description",
+              "brand_id": "br_d4fb51ebfb16f21a",
+              "product_id": "B07YCKZ6C8",
+              "seller_id": "sl_d4fb51ebfb16f21a"
+            },
+            "distance": 1.4113035202026367
+          },
+          {
+            "id": "pd_office_products_B0B69K8XNX",
+            "document": "Title: Midori 13802006 MD Notebook, New Book, Ruled\nDescription: (Simple and simple writing note) This notebook uses original writing paper that does not bleed or bleed through even when writing with a fountain pen. Paper, Binding, Design Made with attention to detail for writing comfort. The rules are thick in the center for separating the top and bottom lines. You can use it as a schedule by making it 2 or 4 partitions in the viewer to add notes, diaries, dates, etc. It can be arranged in a variety of ways. Paper We use original writing paper that has been developing in-house since the 1960s. The warm cream paper color is gentle on the eyes, and is perfect for fountain pens. The perfect balance between a little snag and the smoothness of writing The paper allows you to write comfortably while still experiencing your writing taste. The Binding: The notebook opens 183 degrees full for stress-free writing. It uses a \"thread cobbling\" that is easy to open and has a durable finish. The focus of \"design\" MD notebooks do not have a cover because you want the comfort of writing and the innocent charm of the material. It has an excellent opening without the bad opening or rattling of a notebook. Includes index stickers. It comes with an indexing seal that matches the look of a solid cover only with a cheesecloth tip. Printed with frequently used IDEA and DIARY The rest is blank stickers that you can fill in and use. It also serves as a great way to secure the spin. Product Name: Midori Notebook, MD Notebook, New Notebook, Horizontal Rule, 13802006\nFeatures: The notebook is comfortable to write. \"Horizontal ruled\" that can be divided up and down with a thick line in the center | Size: H 6.9 x W 4.1 x D 0.4 inches (175 x 105 x | Specifications: 176 pages, ruled width: 0.3 inches (7 mm), book binding, thread binding, cover / glass paper, bookmark cord, index sticker included | Made with an original writing paper \"MD paper\" that is resistant to bleeding and bleeding. Sewn binding allows for easy opening and stress-free writing\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Subject Notebooks",
+            "metadata": {
+              "category_code": "office_products",
+              "seller_id": "sl_0cc58da55505c5a9",
+              "brand_id": "br_0cc58da55505c5a9",
+              "doc_id": "pd_office_products_B0B69K8XNX",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "source": "amazon_2023/meta",
+              "product_id": "B0B69K8XNX",
+              "doc_type": "product_description"
+            },
+            "distance": 1.4285533428192139
+          },
+          {
+            "id": "pd_office_products_B098NQ685V",
+            "document": "Title: PenPower WorldPen Scan Go | OCR Reading Pen with Text to Speech | Pen Scanner for Data Input | Pen Translator for Second Language Learners| Wireless Standalone | LCD Touchscreen | Wi-Fi Connection\nFeatures: TEXT TO SPEECH - Scan printed or digital texts, and the reading pen will read to you. Scanning multiple sentences at once is possible for you to understand the contexts. British accent and American accent are available. | SPEECH TO TEXT – Automatically transcribe voice into texts to help you take more notes in less time. Never miss anything important in meetings and classes! | SCAN TO TRANSLATE – Ideal for second language learners, such as Spanish, French, Chinese or Korean! 55 languages are supported when connecting to Wi-Fi. A portable pen translator for looking up words in the dictionary and real-time translation. | Data Input- You can also use the pen scanner with the app and easily scan texts to a PC or smartphone when the smartphone, PC, and the pen scanner are connected to the same Wi-Fi. Win/Mac/Android/iOS are supported. NOTE: It needs to be connected to WiFi to use full features. | STANDALONE AND WIRELESS – It is the most advanced reading pen with an LCD touchscreen. You can use it standalone anywhere—at the library, in class, at the office, or on the go—by directly checking results on the pen scanner.\nCategory Path: Office Products > Office Electronics > Scanners & Accessories > Scanners > Document Scanners",
+            "metadata": {
+              "brand_id": "br_59969ec2e015fc28",
+              "seller_id": "sl_59969ec2e015fc28",
+              "product_id": "B098NQ685V",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "category_code": "office_products",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "doc_id": "pd_office_products_B098NQ685V",
+              "doc_type": "product_description"
+            },
+            "distance": 1.4301470518112183
+          },
+          {
+            "id": "pd_office_products_B08FR8ZBXR",
+            "document": "Title: VIVID SCRIBBLES Dotted Journal – 160gsm Bleed Proof Thick White Paper – 200 Numbered Dot Grid Pages – 5.8 x 8.3 inch Dotted Bullet Notebook\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Hardcover Executive Notebooks",
+            "metadata": {
+              "seller_id": "sl_dbf195bd81492b8a",
+              "source": "amazon_2023/meta",
+              "doc_id": "pd_office_products_B08FR8ZBXR",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "product_id": "B08FR8ZBXR",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:53+00:00",
+              "brand_id": "br_dbf195bd81492b8a"
+            },
+            "distance": 1.4445719718933105
+          },
+          {
+            "id": "pd_office_products_B007MOQFSI",
+            "document": "Title: Bobino Slim Pen - Lime - Stylish Minimalist Writing\nDescription: This Pen Was Designed By Bobino To Be As Thin As Possible So That It Would Be Perfect For On The Go. The 1/8 Inch Thick Pen Comes With A Docking Tab That Can Be Affixed To The Inside Cover Of A Notebook Or Planner, Which Allows The Pen To Be Removed And Reattached With Ease. Measurement Is 3.25x.25x5.25 Inches. Green Pen\nFeatures: A paper notebook or agenda is still a favorite of many people, even in the age of computers and tablets. But what good is a notebook, if you don't have a pen at hand? | Bobino SLIM PEN is designed to be attached to the inside cover of your notebook. Thanks to its adhesive docking tab, your pen is always handy when you need it. Though the pen is so thin that itÕs almost invisible when the notebook is closed, at only 4 mm (1/8\") thick, its ergonomic shape makes it comfortable for writing. | Slim Pen is refillable; we now offer a refill product including 3X docking tabs + 3X black ink refills. This way you can re-use your SLIM PEN in multiple notebooks. | Dimensions: 1.5 x 0.4 x 11 cm (0.6\" x 0.2\" x 4.3\") Available in Black, White, Red, Lime, Turquoise, Fuchsia | From Bobino - Making daily life easier.\nCategory Path: Office Products > Office & School Supplies > Writing & Correction Supplies > Pens & Refills > Ballpoint Pens",
+            "metadata": {
+              "product_id": "B007MOQFSI",
+              "doc_type": "product_description",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_c2786b7e2ca4797b",
+              "seller_id": "sl_c2786b7e2ca4797b",
+              "doc_id": "pd_office_products_B007MOQFSI",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:45:38+00:00"
+            },
+            "distance": 1.4672210216522217
+          },
+          {
+            "id": "pd_office_products_B00ECME9UY",
+            "document": "Title: C.R. Gibson Debossed Password Log, Aegean Sea\nDescription: This art deco inspired password log features a beautiful debossed leatherette cover. With all the shopping, social media and personal websites you rely on for daily living, here's a simple way to remember all your favorite online places. Compact journal style book measures 3.5\" wide x 5.5\" tall and fits easily in a desk, purse, pocket, or laptop case. Containing 192 pages with a stepped alphabetical index, each page devotes areas for up to 3 different company entries. Each entry has pre-printed lines to record the website's title, address, your username or ID, passwords and any notes you make about the site. Information can stay relevant and safe all in one handy location away from being stored somewhere on your computer. Smythe-sewn construction allows pages to lay flat when open for precise writing and the elastic band closure will keep your journal secure when not in use. An attractive and thoughtful gift for a birthday, wedding, graduation, new job or student going off to college. When you want the best in office and giftware, trust C.R. Gibson, synonymous with quality for more than 140 years. Medium and large journals, along with coordinated password logs available in Emerald (green), Ruby (red), Ebony (black), Italian Scroll (brown) and Aegean Sea (blue) or see additional refreshing and colorful patterns and colors from other renowned artists and sought-after designers by searching for products from C.R. Gibson.\nFeatures: Art deco inspired compact journal style book made to keep your passwords and other secure information close at hand | Contains 192 pages with stepped index; measures 3.5\" wide x 5.5\" tall and fits easily in desk, purse, pocket, or laptop case | Smythe-sewn construction allows pages to lay flat when open; elastic band closure | Beautiful debossed leatherette cover | Medium and large journals, along with coordinated password logs available in Emerald (green), Ruby (red), Ebony (black), Italian Scroll (brown) and Aegean Sea (blue)\nCategory Path: Office Products > Office & School Supplies > Forms, Recordkeeping & Money Handling > Account Books & Journals > Record Books",
+            "metadata": {
+              "doc_type": "product_description",
+              "product_id": "B00ECME9UY",
+              "doc_id": "pd_office_products_B00ECME9UY",
+              "seller_id": "sl_7018520b1c28beef",
+              "brand_id": "br_7018520b1c28beef",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "created_at": "2026-02-16T14:45:07+00:00",
+              "is_authoritative": true
+            },
+            "distance": 1.4710497856140137
+          },
+          {
+            "id": "pd_office_products_B01F31WNXW",
+            "document": "Title: Shannon Martin Design Sticky Notes, Minions\nDescription: Make your message stick with these clever notes that are sticky on the back and feature the fun pairing of a retro photograph and message on the front. 75 sticky notes per pack, 3.25 x 4.38-inches, and made in the USA. Work great for lists, reminders, or sweet and funny notes around the house. Shannon Martin, a seasoned graphic designer, finds joy in creating new memories from old photographs. Look to the Shannon Martin Girl Designer collection for paper and personal care items such as handcrafted soaps and candles, best-selling greeting cards, magnets, hip flasks, sticky notes, bath salts, gift bags, note pads and other gift items. Liven things up with Shannon Martin's colorful characters! They always know just what to say.\nFeatures: Pack of 75 sticky notes | 3.25 x 4.38-Inches; made in the USA | Sticky Note reads: What I Really Need Are Minions | Fun pairing of retro photograph and message with room to write a note or reminder; great for when you need your message to stick | From cards, magnets, and soaps, to candles, napkins and bath salts, liven up your life and delight your friends with the colorful characters from the Shannon Martin Girl Designer line\nCategory Path: Office Products > Office & School Supplies > Paper > Notebooks & Writing Pads > Self-Stick Notes",
+            "metadata": {
+              "product_id": "B01F31WNXW",
+              "category_code": "office_products",
+              "source": "amazon_2023/meta",
+              "is_authoritative": true,
+              "doc_id": "pd_office_products_B01F31WNXW",
+              "doc_type": "product_description",
+              "seller_id": "sl_da2b5c74333546fa",
+              "created_at": "2026-02-16T14:45:23+00:00",
+              "brand_id": "br_da2b5c74333546fa"
+            },
+            "distance": 1.4789665937423706
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 30333,
+    "output_tokens": 619,
+    "total_tokens": 30952,
+    "prompt_eval_count": 30333,
+    "eval_count": 619
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0001",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "office_products",
+    "expected_answer": {
+      "doc_id": "pd_office_products_B07M7L1RH4",
+      "product_id": "B07M7L1RH4"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "The Secure Badge holder Classic is designed to hold and shield one card. Our Squeeze to Read technology allows the card to be read by simply squeezing the tabs at the top. Release the tabs...",
+          "category_code": "office_products"
+        },
+        "outputs": {
+          "doc_id": "pd_office_products_B07M7L1RH4",
+          "product_id": "B07M7L1RH4"
+        }
+      }
+    ]
+  }
+}

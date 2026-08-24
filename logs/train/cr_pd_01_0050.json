@@ -1,0 +1,284 @@
+{
+  "run_id": "1b6743e6-cb36-4171-9001-6f6c6f9f4354",
+  "started_at": "2026-03-18T15:52:07+00:00",
+  "finished_at": "2026-03-18T15:52:23+00:00",
+  "setting": "single",
+  "model": {
+    "name": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0
+  },
+  "question": "Which product documentation references the quote about Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage? Provide the doc_id and product_id?",
+  "final_answer": "The product documentation referencing the quote about Xscorpion's innovative ring terminals is:\n\n- **doc_id**: `pd_electronics_B001RS5ASG`\n- **product_id**: `B001RS5ASG`\n\nThis is a product description document for the \"XScorpion Dual 4 Gauge Pro Ring Terminal\" which contains the exact quote about innovative ring terminals offering ultimate flexibility for installers and optimal power usage.",
+  "reasoning_chunks": [
+    "The user is asking about a specific quote about \"Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage\" and wants to know which product documentation references this quote. They want the doc_id and product_id.\n\nThis sounds like I need to search for this quote in product descriptions or policy documents. Let me start by searching for this quote in the product descriptions search function, as that seems most relevant for product documentation.\n\nI'll use the chroma_amz_bench_product_descriptions_search function with the query_text parameter containing the quote.",
+    "The search returned a hit for the exact quote about Xscorpion's innovative ring terminals. The first result shows:\n\n- doc_id: \"pd_electronics_B001RS5ASG\"\n- product_id: \"B001RS5ASG\"\n\nThis matches the query text about \"Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage\".\n\nLet me provide the answer with these IDs."
+  ],
+  "model_output_chunks": [
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The user is asking about a specific quote about \"Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage\" and wants to know which product documentation references this quote. They want the doc_id and product_id.\n\nThis sounds like I need to search for this quote in product descriptions or policy documents. Let me start by searching for this quote in the product descriptions search function, as that seems most relevant for product documentation.\n\nI'll use the chroma_amz_bench_product_descriptions_search function with the query_text parameter containing the quote."
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "node": "agent",
+      "content": "[tool_call] name=chroma_amz_bench_product_descriptions_search args={\"query_text\":\"Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage\"}"
+    },
+    {
+      "index": 3,
+      "kind": "reasoning",
+      "node": "agent",
+      "content": "The search returned a hit for the exact quote about Xscorpion's innovative ring terminals. The first result shows:\n\n- doc_id: \"pd_electronics_B001RS5ASG\"\n- product_id: \"B001RS5ASG\"\n\nThis matches the query text about \"Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage\".\n\nLet me provide the answer with these IDs."
+    },
+    {
+      "index": 4,
+      "kind": "text",
+      "node": "agent",
+      "content": "The product documentation referencing the quote about Xscorpion's innovative ring terminals is:\n\n- **doc_id**: `pd_electronics_B001RS5ASG`\n- **product_id**: `B001RS5ASG`\n\nThis is a product description document for the \"XScorpion Dual 4 Gauge Pro Ring Terminal\" which contains the exact quote about innovative ring terminals offering ultimate flexibility for installers and optimal power usage."
+    }
+  ],
+  "tool_call_chain": [
+    {
+      "step_index": 1,
+      "tool_name": "chroma_amz_bench_product_descriptions_search",
+      "source_name": "amz_bench_product_descriptions",
+      "backend": "chroma",
+      "arguments": {
+        "query_text": "Xscorpion's innovative ring terminals offering ultimate flexibility for installers and optimal power usage",
+        "limit": 10,
+        "offset": 0
+      },
+      "started_at": "2026-03-18T15:52:14+00:00",
+      "finished_at": "2026-03-18T15:52:14+00:00",
+      "result": {
+        "source": "chroma",
+        "datasource": "amz_bench_product_descriptions",
+        "mode": "semantic",
+        "total_docs": 3000,
+        "returned_hits": 10,
+        "truncated": true,
+        "hits": [
+          {
+            "id": "pd_electronics_B001RS5ASG",
+            "document": "Title: XScorpion Dual 4 Gauge Pro Ring Terminal\nDescription: Xscorpion make a range of innovative ring terminals aimed at the ultimate in flexibility for installers, and the best use of power available. This high quality range of ring terminals allows you to connect up the various parts of your systems wiring quickly and easily so you get to spend more of your time where it matters – in the driving seat listening to it! Allow multiple runs of cables to exit from the ring terminal. Provides particular use when wiring up multiple battery systems. All items are finished in platinum and where more than one wire gauge is specified come with Xscorpions patented wire gauge adaptor\nFeatures: Dual 4 or 8 gauge outputs | Corrosion Resistant - High Power Delivery | Improves Cosmetic Appearance - 5/16 Ring Opening | Very heavy duty. Can be used for audio, marine and any underhood wiring. | Allen Type Screw Terminal\nCategory Path: Car & Vehicle Electronics > Vehicle Electronics Accessories > Vehicle Audio & Video Installation > Amplifier Installation > Power-Cable Terminals",
+            "metadata": {
+              "doc_type": "product_description",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "is_authoritative": true,
+              "category_code": "electronics",
+              "doc_id": "pd_electronics_B001RS5ASG",
+              "seller_id": "sl_60163a16b9cfa8cb",
+              "product_id": "B001RS5ASG",
+              "source": "amazon_2023/meta"
+            },
+            "distance": 0.4818004369735718
+          },
+          {
+            "id": "pd_office_products_B09L1NJ69D",
+            "document": "Title: 3 Pack of A5 Notebook Mechanism Replacement Kit, 20mm 6-Ring Metal Binder Mechanisms for Loose Leaf Notebook Planner Binding Accessories, Screws Included (Rose Gold)\nDescription: Want to change the rings of your planner or create a planner by yourself? You can change the ring binder mechanism or DIY your own planner by yourself with this ingenious ring binder replacement kit with its screws easy to install, without tools. Ideal for binding and filing all types of documents invoices, index cards, etc. W H A T ⭐Y O U ⭐W I L L ⭐G E T 👍 PRODUCT SPECIFICATIONS: Material: Metal Finish: Gold\nFeatures: 👍 GREAT VALUE - 3 sets of ring mechanisms with fastener sets (Gold finish) are designed for an A5 page size (8 1/4\"). Also, a great replacement mechanism for planner organizer, gold metal with 6 rings of 20 mm diameter. Ideal for binding and filing all types of documents invoices, index cards, etc. | 👍 EASY TO USE - These A5 6-ring binder mechanisms fit any standard A5 size binders, including all Inspired Indigo journals and recipe books. They attach easily and quickly with screws using a flat head screwdriver. | 👍 PORTABLE - Metal rings are very light and portable, suitable for home, school or office use. The round rings can be opened and closed easily when you need to add or remove pages and hold pages securely. Designed for light, everyday use; ideal for organizing projects, presentations, and more. | 👍 MULTI- PURPOSE - These ring mechanisms are ideal binding tools, which can organize documents or invoices together to prevent loose leaflets from being lost. The binder mechanism is screw type, easy to replace. | 👍 HIGH QUALITY DURABLE AND STURDY - Made of high quality metal,durable. Suit for A5 size loose leaf notebook and planner with a broken ring binder mechanism.\nCategory Path: Office Products > Office & School Supplies > Binders & Binding Systems > Binders > Round Ring Binders",
+            "metadata": {
+              "doc_id": "pd_office_products_B09L1NJ69D",
+              "source": "amazon_2023/meta",
+              "product_id": "B09L1NJ69D",
+              "seller_id": "sl_b21290fe954e5388",
+              "created_at": "2026-02-16T14:45:38+00:00",
+              "category_code": "office_products",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "brand_id": "br_b21290fe954e5388"
+            },
+            "distance": 1.2209091186523438
+          },
+          {
+            "id": "pd_electronics_B00B46AEE6",
+            "document": "Title: NETGEAR XS708E-100NES - Discontinued by Manufacturer\nDescription: The XS708E 10GE ProSAFE Plus Switch from NETGEAR is the ideal switch for SMBs considering simple and affordable 10GE connectivity into their 10GE-capable servers and storage devices. The XS708E consists of eight 10GE copper ports and one combo 10GE Fiber SFP+ port. With 10GBased-T, customers can use Cat6 or Cat7 copper cables with standard RJ45 Ethernet jacks that are already widely used in their current network. Network speeds can improve up to 10x going from traditional Gigabit to 10Gigabit with minimal network changes and upgrades.\nFeatures: 8 ports deliver up to 10Gbps of dedicated, non-blocking bandwidth per port | Simple, yet useful network set-up on top of plug-and-play connectivity. | VLAN support, Quality of Service (QoS), and Auto \"denial-of-service\" (DoS) prevention | Loop prevention, broadcast storm controls, Port trunking, Port mirroring & Jumbo Frame Support | IGMP snooping for multicast optimization & Rate limiting for better bandwidth allocation | LIFETIME WARRANTY | LIFETIME Next Business Day Replacement | LIFETIME 24/7 Advanced Tech Support via chat\nCategory Path: Electronics > Computers & Accessories > Networking Products > Switches",
+            "metadata": {
+              "seller_id": "sl_d47cb866b1d76b79",
+              "source": "amazon_2023/meta",
+              "product_id": "B00B46AEE6",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "doc_id": "pd_electronics_B00B46AEE6",
+              "category_code": "electronics",
+              "doc_type": "product_description"
+            },
+            "distance": 1.2364054918289185
+          },
+          {
+            "id": "pd_office_products_B07RGXSN5P",
+            "document": "Title: Structure Series 12-Device Wall-Mount Charging Cart Compatible with Laptop Computers, Tablets, Chromebooks - Black\nDescription: Safely store and power your devices in your classroom or office overnight with the Wall-Mounted laptop safe from Learniture's. Place the steel, powder-coated cabinet on a tabletop, or mount it to a wall for space-saving storage. The Structure Series 12-Bay Wall-Mount charging cabinet is a simple, versatile computer storage solution for your tablets at an affordable price. An interior 12 outlet strip keeps devices powered and ready for use, and 12 cord management clips prevent wires from tangling. Interior steel dividers ensure devices stay organized. Cabinet features a one-point locking system for added security. Grommet holes accommodate cables, so you can charge your devices while they’re locked inside the safe. Features a French cleat system for a hassle free process mounting the cabinet to a wall. Mounting hardware not included.\nFeatures: Features large storage space to ensure proper fit for Chromebooks and tablets. Slots each 1. 25” W x 13” D x 9. 5” H | Wall-Mount Option- using a French cleat system, mounting the cabinet to a wall becomes a hassle free process | Unique rotated outlet orientation to ensure all outlets are utilized. Cable clips help with cord management keeping your station clean and tidy | Two grommet holes for cables to charge devices while they’re safely locked inside the cabinet | Unit Dimensions 19” W x 15” D x 13” H / Weight capacity 65 lbs.\nCategory Path: Office Products > Office & School Supplies > Education & Crafts > Classroom Furniture > Laptop & Tablet Storage Carts",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "seller_id": "sl_101fe4960af8435d",
+              "is_authoritative": true,
+              "doc_type": "product_description",
+              "product_id": "B07RGXSN5P",
+              "doc_id": "pd_office_products_B07RGXSN5P",
+              "created_at": "2026-02-16T14:46:08+00:00"
+            },
+            "distance": 1.248490810394287
+          },
+          {
+            "id": "pd_office_products_B00BG3R8N2",
+            "document": "Title: Genuine Xerox Transfer Unit Kit for the Xerox Phaser 6600 or WorkCentre 6605, 108R01122\nDescription: Xerox Phaser 6600 WorkCentre 6605 Transfer Unit (100 000 Yield). Xerox maintenance items are designed to keep your Xerox equipment operating efficiently and delivering the best quality.\nFeatures: Xerox Phaser 6600 WorkCentre 6605 Transfer Unit (100 000 Yield). Xerox maintenance items are designed to keep your Xerox equipment operating efficiently and delivering the best quality | Xerox Phaser 6600 WorkCentre 6605 Transfer Unit (100 000 Yield) | OEM Mono Laser Parts\nCategory Path: Office Electronics > Printers & Accessories > Printer Parts & Accessories > Printer Transfer Belts, Rollers & Units > Printer Transfer Units",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "office_products",
+              "doc_type": "product_description",
+              "is_authoritative": true,
+              "seller_id": "sl_3b16c85428b7b601",
+              "doc_id": "pd_office_products_B00BG3R8N2",
+              "created_at": "2026-02-16T14:46:08+00:00",
+              "product_id": "B00BG3R8N2",
+              "brand_id": "br_3b16c85428b7b601"
+            },
+            "distance": 1.2742170095443726
+          },
+          {
+            "id": "pd_electronics_B08Y8FSTMT",
+            "document": "Title: Anker Power Strip Surge Protector, 12 Outlets & 3 USB Charging Ports with Flat Plug, 6ft Extension Cord, PowerIQ for iPhone Xs/XS Max/XR/X, Galaxy, for Home, Office, and More (4000 Joules) (Black)\nFeatures: Power for All: 12 AC outlets and 3 USB ports with a 6 ft cable power an entire workstation or home entertainment center. Input: AC 1875W | Surge Protection: Total protection for your connected devices and appliances. The 12 AC outlets provide a 3-line 4000 Joule surge protection energy rating. | High-Speed Charging: Delivers an optimized charge to USB devices using Anker’s world-renowned PowerIQ technology. Save up to 1 hour of charging time vs your device’s out-of-the-box charger. | Superior Safety: Thick rubber coating, integrated copper wiring, and flame retardant casing combine to create an imminently safe power source. | What You Get: PowerPort Strip 12, welcome guide, worry-free 18-month warranty, lifetime* $300,000 connected equipment warranty, and friendly customer service. *For the purpose of this connected equipment warranty, \"lifetime\" is defined as the lifetime of the product.\nCategory Path: Electronics > Accessories & Supplies > Power Strips & Surge Protectors > Power Strips",
+            "metadata": {
+              "source": "amazon_2023/meta",
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:42:22+00:00",
+              "seller_id": "sl_db486ac2fd03de54",
+              "doc_type": "product_description",
+              "product_id": "B08Y8FSTMT",
+              "brand_id": "br_db486ac2fd03de54",
+              "doc_id": "pd_electronics_B08Y8FSTMT",
+              "is_authoritative": true
+            },
+            "distance": 1.2788804769515991
+          },
+          {
+            "id": "pd_electronics_B09YLH6RVV",
+            "document": "Title: Lonlonty M12 8 Pin Male & Female Socket Panel Aviation Wire Connector,12mm Industrial Circular Connector, Outdoor Waterproof IP67,4 Sets\nFeatures: 【M12 Connector】M12 Field Wireable Connector,A Code,8Pin,Male+Female,Straight,For Cable,Screw-Joint,Unshield,IP67 Waterproof. | 【High Quality 】M12 8-Pin Male+Female Circular Aviation Connector use professional high quality black rubber bakeute makes it Insulation and flame retardant.Thread locking mechanism,anti vibration locking design,12mm thread joint.Waterproof led connector use All-copper nickel-plated metal screw sleeve,pure copper gold-plated contacts,robust and corrosion-resistant,durable,while ensuring the stability and reliability of data and signals. | 【Easy to Use】12mm Aviation Wire Connector Plug:Easy quick connect and disconnect coupling;No tools required for installation and removal,M12 Cable Plug provide quick and easy connection between field devices and terminal connections,flexible and convenient plug-and-play.Suitable for DIY of single-ended aviation connector cables,allowing you to freely combine and match to complete the work efficiently and quickly.Even for non-technical personnel, can be easily installed and replaced. | 【Application】The 12mm Industrial Circular Connector widely used in signal electronic connector of aviation,computer, various kinds of instruments and industrial cameras,electric bicycles,factory automation,can be easily connected to proximity switches,photoelectric barriers, flow monitoring devices,sensor devices and ctuator devices and field bus components. | 【Package includes】4*Male+4*Female Waterproof 8 Pin Aviation Connector\nCategory Path: Electronics > Home Audio > Home Audio Accessories > Connectors & Adapters",
+            "metadata": {
+              "product_id": "B09YLH6RVV",
+              "doc_id": "pd_electronics_B09YLH6RVV",
+              "created_at": "2026-02-16T14:42:06+00:00",
+              "category_code": "electronics",
+              "doc_type": "product_description",
+              "seller_id": "sl_a8e6ef38a2f248bb",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta"
+            },
+            "distance": 1.334537148475647
+          },
+          {
+            "id": "pd_electronics_B0B526LLPJ",
+            "document": "Title: UpBright AC DC Adapter Compatible with Milanix MX7 MX7U 7\" MX8 8\" MX12 12.1\" MX13 13.3\" MX14 14.1\" Portable Rechargeable ATSC Widescreen Digital LED Television TV Power Supply Cord Battery Charger PSU\nDescription: UpBright New Global AC DC Adapter Compatible with Milanix MX7 MX7U 7” MX8 8” MX12 12.1” MX13 13.3” MX14 14.1” Portable Rechargeable ATSC Widescreen Digital LED Television TV Power Supply Cord Battery Charger PSU CECCCROHS 100-240\nFeatures: World Wide Input Voltage 100-240VAC 50/60Hz. OVP, OCP, SCP Protection (OVP: Over Voltage output Protection. OCP: Over Current output Protection. SCP: Short Circuit output Protection). Tested Units. In Great Working Condition. UpBright 30 days money back guarantee. 1 full year service warranty. | UpBright New Global AC DC Adapter Compatible with Milanix MX7 MX7U 7” MX8 8” MX12 12.1” MX13 13.3” MX14 14.1” Portable Rechargeable ATSC Widescreen Digital LED Television TV Power Supply Cord Battery Charger PSU\nCategory Path: Electronics > Power Accessories > AC Adapters",
+            "metadata": {
+              "product_id": "B0B526LLPJ",
+              "doc_id": "pd_electronics_B0B526LLPJ",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "doc_type": "product_description",
+              "category_code": "electronics",
+              "is_authoritative": true,
+              "seller_id": "sl_e3bfabc6357fe3a3",
+              "source": "amazon_2023/meta",
+              "brand_id": "br_e3bfabc6357fe3a3"
+            },
+            "distance": 1.3402700424194336
+          },
+          {
+            "id": "pd_electronics_B00LP3E05C",
+            "document": "Title: TRENDnet 5-Port Gigabit PoE+ Switch, 31 W PoE Budget, 10 Gbps Switching Capacity, Data & Power Through Ethernet To PoE Access Points And IP Cameras, Full & Half Duplex, Black, TPE-TG50g\nDescription: TRENDnet’s 5-Port Gigabit PoE+ Switch, model TPE-TG50g, delivers data and power over existing Ethernet cables to Power over Ethernet (PoE) devices such as access points and IP cameras. it supports both PoE and PoE+ devices with a 31W PoE power budget. Easily install this compact sturdy metal switch for reliable high-speed PoE networking. Gigabit Ethernet Five gigabit ports provides a 10Gbps switching capacity to support edge network installations. PoE Power A 31W PoE power budget supplies up to four Power over Ethernet devices. Compact Design With a compact and lightweight housing design, this switch is well-suited for desktop installations. Its fanless design is perfect for quiet environments that require silent operation. Package Contents:- TPE-TG50g- Quick Installation Guide- Power adapter (48V DC, 0.8A)- Power Cord\nFeatures: ETHERNET PORT CONFIGURATION: 4 Gigabit PoE+ ports and 1 Gigabit port with LED indicators, provides a 10Gbps switching capacity to support edge network installations. | DESKTOP DESIGN: With a compact and lightweight metal housing design, this Ethernet switch is well-suited for desktop installations. | PoE+ POWER: A 31W PoE power budget supplies up to four Power over Ethernet devices. TPE-TG50g, delivers data and power over existing Ethernet cables to Power over Ethernet (PoE) devices such as access points and IP cameras. | PLUG-AND-PLAY: Simply power up the switch and plug in connected devices. No software to install or configuration needed. | DATA TRANSFER RATE: Ethernet: 10Mbps (half duplex), 20Mbps (full duplex) Fast Ethernet: 100Mbps (half duplex), 200Mbps (full duplex) Gigabit: 2000Mbps (full duplex) | TRENDnet LIFETIME PROTECTION: Lifetime TRENDnet Manufacturer Warranty\nCategory Path: Electronics > Computers & Accessories > Networking Products > Switches",
+            "metadata": {
+              "category_code": "electronics",
+              "brand_id": "br_079ff26f2ee651b2",
+              "doc_id": "pd_electronics_B00LP3E05C",
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "product_id": "B00LP3E05C",
+              "is_authoritative": true,
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "seller_id": "sl_079ff26f2ee651b2"
+            },
+            "distance": 1.3527791500091553
+          },
+          {
+            "id": "pd_electronics_B00RT7ZQIS",
+            "document": "Title: CWK Laptop Charger AC Adpater Power Supply Cord Plug for ACER Aspire PEW71 P5WE6 KAWG0 MS2309 PEW72 PEW76 P5WE0 MS2310 AAB70 MS2272 MS2279 PAWF6 AIC70 MS2286 MS2271 NEW75; KAWF0 LH1 MS2268 MS2277 MS2278 MS2332 MS2347 NAL10 P3MJ0 ZQ5 ZQ8 ZQE ZQH ZY; 65-Watt Power Supply Cord\nDescription: CWK Platinum Quality Features: * Overload Protection with High Quality Wires* Over-charge/discharge protection* Overheating Protection with Smart Chip* Anti-Interference Feature with better Isolation Materials* Short-circuit protection* Fully compatible with the original laptops* Tested with strict quality control standards Compatible models & part#: As listed in the product title. Buy with confidence! Ship the same or next business day Guaranteed24 x 7 Email Support100% New Components - never refurbished, recycles, or used100% OEM Compatible - Guaranteed to meet the specifications of your original deviceNearly all our products have UL, CE and RoHS certificates.Peace of mind exclusive 100k product protectionCopyright CWK © 2018 All Rights Reserved.\nFeatures: Input Volt Range: 100-240V (Worldwide Compliant) Output: 19V 3.42A 65W | CWK AC Adapters manufactured with the highest quality materials. | Built-in overload, over-voltage, and short circuit protection; 100% compatibility with the original. | 90 Days Money Back Guarantee! Buy with confidence!\nCategory Path: Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters",
+            "metadata": {
+              "product_id": "B00RT7ZQIS",
+              "brand_id": "br_be273366e8830dc6",
+              "category_code": "electronics",
+              "created_at": "2026-02-16T14:42:54+00:00",
+              "seller_id": "sl_be273366e8830dc6",
+              "is_authoritative": true,
+              "source": "amazon_2023/meta",
+              "doc_type": "product_description",
+              "doc_id": "pd_electronics_B00RT7ZQIS"
+            },
+            "distance": 1.355600118637085
+          }
+        ]
+      }
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12651,
+    "output_tokens": 359,
+    "total_tokens": 13010,
+    "prompt_eval_count": 12651,
+    "eval_count": 359
+  },
+  "tool_settings": {
+    "max_results_per_tool_call": 10,
+    "active_tool_count": 17,
+    "active_tool_names": [
+      "chroma_amz_bench_long_reviews_search",
+      "chroma_amz_bench_policy_docs_search",
+      "chroma_amz_bench_product_descriptions_search",
+      "sql_offers_electronics_lookup",
+      "sql_offers_home_kitchen_lookup",
+      "sql_offers_office_products_lookup",
+      "sql_reviews_electronics_lookup",
+      "sql_reviews_home_kitchen_lookup",
+      "sql_reviews_office_products_lookup",
+      "sql_brands_lookup",
+      "sql_sellers_lookup",
+      "sql_users_lookup",
+      "sql_catalog_electronics_lookup",
+      "sql_catalog_home_kitchen_lookup",
+      "sql_catalog_office_products_lookup",
+      "sql_product_aliases_lookup",
+      "sql_product_master_lookup"
+    ]
+  },
+  "expected": {
+    "source_file": "data/tasks/in_domain/product_description_search_v3.jsonl",
+    "instance_id": "cr_pd_01_0050",
+    "template_id": "cr_pd_01",
+    "group": "chroma_single_hop",
+    "hop_count": 1,
+    "category_code": "electronics",
+    "expected_answer": {
+      "doc_id": "pd_electronics_B001RS5ASG",
+      "product_id": "B001RS5ASG"
+    },
+    "expected_tools": [
+      "amz_bench_product_descriptions"
+    ],
+    "expected_logic_chain": [
+      {
+        "step_id": "s1",
+        "table": "amz_bench_product_descriptions",
+        "action": "semantic/metadata search description quote -> product metadata",
+        "inputs": {
+          "description_quote": "Xscorpion make a range of innovative ring terminals aimed at the ultimate in flexibility for installers, and the best use of power available. This high quality range of ring terminals allow...",
+          "category_code": "electronics"
+        },
+        "outputs": {
+          "doc_id": "pd_electronics_B001RS5ASG",
+          "product_id": "B001RS5ASG"
+        }
+      }
+    ]
+  }
+}
