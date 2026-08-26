@@ -59,32 +59,32 @@
     {
       "path": "data/tasks/in_domain/sql_chains_v3.jsonl",
       "records": 300,
-      "sha256": "3911761937262676517acaadd55e21742f3e954895fdd81226e2f4302e0cc5f3"
+      "sha256": "f14e2b5133dd29f27ea8a2f0c7be17de851043f221e78aa3408e1e3c3ba75c23"
     },
     {
       "path": "data/tasks/in_domain/review_sql_hybrid_v3.jsonl",
       "records": 45,
-      "sha256": "9063576425bded5dcbedf550868c9c7e7f06c4513d3eb78d5df002c79b037666"
+      "sha256": "dc39f03b3578f1f75816b52d1ae202b13f0421552388569cfd4ccb508aca5499"
     },
     {
       "path": "data/tasks/in_domain/product_description_search_v3.jsonl",
       "records": 45,
-      "sha256": "a4847715a2203eb1e9d53e9a8dca0d2dbf27632bda7aa5c9fb590c7ef1b81ccf"
+      "sha256": "79c5b9e3aedd713cda08558fdc61ac6da17ed32a781a81806b5b33ba57da7daf"
     },
     {
       "path": "data/tasks/in_domain/product_description_sql_hybrid_v3.jsonl",
       "records": 47,
-      "sha256": "02b40349cf0952237874af02ca1025b687ee7de91e3758bdc292e37ee94f02ce"
+      "sha256": "f3aead73afa36e3908ba0209938522fdac34d093673f3b8398d434eac3a1597a"
     },
     {
       "path": "data/tasks/in_domain/review_search_v3.jsonl",
       "records": 48,
-      "sha256": "beed2aa878b99182af31134f5e32d7ced05ac0bbec3e133ee0a35ebc529951ee"
+      "sha256": "d0723b8b0974ae68285dab0343b6fad88b1e79d4cbafa70225a6a3f3c531e22d"
     },
     {
       "path": "data/tasks/out_of_domain/ood200_v3.jsonl",
       "records": 200,
-      "sha256": "06eca2703434eb0fc570e56c05d8f9d940e0140dddad971e46990745a45eccc5"
+      "sha256": "eb6f0130d2fbc19b7bfacd6b4eee0fe63e0f8e3bac58a4e39749f34c645d15db"
     }
   ],
   "task_records_total": 685

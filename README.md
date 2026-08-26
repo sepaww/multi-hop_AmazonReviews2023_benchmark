@@ -52,7 +52,8 @@ contract. The file/function flow is in
 - `data/evaluation/`: frozen 334 train / 130 test / 200 OOD evaluation rows.
 - `logs/train/`, `logs/test/`: 464 frozen agent trajectories; OOD has no frozen logs.
 - `scripts/`: thin launchers for paper figures and analyses.
-- `artifacts/reproduced/`: ignored scratch destination for newly generated outputs.
+- `artifacts/figures/`: ignored output from the benchmark figure generator.
+- `artifacts/reproduced/`: ignored scratch destination for other newly generated outputs.
 
 Regenerate benchmark figures without databases:
 
@@ -64,8 +65,9 @@ python scripts/make_benchmark_paper_figures.py
 
 The release contains no credentials, environment files, populated SQL database, or
 Chroma persistence directory. Services bind to local endpoints by default. Generated
-commands write under the ignored `artifacts/reproduced/` tree, and the Web UI exposes
-read-only task exploration plus optional database inspection endpoints.
+commands write under the ignored `artifacts/figures/` or `artifacts/reproduced/` trees,
+and the Web UI exposes read-only task exploration plus optional database inspection
+endpoints.
 
 `amazon-benchmark validate-artifacts` checks the final-v3 schemas, frozen hashes,
 record counts, split uniqueness, and source-log provenance. Supply any credentials for

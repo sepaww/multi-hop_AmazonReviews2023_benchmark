@@ -1,0 +1,12 @@
+# Integrity manifests hash exact bytes, so published structured data must use
+# the same line endings on every checkout platform.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf

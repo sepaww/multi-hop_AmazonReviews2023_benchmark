@@ -12,7 +12,7 @@ requires-python = ">=3.10,<3.13"
 dependencies = ["PyYAML", "SQLAlchemy", "jsonschema", "chromadb", "httpx", "pydantic", "langchain-core", "langgraph", "langgraph-supervisor", "Flask"]
 
 [project.optional-dependencies]
-figures = ["numpy", "scikit-learn", "matplotlib", "transformers", "tokenizers"]
+figures = ["numpy", "scikit-learn", "matplotlib", "networkx", "transformers", "tokenizers"]
 
 [project.scripts]
 amazon-benchmark = "benchmark.cli:main"
